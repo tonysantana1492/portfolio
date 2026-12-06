@@ -15,12 +15,6 @@ export type TechStack = {
   title: string; // Display name of the technology
   href: string; // Official website URL of the technology
   categories: string[];
-  theme?: boolean; // If `true`, the icon changes based on dark and light mode
-  showAsText?: boolean; // Use a text badge when there is no matching icon
-  // Icon paths:
-  // - Default: ./public/tech-stack-icons/[key].svg
-  // - Dark mode (if `theme: true`): ./public/tech-stack-icons/[key]-dark.svg
-  // - Light mode (if `theme: true`): ./public/tech-stack-icons/[key]-light.svg
 };
 
 export type SocialLink = {
@@ -329,7 +323,6 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           title: "Next.js",
           href: "https://nextjs.org/",
           categories: ["Framework"],
-          theme: true,
         },
         {
           key: "tailwindcss",
@@ -342,14 +335,12 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           title: "shadcn/ui",
           href: "https://ui.shadcn.com/",
           categories: ["Library", "Component Library"],
-          theme: true,
         },
         {
           key: "radixui",
           title: "Radix UI",
           href: "https://www.radix-ui.com/",
           categories: ["Library", "Component Library"],
-          theme: true,
         },
         {
           key: "motion",
@@ -374,7 +365,6 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           title: "React Router",
           href: "https://reactrouter.com/",
           categories: ["Library", "Navigation"],
-          theme: true,
         },
         {
           key: "git",
@@ -387,6 +377,12 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           title: "Docker",
           href: "https://www.docker.com/",
           categories: ["Containerization"],
+        },
+        {
+          key: "postgresql",
+          title: "PostgreSQL",
+          href: "https://www.postgresql.org/",
+          categories: ["Database"],
         },
         {
           key: "mysql",
@@ -417,77 +413,66 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           title: "ChatGPT",
           href: "https://chatgpt.com/",
           categories: ["Tools", "AI"],
-          theme: true,
         },
         {
           key: "rust",
           title: "Rust",
           href: "https://www.rust-lang.org/",
           categories: ["Language", "Systems"],
-          showAsText: true,
         },
         {
           key: "webassembly",
           title: "WebAssembly",
           href: "https://webassembly.org/",
           categories: ["Runtime Environment"],
-          showAsText: true,
         },
         {
           key: "nestjs",
           title: "NestJS",
           href: "https://nestjs.com/",
           categories: ["Framework", "Backend"],
-          showAsText: true,
         },
         {
           key: "react-native",
           title: "React Native",
           href: "https://reactnative.dev/",
           categories: ["Framework", "Mobile"],
-          showAsText: true,
         },
         {
           key: "expo",
           title: "Expo",
           href: "https://expo.dev/",
           categories: ["Framework", "Mobile"],
-          showAsText: true,
         },
         {
           key: "mcp",
           title: "Model Context Protocol",
           href: "https://modelcontextprotocol.io/",
           categories: ["AI", "Protocol"],
-          showAsText: true,
         },
         {
           key: "openai-responses",
           title: "OpenAI Responses API",
           href: "https://platform.openai.com/docs/api-reference/responses",
           categories: ["AI", "API"],
-          showAsText: true,
         },
         {
           key: "stripe",
           title: "Stripe",
           href: "https://stripe.com/",
           categories: ["Billing"],
-          showAsText: true,
         },
         {
           key: "storekit",
           title: "StoreKit",
           href: "https://developer.apple.com/storekit/",
           categories: ["Billing", "Mobile"],
-          showAsText: true,
         },
         {
           key: "google-play-billing",
           title: "Google Play Billing",
           href: "https://developer.android.com/google/play/billing",
           categories: ["Billing", "Mobile"],
-          showAsText: true,
         },
       ],
     },
