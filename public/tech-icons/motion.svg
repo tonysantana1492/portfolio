@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Motion" color="#facc52">
+  <title>Motion</title>
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="#18181b" stroke="#3f3f46"/>
+  <path d="m9 25 6-11 5 9 5-9 6 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,4 +1,4 @@
-import "server-only"
+import "server-only";
 
 import type { Metadata } from "next";
 import Script from "next/script";
@@ -70,6 +70,16 @@ export default function Page() {
           </>
         )}
 
+        {profile.sections.projects && (
+          <>
+            <Projects profile={profile} />
+            <HeroSeparator />
+          </>
+        )}
+
+        <Blog />
+        <HeroSeparator />
+
         <GitHubContributions />
         <HeroSeparator />
 
@@ -94,13 +104,6 @@ export default function Page() {
           </>
         )}
 
-        {profile.sections.projects && (
-          <>
-            <Projects profile={profile} />
-            <HeroSeparator />
-          </>
-        )}
-
         {profile.sections.certifications && (
           <>
             <Certifications profile={profile} />
@@ -114,9 +117,6 @@ export default function Page() {
             <HeroSeparator />
           </>
         )}
-
-        <Blog />
-        <HeroSeparator />
       </div>
     </>
   );

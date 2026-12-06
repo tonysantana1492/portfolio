@@ -15,11 +15,6 @@ export type TechStack = {
   title: string; // Display name of the technology
   href: string; // Official website URL of the technology
   categories: string[];
-  theme?: boolean; // If `true`, the icon changes based on dark and light mode
-  // Icon paths:
-  // - Default: ./public/tech-stack-icons/[key].svg
-  // - Dark mode (if `theme: true`): ./public/tech-stack-icons/[key]-dark.svg
-  // - Light mode (if `theme: true`): ./public/tech-stack-icons/[key]-light.svg
 };
 
 export type SocialLink = {
@@ -181,7 +176,7 @@ export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2025-09-23",
+  dateUpdated: "2026-12-05",
   dateDeleted: "",
   isActive: true,
 
@@ -192,11 +187,11 @@ export const PROFILE: IProfile = {
   username: "tonysantana1492",
   gender: "male",
   pronouns: "he/him",
-  bio: "Creating with code. Small details matter.",
+  bio: "Senior full-stack engineer building developer tools, document infrastructure, and web and mobile products.",
   flipSentences: [
-    "Creating with code. Small details matter.",
-    "Software Engineer at OfficePuzzle",
-    "Open Source Contributor",
+    "Senior full-stack engineer",
+    "I build web apps, APIs, and developer tools",
+    "I work across TypeScript, Rust, and WebAssembly",
   ],
   twitterUsername: "@tonysantana1492",
   githubUserName: "tonysantana1492",
@@ -204,9 +199,9 @@ export const PROFILE: IProfile = {
   address: "Miami, USA",
   phoneNumber: "KzEgNzg2IDczNSA3NzQ5", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
-  website: "https://tonysantana1492.com",
+  website: "https://tonysantana.dev",
   otherWebsites: [],
-  jobTitle: "Software Engineer at OfficePuzzle",
+  jobTitle: "Senior Software Engineer at OfficePuzzle",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
@@ -223,6 +218,13 @@ export const PROFILE: IProfile = {
     "mongodb",
     "aws",
     "docker",
+    "rust",
+    "webassembly",
+    "react native",
+    "model context protocol",
+    "agent tool calling",
+    "mobile billing",
+    "pdf rendering",
     "clean code",
     "open source",
   ],
@@ -267,8 +269,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `Senior Software Engineer Full‑Stack with 7+ years of experience spanning the entire web product lifecycle. I apply clean code principles, SOLID patterns, and design patterns while working comfortably across frontend (React/Next.js) and backend (NestJS/Node) with SQL/NoSQL databases and cloud deployments. In teams, I combine technical focus with project management and close collaboration with product teams.
-      `,
+      content: `I am a senior full-stack software engineer and project manager. I build APIs, browser and mobile experiences, and the infrastructure behind them. I work across TypeScript, React, Next.js, NestJS, and PostgreSQL, with Rust and WebAssembly for document processing.
+
+Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engine, and worked on a tool-using assistant and cross-platform billing for Hauler Network. I write about [how I built those systems](/blog), including the boundaries that keep them predictable when a document grows, a user reviews an action, or a payment arrives twice.`,
       items: [],
     },
     techStack: {
@@ -320,7 +323,6 @@ export const PROFILE: IProfile = {
           title: "Next.js",
           href: "https://nextjs.org/",
           categories: ["Framework"],
-          theme: true,
         },
         {
           key: "tailwindcss",
@@ -333,14 +335,12 @@ export const PROFILE: IProfile = {
           title: "shadcn/ui",
           href: "https://ui.shadcn.com/",
           categories: ["Library", "Component Library"],
-          theme: true,
         },
         {
           key: "radixui",
           title: "Radix UI",
           href: "https://www.radix-ui.com/",
           categories: ["Library", "Component Library"],
-          theme: true,
         },
         {
           key: "motion",
@@ -365,7 +365,6 @@ export const PROFILE: IProfile = {
           title: "React Router",
           href: "https://reactrouter.com/",
           categories: ["Library", "Navigation"],
-          theme: true,
         },
         {
           key: "git",
@@ -378,6 +377,12 @@ export const PROFILE: IProfile = {
           title: "Docker",
           href: "https://www.docker.com/",
           categories: ["Containerization"],
+        },
+        {
+          key: "postgresql",
+          title: "PostgreSQL",
+          href: "https://www.postgresql.org/",
+          categories: ["Database"],
         },
         {
           key: "mysql",
@@ -408,7 +413,66 @@ export const PROFILE: IProfile = {
           title: "ChatGPT",
           href: "https://chatgpt.com/",
           categories: ["Tools", "AI"],
-          theme: true,
+        },
+        {
+          key: "rust",
+          title: "Rust",
+          href: "https://www.rust-lang.org/",
+          categories: ["Language", "Systems"],
+        },
+        {
+          key: "webassembly",
+          title: "WebAssembly",
+          href: "https://webassembly.org/",
+          categories: ["Runtime Environment"],
+        },
+        {
+          key: "nestjs",
+          title: "NestJS",
+          href: "https://nestjs.com/",
+          categories: ["Framework", "Backend"],
+        },
+        {
+          key: "react-native",
+          title: "React Native",
+          href: "https://reactnative.dev/",
+          categories: ["Framework", "Mobile"],
+        },
+        {
+          key: "expo",
+          title: "Expo",
+          href: "https://expo.dev/",
+          categories: ["Framework", "Mobile"],
+        },
+        {
+          key: "mcp",
+          title: "Model Context Protocol",
+          href: "https://modelcontextprotocol.io/",
+          categories: ["AI", "Protocol"],
+        },
+        {
+          key: "openai-responses",
+          title: "OpenAI Responses API",
+          href: "https://platform.openai.com/docs/api-reference/responses",
+          categories: ["AI", "API"],
+        },
+        {
+          key: "stripe",
+          title: "Stripe",
+          href: "https://stripe.com/",
+          categories: ["Billing"],
+        },
+        {
+          key: "storekit",
+          title: "StoreKit",
+          href: "https://developer.apple.com/storekit/",
+          categories: ["Billing", "Mobile"],
+        },
+        {
+          key: "google-play-billing",
+          title: "Google Play Billing",
+          href: "https://developer.android.com/google/play/billing",
+          categories: ["Billing", "Mobile"],
         },
       ],
     },
@@ -421,6 +485,47 @@ export const PROFILE: IProfile = {
       icon: "project",
       items: [
         {
+          id: "pressjet",
+          title: "PressJet",
+          period: {
+            start: "11.2026",
+          },
+          link: "https://pressjet.dev/",
+          skills: ["Rust", "WebAssembly", "PDF", "Docker", "MCP", "PAdES"],
+          isExpanded: true,
+          description: `I built a self-hosted PDF engine that turns structured JSON and print-ready HTML into paginated documents. The native engine runs as a CLI or HTTP service, and the WebAssembly SDK renders in the browser or at the edge.
+
+- Added layout diagnostics that point an AI agent to the part of the document it needs to fix.
+- Built a signing pilot that collects electronic acceptances and seals the finished PDF.
+- Published reproducible performance and output checks with sample documents.
+
+[Try the playground](https://pressjet.dev/playground/) · [Read the engineering write-up](/blog/building-a-native-pdf-engine) · [Source on GitHub](https://github.com/tonysantana1492/pressjet)`,
+        },
+        {
+          id: "hauler-network",
+          title: "Hauler Network",
+          period: {
+            start: "08.2026",
+          },
+          link: "/blog/building-an-ai-agent-into-a-product",
+          skills: [
+            "TypeScript",
+            "NestJS",
+            "Expo",
+            "OpenAI Responses API",
+            "Stripe",
+            "StoreKit",
+            "Google Play Billing",
+          ],
+          isExpanded: true,
+          description: `I worked on a logistics application across its NestJS backend and Expo mobile app.
+
+- Built a tool-using assistant that can work with authorized product data and prepare changes for a person to review.
+- Built reusable components for credit purchases through Apple's App Store and Google Play alongside Stripe on the web. The backend verifies purchases before granting credits and handles repeated confirmations without granting the same purchase twice.
+
+[AI agent write-up](/blog/building-an-ai-agent-into-a-product) · [Billing write-up](/blog/one-credit-ledger-three-payment-providers)`,
+        },
+        {
           id: "tonysantana.dev",
           title: "tonysantana.dev",
           period: {
@@ -429,7 +534,7 @@ export const PROFILE: IProfile = {
           link: "https://github.com/tonysantana1492/portfolio",
           skills: [
             "Open Source",
-            "Next.js 15",
+            "Next.js 16",
             "Tailwind CSS v4",
             "Radix UI",
             "Motion",
@@ -472,7 +577,7 @@ Blog Features:
           positions: [
             {
               id: "1",
-              title: "Software Engineer",
+              title: "Senior Software Engineer",
               employmentPeriod: {
                 start: "09.2024",
               },
