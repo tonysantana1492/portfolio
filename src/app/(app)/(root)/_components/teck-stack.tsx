@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { Panel, PanelContent, PanelHeader, PanelTitle } from "./panel";
+import { Tag } from "@/components/ui/tag";
 import { SimpleTooltip } from "@/components/ui/tooltip";
 import type { IProfile } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,16 @@ export function TeckStack({
       >
         <ul className="flex select-none flex-wrap gap-4">
           {items.map((tech) => {
+            if (tech.showAsText) {
+              return (
+                <li key={tech.key} className="flex items-center">
+                  <a href={tech.href} target="_blank" rel="noopener noreferrer">
+                    <Tag className="min-h-8 px-2 text-foreground">{tech.title}</Tag>
+                  </a>
+                </li>
+              );
+            }
+
             return (
               <li key={tech.key} className="flex">
                 <SimpleTooltip content={tech.title}>
