@@ -27,9 +27,7 @@ interface Props extends PropsWithChildren {
 }
 
 export function ThemeColorProvider({ children, initialTheme }: Props) {
-  const [activeTheme, setActiveTheme] = useState<string>(
-    () => initialTheme ?? DEFAULT_THEME,
-  );
+  const [activeTheme, setActiveTheme] = useState<string>(() => initialTheme ?? DEFAULT_THEME);
 
   useEffect(() => {
     setThemeCookie(activeTheme);
@@ -55,9 +53,7 @@ export function ThemeColorProvider({ children, initialTheme }: Props) {
 export function useThemeConfig() {
   const context = useContext(ThemeContext);
   if (context === undefined) {
-    throw new Error(
-      "useThemeConfig must be used within an ActiveThemeProvider",
-    );
+    throw new Error("useThemeConfig must be used within an ActiveThemeProvider");
   }
   return context;
 }

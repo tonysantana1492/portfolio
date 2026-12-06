@@ -1,7 +1,6 @@
 import Image from "next/image";
 
 import { ArrowUpRightIcon } from "lucide-react";
-
 import type { SocialLink } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +24,7 @@ export function SocialLinkItem({ icon, title, description, href }: SocialLink) {
         height={48}
         quality={100}
         unoptimized
+        loading="eager"
       />
 
       <div className="flex-1">
@@ -32,9 +32,7 @@ export function SocialLinkItem({ icon, title, description, href }: SocialLink) {
           {title}
         </h3>
 
-        {description && (
-          <p className="text-muted-foreground text-sm">{description}</p>
-        )}
+        {description && <p className="text-muted-foreground text-sm">{description}</p>}
       </div>
 
       <ArrowUpRightIcon className="size-4 text-muted-foreground" />

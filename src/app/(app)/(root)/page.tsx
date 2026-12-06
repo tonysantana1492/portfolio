@@ -1,9 +1,10 @@
+import "server-only";
+
 import type { Metadata } from "next";
 import Script from "next/script";
 
 import dayjs from "dayjs";
 import type { ProfilePage, WithContext } from "schema-dts";
-
 import { SITE_INFO } from "@/config/site.config";
 
 export const metadata: Metadata = {
@@ -69,6 +70,16 @@ export default function Page() {
           </>
         )}
 
+        {profile.sections.projects && (
+          <>
+            <Projects profile={profile} />
+            <HeroSeparator />
+          </>
+        )}
+
+        <Blog />
+        <HeroSeparator />
+
         <GitHubContributions />
         <HeroSeparator />
 
@@ -93,13 +104,6 @@ export default function Page() {
           </>
         )}
 
-        {profile.sections.projects && (
-          <>
-            <Projects profile={profile} />
-            <HeroSeparator />
-          </>
-        )}
-
         {profile.sections.certifications && (
           <>
             <Certifications profile={profile} />
@@ -113,9 +117,6 @@ export default function Page() {
             <HeroSeparator />
           </>
         )}
-
-        <Blog />
-        <HeroSeparator />
       </div>
     </>
   );

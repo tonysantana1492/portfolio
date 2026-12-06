@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Rust" color="#f59e76">
+  <title>Rust</title>
+  <rect x="1" y="1" width="38" height="38" rx="9" fill="#18181b" stroke="#3f3f46"/>
+  <path d="M13 29V11h8a5 5 0 0 1 0 10h-8m7 0 7 8M10 11l2-2m18 20-2 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
