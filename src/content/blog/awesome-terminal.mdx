@@ -1,88 +1,102 @@
 ---
 title: Awesome Terminal — iTerm2 + Zsh + Oh My Zsh + Amazon Q
-description: Optimize your terminal with iTerm2, Zsh, Oh My Zsh, and Amazon Q - a guide to installation, theme customization, plugins, and configuration for an enhanced command-line experience.
+description: A fast, good-looking macOS terminal in about ten minutes, with iTerm2, Zsh, Oh My Zsh, three plugins that pay for themselves every day, and AI completions on the command line.
+tags: ["Terminal", "Zsh", "Tooling"]
 image: /images/blog/awesome-terminal.webp
 createdAt: 2025-09-20
-updatedAt: 2025-09-20
+updatedAt: 2026-12-06
 ---
 
-## Install iTerm2
+A terminal you enjoy using is one you use more. This is the setup I install on every new Mac. Each piece does one job, and nothing here needs more than a copy and paste.
 
-### Download
+| Piece | What it gives you |
+| --- | --- |
+| iTerm2 | Split panes, search, hotkey window and a theme that is easy on the eyes |
+| Oh My Zsh | Sensible Zsh defaults, Git aliases and a plugin system |
+| zsh-z | Jump to any folder you have visited with a few letters |
+| zsh-autosuggestions | Grey suggestions from your history, accepted with → |
+| zsh-syntax-highlighting | Commands turn red before you run something mistyped |
+| Amazon Q | Completions for hundreds of CLIs and natural-language to shell |
 
-[https://iterm2.com/downloads.html](https://iterm2.com/downloads.html)
+<Steps>
 
-### Custom Theme
+<Step>Install iTerm2</Step>
 
-[https://draculatheme.com/iterm](https://draculatheme.com/iterm)
-
-## Install Oh My Zsh
-
-Reference: [https://ohmyz.sh/#install](https://ohmyz.sh/#install)
-
-```bash
-sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-```
-
-## Install Oh My Zsh Theme
-
-Reference: [https://github.com/ncdai/ncdai.zsh-theme](https://github.com/ncdai/ncdai.zsh-theme)
+Download it from [iterm2.com](https://iterm2.com/downloads.html), or with Homebrew:
 
 ```bash
-git clone git@github.com:ncdai/ncdai.zsh-theme.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/ncdai.zsh-theme
+brew install --cask iterm2
 ```
 
-**Activate the theme**
+Then add the [Dracula theme](https://draculatheme.com/iterm): download it, open **Settings → Profiles → Colors → Color Presets → Import**, and select it.
+
+<Step>Install Oh My Zsh</Step>
+
+macOS already uses Zsh as the default shell. Oh My Zsh adds the configuration on top ([docs](https://ohmyz.sh/#install)):
+
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+```
+
+<Step>Add a theme</Step>
+
+I use [ncdai.zsh-theme](https://github.com/ncdai/ncdai.zsh-theme), a clean two-line prompt with Git status:
+
+```bash
+git clone https://github.com/ncdai/ncdai.zsh-theme.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/themes/ncdai.zsh-theme
+```
 
 ```bash title="~/.zshrc"
 ZSH_THEME="ncdai.zsh-theme/ncdai"
 ```
 
-## Install Oh My Zsh Plugins
-
-### zsh-z
-
-Reference: [https://github.com/agkozak/zsh-z#installation](https://github.com/agkozak/zsh-z#installation)
+<Step>Install the plugins</Step>
 
 ```bash
-git clone https://github.com/agkozak/zsh-z $ZSH_CUSTOM/plugins/zsh-z
-```
-
-### zsh-syntax-highlighting
-
-Reference: [https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/INSTALL.md](https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/INSTALL.md)
-
-```bash
+git clone https://github.com/agkozak/zsh-z ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-z
+git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
 git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
 ```
 
-### zsh-autosuggestions
-
-Reference: https://github.com/zsh-users/zsh-autosuggestions/blob/master/INSTALL.md
-
-```bash
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-```
-
-### Activate plugins
+Enable them. Keep `zsh-syntax-highlighting` **last**: it wraps the line editor and must load after everything that changes it.
 
 ```bash title="~/.zshrc"
-plugins=(git zsh-z zsh-syntax-highlighting zsh-autosuggestions)
+plugins=(git zsh-z zsh-autosuggestions zsh-syntax-highlighting)
 ```
 
-## User Configuration
+<Step>Personal configuration</Step>
 
 ```bash title="~/.zshrc"
 # Language environment
 export LANG=en_US.UTF-8
 
-# Alias
-alias workspace-on-mac="cd ~/Workspace"
+# Shortcuts
+alias workspace="cd ~/Workspace"
+alias reload="source ~/.zshrc"
 
 # Homebrew
 export HOMEBREW_EDITOR="/usr/bin/nano"
 ```
 
-## Install Amazon Q for command line
+Run `reload` (or open a new tab) to apply everything.
 
-Reference: [https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-installing.html](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-installing.html)
+<Step>Add Amazon Q for the command line</Step>
+
+Follow the [official installation guide](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-installing.html). After signing in you get inline completions for common CLIs such as `git`, `docker`, `npm` and `aws`, and you can describe a command in plain English instead of searching for the flags.
+
+</Steps>
+
+## Check that it works
+
+```bash
+z port          # jumps to ~/Workspace/portfolio after you have visited it once
+git stauts      # shows in red before you press Enter
+```
+
+Start typing a command you ran yesterday and the rest of it appears in grey. Press → to accept it.
+
+## If something looks wrong
+
+- **Plugins do nothing.** Make sure the `plugins=(…)` line comes **before** `source $ZSH/oh-my-zsh.sh` in `~/.zshrc`.
+- **Strange characters in the prompt.** Switch iTerm2 to a font with icon glyphs (for example a Nerd Font) under **Settings → Profiles → Text**.
+- **The shell starts slowly.** Remove plugins you do not use; each one runs on every new tab.

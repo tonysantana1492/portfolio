@@ -7,15 +7,16 @@ import dayjs from "dayjs";
 import { ArrowLeftIcon } from "lucide-react";
 import type { BlogPosting as PageSchema, WithContext } from "schema-dts";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
-import { LLMCopyButtonWithViewOptions } from "@/components/ai/page-actions";
-import { MDX } from "@/components/shared/mdx";
-import { ShareMenu } from "@/components/shared/share-menu";
-import { Button } from "@/components/ui/button";
-import { Prose } from "@/components/ui/typography";
+import { ResumeContacts } from "@/app/(app)/(docs)/resume/[slug]/_components/resume-contacts";
+import { About } from "@/app/(app)/(root)/_components/about";
+import { Educations } from "@/app/(app)/(root)/_components/educations";
+import { Experiences } from "@/app/(app)/(root)/_components/experiences";
+import { TeckStack } from "@/app/(app)/(root)/_components/teck-stack";
+import { LLMCopyButton } from "@/components/ai/page-actions";
+import { LogoConstruction } from "@/components/header/logo";
+import { BandSeparator, Eyebrow, Row } from "@/components/shared/blueprint";
 import { SITE_INFO } from "@/config/site.config";
-import { PROFILE } from "@/content/profile";
-import { cvToMdx } from "@/lib/cv-to-mdx";
-import { cn } from "@/lib/utils";
+import { CAREER_START_YEAR, PROFILE } from "@/content/profile";
 import { type Cv, getAllCVs, getCvBySlug } from "@/services/resume";
 
 export async function generateStaticParams() {
@@ -104,7 +105,24 @@ export default async function Page({
     notFound();
   }
 
-  const mdx = cvToMdx(PROFILE);
+  const profile = PROFILE;
+  const companies = profile.sections.experiences?.items ?? [];
+  const roles = companies.reduce((count, company) => count + company.positions.length, 0);
+
+  const facts = [
+    {
+      value: (
+        <>
+          {Number(profile.dateUpdated.slice(0, 4)) - CAREER_START_YEAR}
+          <span className="text-brand">+</span>
+        </>
+      ),
+      label: "years building software",
+    },
+    { value: roles, label: `roles across ${companies.length} companies` },
+    { value: profile.sections.techStack?.items.length ?? 0, label: "technologies in my stack" },
+    { value: "B.Eng.", label: "telecommunications" },
+  ];
 
   return (
     <>
@@ -112,45 +130,90 @@ export default async function Page({
         {JSON.stringify(getPageJsonLd(cv)).replace(/</g, "\\u003c")}
       </Script>
 
-      <div className="flex items-center justify-between p-2 pl-4">
-        <Button
-          className="h-7 gap-2 rounded-lg px-0 font-mono text-muted-foreground"
-          variant="link"
-          asChild
+      <Row innerClassName="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
+        <Link
+          href="/"
+          className="bp-link inline-flex h-9 items-center gap-2 rounded-full px-2.5 font-medium text-muted-foreground text-sm"
         >
-          <Link href="/">
-            <ArrowLeftIcon />
-            Home
-          </Link>
-        </Button>
-        <div className="flex items-center gap-2">
-          <div className="flex gap-2">
-            <ExportButton size="icon:sm" slug={slug} fileName={cv.metadata.title} />
+          <ArrowLeftIcon className="size-4" />
+          Home
+        </Link>
+        <div className="flex items-center gap-1.5">
+          <LLMCopyButton variant="pill" markdownUrl={`${getCvUrl(cv)}.mdx`} />
+          <ExportButton
+            slug={slug}
+            fileName={cv.metadata.title}
+            text="Download PDF"
+            className="bp-btn h-9 rounded-full bg-brand px-4 font-semibold text-brand-foreground shadow-[0_8px_24px_-10px] shadow-brand hover:bg-brand"
+          />
+        </div>
+      </Row>
+
+      <Row innerClassName="flex flex-wrap">
+        <div className="flex min-w-0 flex-[999_1_420px] flex-col gap-3.5 px-6 pt-8 pb-6.5">
+          <Eyebrow className="bp-rise text-brand text-xs">Résumé</Eyebrow>
+          <h1
+            className="bp-rise font-semibold text-5xl leading-[52px] tracking-[-0.03em]"
+            style={{ animationDelay: "0.06s" }}
+          >
+            {profile.displayName}
+          </h1>
+          <p
+            className="bp-rise text-foreground/85 text-lg leading-7"
+            style={{ animationDelay: "0.12s" }}
+          >
+            {profile.jobTitle}
+          </p>
+          <div className="bp-rise" style={{ animationDelay: "0.18s" }}>
+            <ResumeContacts
+              address={profile.address}
+              email={profile.email}
+              phoneNumber={profile.phoneNumber}
+            />
           </div>
-
-          <LLMCopyButtonWithViewOptions markdownUrl={`${getCvUrl(cv)}.mdx`} isComponent={false} />
-
-          <ShareMenu url={getCvUrl(cv)} />
         </div>
-      </div>
-
-      <div className="screen-line-before screen-line-after">
-        <div
-          className={cn(
-            "h-8",
-            "before:absolute before:-left-[100vw] before:-z-1 before:h-full before:w-[200vw]",
-            "before:bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] before:bg-size-[10px_10px] before:[--pattern-foreground:var(--color-edge)]/56"
-          )}
-        />
-      </div>
-
-      <Prose className="px-4 xl:px-16">
-        <div id="mdx-print-root">
-          <MDX code={mdx} />
+        <div className="flex flex-[1_1_220px] items-center justify-center border-edge border-l bg-dots p-4 [background-size:12px_12px] max-sm:hidden">
+          <LogoConstruction className="size-47.5" />
         </div>
-      </Prose>
+      </Row>
 
-      <div className="screen-line-before h-4 w-full" />
+      <Row innerClassName="grid grid-cols-4 max-sm:grid-cols-2">
+        {facts.map(({ value, label }) => (
+          <div key={label} className="px-4 py-3.5 shadow-[1px_0_0,0_1px_0] shadow-edge">
+            <div className="font-semibold text-2xl leading-7.5">{value}</div>
+            <div className="font-mono text-muted-foreground text-xs">{label}</div>
+          </div>
+        ))}
+      </Row>
+      <BandSeparator />
+
+      {profile.sections.about && (
+        <>
+          <About profile={profile} index="01" />
+          <BandSeparator />
+        </>
+      )}
+
+      {profile.sections.experiences && (
+        <>
+          <Experiences profile={profile} index="02" variant="resume" />
+          <BandSeparator />
+        </>
+      )}
+
+      {profile.sections.techStack && (
+        <>
+          <TeckStack profile={profile} index="03" compact />
+          <BandSeparator />
+        </>
+      )}
+
+      {profile.sections.educations && (
+        <>
+          <Educations profile={profile} index="04" detailed />
+          <BandSeparator />
+        </>
+      )}
     </>
   );
 }

@@ -21,13 +21,8 @@ export const GraphChildren = () => {
               <g>
                 <ContributionGraphBlock
                   activity={activity}
-                  // className={cn(
-                  //   'data-[level="0"]:fill-[#ebedf0] dark:data-[level="0"]:fill-[#161b22]',
-                  //   'data-[level="1"]:fill-[#9be9a8] dark:data-[level="1"]:fill-[#0e4429]',
-                  //   'data-[level="2"]:fill-[#40c463] dark:data-[level="2"]:fill-[#006d32]',
-                  //   'data-[level="3"]:fill-[#30a14e] dark:data-[level="3"]:fill-[#26a641]',
-                  //   'data-[level="4"]:fill-[#216e39] dark:data-[level="4"]:fill-[#39d353]'
-                  // )}
+                  className="bp-wave [transform-box:fill-box] [transform-origin:center]"
+                  style={{ animationDelay: `${(weekIndex * 0.05).toFixed(2)}s` }}
                   dayIndex={dayIndex}
                   weekIndex={weekIndex}
                 />
@@ -43,13 +38,16 @@ export const GraphChildren = () => {
           </Tooltip>
         )}
       </ContributionGraphCalendar>
-      <ContributionGraphFooter className="px-2">
+      <ContributionGraphFooter className="px-2 font-mono text-xs">
         <ContributionGraphTotalCount>
           {({ totalCount, year }) => (
             <div className="text-muted-foreground">
-              {totalCount.toLocaleString("en")} contributions in {year} on{" "}
+              <span className="font-semibold text-foreground">
+                {totalCount.toLocaleString("en")}
+              </span>{" "}
+              contributions in {year} on{" "}
               <a
-                className="font-medium underline underline-offset-4"
+                className="text-foreground underline underline-offset-4"
                 href={`https://github.com/${PROFILE.githubUserName}`}
                 target="_blank"
                 rel="noopener"

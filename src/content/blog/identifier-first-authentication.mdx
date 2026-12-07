@@ -1,0 +1,108 @@
+---
+title: "One user, many ways in: building identifier-based auth like Clerk"
+author: "Tony Santana"
+description: "Why Hauler Network's accounts are not an email or a username but a stable ID with identifiers attached: phone, email, Google, Apple and passkeys. How linking works, the unique indexes that keep it safe, and how a new sign-in method plugs in without a migration."
+tags: ["Auth", "Security", "NestJS"]
+image: /images/blog/identifier-first-authentication.webp
+createdAt: "2026-11-17T16:00:00Z"
+updatedAt: "2026-11-17T16:00:00Z"
+new: true
+---
+
+Most apps start with a `users` table where the email is the account. It works until the first truck driver signs up with only a phone number, the first customer signs in with Apple and hides their real email, or someone who signed up with Google wants to add a passkey. Then the email-is-the-account model starts leaking everywhere.
+
+In Hauler Network I built authentication the way services like Clerk think about it: **the account is a stable ID, and every way to sign in is an identifier attached to it**.
+
+## The model
+
+```mermaid
+flowchart LR
+  U((User<br/>id)) --- P[Verified phone]
+  U --- E[Email]
+  U --- G[Google<br/>provider + subject]
+  U --- A[Apple<br/>provider + subject]
+  U --- K[Passkeys<br/>credential IDs]
+```
+
+Nothing in the account depends on which of these came first. A driver can start with a phone number and no email at all; the email arrives later, when a company profile or the first invoice needs one. A customer can start with Apple and add a phone. The ID never changes, so trips, invoices, messages and permissions never have to be rewritten.
+
+The sign-in methods available today:
+
+| Method | Identifier stored |
+| --- | --- |
+| Phone code | The verified phone number |
+| Email code or magic link | The email address |
+| Google, Apple | Provider name **and** provider subject |
+| Passkeys | One credential ID per device |
+
+On top of these sit a second factor, biometric unlock on the phone, and handoffs that move a signed-in session safely between the app and the web.
+
+## Key social logins by subject, not by email
+
+The most important detail is easy to miss. A Google or Apple login is stored as **provider + subject**, the stable user ID the provider issues, never as just the email:
+
+```ts title="user-login-identity.embedded.ts"
+export class UserLoginIdentity {
+  provider: AUTH_PROVIDER; // google | apple
+  subject: string;         // the provider's stable user ID
+  email: string;           // what the provider reported, lowercased
+}
+```
+
+Emails change, and Apple can hand you a private relay address. The subject does not change. Looking users up by subject means a renamed Gmail account or a new relay address still lands in the same Hauler Network account.
+
+## Uniqueness lives in the database
+
+Rules in application code can race. Rules in indexes cannot. Each identifier type has its own **partial unique index**:
+
+| Identifier | Unique when |
+| --- | --- |
+| Provider + subject | The identity has a subject |
+| Email | An email is present |
+| Phone number | The phone is **verified** |
+| Passkey credential ID | Always |
+
+The partial filters matter. A phone-first account has no email, so the email index only compares real addresses. An unverified phone number does not block anyone; only a verified one owns its number. Two requests that try to link the same Google account to two users at the same moment cannot both succeed: one of them hits the index, and the API answers "already linked to another account".
+
+## Linking: resolve, then attach
+
+When someone signs in with Google, the server resolves the identity in a fixed order:
+
+1. **Find by provider + subject.** If an account already has this Google identity, that is the account.
+2. **Otherwise, find by email.** If an account owns that exact email and is allowed to accept this provider, attach the identity to it.
+3. **Otherwise, it is a new account.**
+
+Attaching is a guarded, atomic update. It refuses if the account is inactive or suspended, if the identity or the email already belongs to someone else, or if the account already has a *different* Google identity. The write itself only succeeds when the account does not yet have an identity for that provider, so even a retried request cannot add it twice.
+
+There is a nice side effect for phone-first accounts: if they have no email yet, linking Google gives them their first **verified** email, marked as proven by the provider.
+
+## Adding and removing methods safely
+
+Changing how you sign in is a sensitive action, so the rules are strict:
+
+- **Recent sign-in required.** Linking or removing a method needs a session younger than a configured window. An old session left open on a shared tablet cannot quietly add an attacker's Google account.
+- **Never remove the last way in.** A method can only be removed if another one remains: another identifier, a password or a passkey.
+- **The email stays.** It is where receipts and security notices go, so it is not removable from the login methods screen.
+
+The API returns each method with whether it is connected, which identifier it uses, whether it can be removed, and whether the user needs to confirm their identity first. The rules live on the server; the app only displays them.
+
+## Adding a new method without a migration
+
+Because the account is an ID and methods are attachments, a new way to sign in is additive:
+
+1. add the provider to the provider list (GitHub is already there, waiting),
+2. verify its token and extract a stable subject,
+3. store it as a new login identity, covered by the same provider + subject index,
+4. show it in the login methods list.
+
+No existing user changes, no column is renamed, and nobody's account is re-keyed. Passkeys arrived the same way, as a list of credentials with its own unique index.
+
+## What I would tell you before you build this
+
+- **Never use email as the primary key.** Use it as one identifier among several.
+- **Store the provider's subject.** The email a provider gives you is a hint, not an identity.
+- **Put uniqueness in indexes, partial where needed.** It is the only place a race cannot get around it.
+- **Make linking require a fresh sign-in.** Account takeover usually starts with "add a new login method".
+- **Refuse to remove the last method.** Locked-out users become support tickets.
+
+That is most of what a hosted auth service gives you. Building it yourself is worth it when the account model is part of your product, as it is for a carrier whose drivers live on their phones.

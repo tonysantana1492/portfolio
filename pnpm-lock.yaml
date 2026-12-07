@@ -11,6 +11,9 @@ importers:
       '@bprogress/next':
         specifier: ^3.2.12
         version: 3.2.12(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+      '@pressjet/wasm':
+        specifier: 0.1.0-beta.9
+        version: 0.1.0-beta.9(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       '@radix-ui/react-slot':
         specifier: ^1.2.4
         version: 1.2.4(@types/react@19.2.13)(react@19.2.9)
@@ -904,6 +907,32 @@ packages:
   '@orama/orama@3.1.18':
     resolution: {integrity: sha512-a61ljmRVVyG5MC/698C8/FfFDw5a8LOIvyOLW5fztgUXqUpc1jOfQzOitSCbge657OgXXThmY3Tk8fpiDb4UcA==}
     engines: {node: '>= 20.0.0'}
+
+  '@pressjet/wasm@0.1.0-beta.9':
+    resolution: {integrity: sha512-kJ+X/vrITZWM90j0LNsbRHxKMXoDvmLLVzDezk1dFwkN2OyR8SHi6RvTJckgRM4jjbS4gr8+EW5eprN3gEw3fA==}
+    peerDependencies:
+      '@react-pdf/renderer': ^4.9.2
+      preact: ^10
+      preact-render-to-string: ^6
+      react: '>=18 <20'
+      react-dom: '>=18 <20'
+      svelte: ^5
+      vue: ^3
+    peerDependenciesMeta:
+      '@react-pdf/renderer':
+        optional: true
+      preact:
+        optional: true
+      preact-render-to-string:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
 
   '@puppeteer/browsers@2.12.0':
     resolution: {integrity: sha512-Xuq42yxcQJ54ti8ZHNzF5snFvtpgXzNToJ1bXUGQRaiO8t+B6UM8sTUJfvV+AJnqtkJU/7hdy6nbKyA12aHtRw==}
@@ -4659,6 +4688,11 @@ snapshots:
   '@oozcitak/util@8.3.4': {}
 
   '@orama/orama@3.1.18': {}
+
+  '@pressjet/wasm@0.1.0-beta.9(react-dom@19.2.9(react@19.2.9))(react@19.2.9)':
+    optionalDependencies:
+      react: 19.2.9
+      react-dom: 19.2.9(react@19.2.9)
 
   '@puppeteer/browsers@2.12.0':
     dependencies:

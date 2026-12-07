@@ -3,8 +3,8 @@
   "version": "1.1.1",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
+    "dev": "node scripts/copy-pressjet-wasm.mjs && next dev -p 3000",
+    "build": "node scripts/copy-pressjet-wasm.mjs && next build",
     "build:debug": "next build --debug-prerender",
     "start": "next start",
     "lint": "biome check --write",
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@bprogress/next": "^3.2.12",
+    "@pressjet/wasm": "0.1.0-beta.9",
     "@radix-ui/react-slot": "^1.2.4",
     "@sparticuz/chromium": "^141.0.0",
     "@vercel/analytics": "^1.5.0",

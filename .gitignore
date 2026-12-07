@@ -43,3 +43,6 @@ next-env.d.ts
 /mongo
 /src/generated
 /.unlighthouse
+
+# copied from @pressjet/wasm by scripts/copy-pressjet-wasm.mjs
+/public/pressjet

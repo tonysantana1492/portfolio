@@ -1,0 +1,68 @@
+---
+title: "From a Vite SPA to TanStack Start in one day"
+author: "Tony Santana"
+description: "Hauler Network's backoffice started as a plain Vite and React app and moved to TanStack Start the next day. What changed, what file-based routing bought us, and the duplicate-React bug that broke server rendering."
+tags: ["Vite", "TanStack", "React"]
+image: /images/blog/vite-to-tanstack-start.webp
+createdAt: "2026-10-15T16:30:00Z"
+updatedAt: "2026-10-15T16:30:00Z"
+new: true
+---
+
+On August 26, 2026, Hauler Network got a backoffice: the internal tool where operators look at carriers, dealers and the people applying to the platform. It was the most ordinary React app you can write, an `index.html`, a `main.tsx` and Vite.
+
+On August 27 I deleted both files and moved it to **TanStack Start**.
+
+## Why not stay with a single-page app
+
+The backoffice was about to grow from one screen to many: carriers, dealers, candidates, discovery runs. A hand-written router in a single file works for three routes. It becomes a merge-conflict magnet at fifteen. File-based routing gives a growing admin app three things:
+
+1. **Routes as files**, so adding a screen means adding a file.
+2. **Type-safe links and search params**, so a renamed route breaks the build, not the operator's click.
+3. **Server rendering when we need it**, without switching frameworks later.
+
+TanStack Start gives all three on top of Vite, which the app was already using. That made it a move, not a rewrite.
+
+## What the change looked like
+
+| Before (Aug 26) | After (Aug 27) |
+| --- | --- |
+| `index.html` + `src/main.tsx` | `src/routes/__root.tsx` and one file per screen |
+| Routes declared by hand | A generated route tree, **193 lines** I never edit |
+| `tsc --noEmit && vite build` | `vite build && tsc --noEmit`, because the route tree is generated during the build |
+| Client rendering only | Server rendering available per route |
+
+```text title="apps/backoffice/src/routes"
+__root.tsx
+index.tsx
+carriers.tsx
+dealers.tsx
+candidates.tsx
+discovery.tsx
+runs.index.tsx
+runs.$runId.tsx
+```
+
+The generated route tree is the part I like most. Every `<Link to="/carriers">` is checked against the files that exist. A typo in a path is a red squiggle, not a 404 in front of an operator.
+
+The order of the build script is a small detail with a reason: type-checking first would fail, because the route tree it needs does not exist until Vite generates it.
+
+## The bug: two Reacts in one house
+
+At one point the server render crashed with:
+
+```text
+TypeError: Cannot read properties of null (reading 'useContext')
+```
+
+The backoffice lives in a monorepo with a mobile app, a website and an API. The workspace's hoisted install had brought in **a second copy of React**. The router's provider was created with one copy and read with the other, so the context it looked for was simply not there.
+
+The fix was a single line of configuration with a long comment: **one React version, 19.3.0, pinned for the whole repository**. The comment is there so that nobody "cleans up" the pin six months from now and meets the same error.
+
+## Keeping it patched
+
+Moving to a framework also means following its security releases. In October a fix in TanStack Start's server package meant adding a minimum version to the workspace's overrides, next to the date and the reason. A framework with a server is a server you have to maintain.
+
+## Would I do it again?
+
+Yes, and earlier. The move took a day because the app was a day old. Every screen added before the switch would have been a screen to migrate. If a React app is going to have more than a handful of routes, start it on file-based routing from the first commit.

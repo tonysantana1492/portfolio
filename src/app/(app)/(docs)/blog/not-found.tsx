@@ -1,3 +1,4 @@
+import { Row } from "@/components/shared/blueprint";
 import { NotFound } from "@/components/shared/not-found";
 
 export const metadata = {
@@ -5,5 +6,9 @@ export const metadata = {
 };
 
 export default function NotFoundPage() {
-  return <NotFound />;
+  return (
+    <Row>
+      <NotFound />
+    </Row>
+  );
 }

@@ -100,8 +100,8 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
       <Button
         variant="secondary"
         className={cn(
-          "h-8 select-none gap-1.5 rounded-full bg-zinc-50 px-2.5 text-muted-foreground hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-900",
-          "not-dark:border dark:inset-shadow-[1px_1px_1px,0px_0px_2px] dark:inset-shadow-white/15"
+          "bp-btn h-8 select-none gap-1.5 rounded-full bg-surface pr-1.5 pl-2.5 text-muted-foreground hover:bg-surface",
+          "shadow-[inset_0_0_0_1px] shadow-edge"
         )}
         onClick={() => setOpen(true)}
       >
@@ -114,7 +114,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
           />
         </svg>
 
-        <span className="font-medium font-sans text-sm/4 sm:hidden">Search</span>
+        <span className="font-medium font-sans text-sm/4 max-sm:hidden">Search</span>
 
         <CommandMenuKbd className="hidden tracking-wider sm:in-[.os-macos_&]:flex">
           ⌘K

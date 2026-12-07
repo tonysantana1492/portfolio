@@ -1,0 +1,74 @@
+---
+title: "Nine days, nine betas: the story of shipping PressJet"
+author: "Tony Santana"
+description: "819 commits, 125,000 lines of Rust and a peak of 148 commits in one day. What happened between PressJet's first public commit and beta.9, including the bugs that taught me the most."
+tags: ["PressJet", "Rust", "Shipping"]
+image: /images/blog/pressjet-nine-days-nine-betas.webp
+createdAt: "2026-12-06T20:00:00Z"
+updatedAt: "2026-12-06T20:00:00Z"
+new: true
+---
+
+On November 27, 2026 at 8:22 in the evening I pushed the first public commit of [PressJet](/blog/building-a-native-pdf-engine). It was not a hello world: 203 files, about 10,000 lines of Rust, a layout engine with flexbox and pagination, a server with worker processes, and SDKs for TypeScript, Go, PHP and Python. Nine days later, on December 6, I tagged **beta.9**.
+
+This is what those nine days looked like from the inside.
+
+## The numbers
+
+| | First commit | beta.1 | Today |
+| --- | ---: | ---: | ---: |
+| Days since start | 0 | 1 | 9 |
+| Lines of Rust | ~9,900 | ~12,600 | **125,659** |
+| Crates | 2 | 3 | **6** |
+| Commits | 1 | 48 | **819** |
+
+```mermaid
+xychart-beta
+  title "Commits per day"
+  x-axis ["Nov 27", "Nov 28", "Nov 29", "Nov 30", "Dec 1", "Dec 2", "Dec 3", "Dec 4", "Dec 5", "Dec 6"]
+  y-axis "Commits" 0 --> 160
+  bar [14, 86, 81, 50, 38, 148, 110, 108, 99, 85]
+```
+
+Every new piece arrived as its own crate, roughly one a day: the HTML compiler on November 28, the in-process Rust SDK on December 1, the WebAssembly build on December 2, and PAdES signatures on December 3. December 2 was the busiest day, with **148 commits**, the day the browser build landed.
+
+## Day 1: the contract that would not fit
+
+The first real test was a 104-clause lease that Chromium printed in **47 pages**. PressJet printed **55**. Headings were tied to their whole first paragraph, so whenever a long paragraph could not fit, the heading and the paragraph both jumped to the next page and left a hole behind.
+
+The fix was to stop inventing my own rules and implement the ones print CSS already has: keep a heading with the next block, orphans and widows inherited like CSS, and vertical margins that disappear at the top of a page. The next run: **47 pages, every page starting on the same line as Chromium**, in 116 ms and 22 MiB instead of 406 ms and 569 MiB.
+
+## Day 7: a dependency bot broke main
+
+Text shaping started on rustybuzz. Nine minutes after the first commit, CI flagged it: the crate was unmaintained. Not a vulnerability, but a dead end. I migrated to HarfRust three days later.
+
+Then on December 4, an automated dependency update moved HarfRust to a new version and **main stopped compiling**. I pinned it back, ported the code to the new version the same day, and got a bonus: the shaping data for a Tibetan font dropped from **2.96 MiB to 1.63 MiB**.
+
+## The bug list I am oddly proud of
+
+- A `lineHeight: 1.3` made a 22 pt heading **overlap its own lines**. Fixed in beta.1.
+- Hidden 1 pt signature markers **printed as body text**. Fixed in beta.6.
+- HTML lists failed the PDF/UA accessibility check (veraPDF rule 7.2-17). Fixed before beta.3.
+- Writing the first agent tasks exposed a missing **⌀** glyph, so a fallback font shipped before the first benchmark run.
+
+## The experiment that made files 7.9× bigger
+
+On December 3 I wondered whether skipping compression would make rendering faster. It did not matter: files grew **7.9× on average and 15× on the performance cases**, and the memory gate failed. The commit was reverted the same day, and the revert is still in the history as a reminder that the gate exists for a reason.
+
+## Signatures in one push
+
+Beta.1 could only sign at PAdES B-B. On December 3 a single change added B-T, B-LT and B-LTA, validation, AES-256 encryption and KMS and HSM providers: **85 files and 13,275 lines**. The details are in [Signing PDFs that still verify in ten years](/blog/pressjet-pades-signatures).
+
+## The target I did not hit
+
+On the last day I measured how throughput scales with worker processes. The goal was **3.2× with four workers**. The result was **1.69× and 2.14×** on two identical runs. The first attempt had been even more instructive: every finished record locked the whole batch, about 50 seconds of waiting per 10,000 records.
+
+What did hold: I killed a worker with `SIGKILL` in the middle of a 12,000-document run and got **zero lost and zero duplicated documents**. That number matters more to me than the speedup, and the speedup is now a named task, not a secret.
+
+## What nine days taught me
+
+1. **Borrow the rules.** The fastest way to match a browser's pagination was to implement the browser's rules, not better ones.
+2. **Gates beat good intentions.** A memory gate caught an idea that sounded harmless.
+3. **Publish the misses.** A benchmark that only improves is marketing. A missed target with a plan is engineering.
+
+PressJet is in beta and moving fast. [Try it in the playground](https://pressjet.dev/playground/) or [read the source](https://github.com/tonysantana1492/pressjet).

@@ -1,0 +1,87 @@
+---
+title: "Slow, expensive and unsigned: why I ended up building PressJet"
+author: "Tony Santana"
+description: "I needed contracts rendered fast, on modest servers, and signed so nobody could change them after the fact. Every tool I tried failed at least one of those. This is the problem that turned into PressJet."
+tags: ["PressJet", "PDF", "Rust"]
+image: /images/blog/why-i-built-pressjet.webp
+createdAt: "2026-12-07T09:00:00Z"
+updatedAt: "2026-12-07T09:00:00Z"
+new: true
+---
+
+I did not set out to write a PDF engine. I set out to send an agreement, have people accept it, and keep a copy that would hold up if anyone ever disputed it. Building a PDF engine was what was left after everything else failed.
+
+## The problem looked small
+
+The documents were ordinary business paperwork: invoices, leases, service agreements. Some were one page. Some were forty. They came from application data, so the same template had to work with three line items or three hundred.
+
+I started where most teams start, with a headless browser. I had already written about [printing PDFs with Puppeteer on Vercel](/blog/print-pdf-in-vercel), and it works. It just did not work for this.
+
+## Problem 1: it was slow
+
+A browser has to start, load the page, lay out the whole document and print it. For a 17-page invoice with 500 line items, measured on the same small machine for every tool:
+
+| Renderer | Time | Memory |
+| --- | ---: | ---: |
+| Chromium via Gotenberg | 536.87 ms | 573.20 MiB |
+| Browserless | 804.84 ms | 817.73 MiB |
+| WeasyPrint | 2,419.25 ms | 117.82 MiB |
+| react-pdf | 2,524.93 ms | 173.69 MiB |
+
+Half a second to two and a half seconds per document is fine when someone clicks "download" once. It is not fine when a batch of agreements goes out at the end of the month, or when an AI agent renders a template ten times while fixing it.
+
+## Problem 2: it was expensive
+
+Look at the memory column again. **Over half a gigabyte for one invoice.** On a 47-page lease, Chromium peaked at **569 MiB**.
+
+That number decides your infrastructure. If every render can take 570 MiB, a 2 GB server handles three at a time, and the rest wait or crash. So you rent a dedicated machine with a lot of memory for a job that is mostly idle, or you pay a rendering service per document. Either way, the cost grows with every page your customers send.
+
+## Problem 3: nobody could prove the PDF was untouched
+
+This was the requirement that ended the search. An agreement is only useful if, two years later, you can show it is **exactly** what was accepted. That means:
+
+- a **digital signature** that breaks if a single byte changes,
+- a **timestamp** proving when it was signed,
+- the **certificate chain and revocation data stored inside the PDF**, so it still verifies when the issuer's servers are gone,
+- and an **archive timestamp** on top, so the evidence survives older algorithms becoming weak.
+
+That is PAdES, up to level **B-LTA**. Browsers do not sign at all. PDF libraries that sign usually stop at a basic signature. The services that do it well are hosted platforms: your agreement and your keys leave your infrastructure, and you pay per envelope.
+
+## The requirements nobody met
+
+I wrote down what I actually needed:
+
+| Requirement | Why |
+| --- | --- |
+| Fast on long documents | Month-end batches and agent loops |
+| Low memory per render | Run on small servers, scale cheaply |
+| Self-hosted | Agreements and keys stay with us |
+| Same input, same bytes | Prove nothing changed between renders |
+| Real pagination | Contracts with repeated headers and rows that never split |
+| PAdES B-B to B-LTA, plus validation | Legal weight that lasts |
+| Keys in an HSM or a cloud KMS | The private key never sits on the app server |
+
+Every tool I tried missed several rows. The fast ones could not paginate a contract. The ones that paginated well were browsers, with browser memory. The ones that signed were someone else's cloud.
+
+## So I built it
+
+PressJet is a native engine in Rust. It takes a JSON document or print HTML, lays it out and paginates it without a browser, and signs the result. On the same machine and the same invoice:
+
+| | Chromium via Gotenberg | **PressJet** |
+| --- | ---: | ---: |
+| 17-page invoice | 536.87 ms · 573.20 MiB | **52.73 ms · 25.65 MiB** |
+| 47-page lease | 405.6 ms · 569 MiB | **116.2 ms · 22 MiB** |
+| Same pages as Chromium on the lease | — | **47 of 47** |
+| PAdES signing | — | **B-B to B-LTA**, keys in PKCS#12, HSMs, AWS, Azure or Google KMS |
+
+At about 25 MiB per render, the same 2 GB server that ran three browser renders has room for dozens. A B-B signature adds about **5 ms**. Validating a B-LTA signature takes about **19 ms**, offline, from the evidence inside the PDF.
+
+On top of the signatures sits the workflow I needed in the first place: up to 32 signers in sequence or in parallel, and at the end a **sealed PDF** with the evidence of each acceptance next to it.
+
+## What I learned
+
+Before building something, write the requirements as a table and score every existing tool against it honestly. Most of the time a tool wins and you should use it. When every row has a red cell somewhere, you have found a real gap, and that is the only good reason to build your own.
+
+The rest of the story, from the first commit to beta.9 in nine days, is in [Nine days, nine betas](/blog/pressjet-nine-days-nine-betas). The details of each piece are in [how pagination works](/blog/pressjet-windowed-pagination), [the signatures](/blog/pressjet-pades-signatures) and [the benchmark method](/blog/benchmarking-pdf-renderers).
+
+[Try PressJet in the playground](https://pressjet.dev/playground/)

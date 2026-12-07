@@ -8,8 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-surface: var(--surface);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -96,6 +99,10 @@
   --selection: oklch(0.141 0.005 285.823);
   --selection-foreground: oklch(0.985 0 0);
   --info: oklch(0.67 0.17 244.98);
+  --brand: #0284c7;
+  --brand-foreground: #ffffff;
+  --surface: oklch(0.985 0 0);
+  --dots: color-mix(in oklab, var(--foreground) 12%, transparent);
 }
 
 .dark {
@@ -139,6 +146,10 @@
   --selection: oklch(0.985 0 0);
   --selection-foreground: oklch(0.141 0.005 285.823);
   --info: oklch(0.67 0.17 244.98);
+  --brand: #38bdf8;
+  --brand-foreground: #09090b;
+  --surface: #0c0c0f;
+  --dots: #232328;
 }
 
 @layer base {
@@ -159,7 +170,7 @@
   }
 
   body {
-    @apply overscroll-y-none bg-background font-sans text-foreground antialiased;
+    @apply overscroll-y-none bg-background bg-dots font-sans text-foreground antialiased;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
@@ -205,11 +216,11 @@
 }
 
 @utility screen-line-before {
-  @apply relative before:absolute before:top-0 before:-left-[100vw] before:-z-1 before:h-px before:w-[200vw] before:bg-edge;
+  @apply relative before:absolute before:top-0 before:-left-[100vw] before:z-0 before:h-px before:w-[200vw] before:bg-edge;
 }
 
 @utility screen-line-after {
-  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:-z-1 after:h-px after:w-[200vw] after:bg-edge;
+  @apply relative after:absolute after:bottom-0 after:-left-[100vw] after:z-0 after:h-px after:w-[200vw] after:bg-edge;
 }
 
 @layer components {
@@ -253,5 +264,326 @@
 
   [data-highlighted-line] {
     @apply bg-code-highlight;
+  }
+}
+
+/* ---------- Blueprint redesign ---------- */
+
+@utility bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, var(--dots) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    var(--pattern-foreground, var(--color-edge)) 0,
+    var(--pattern-foreground, var(--color-edge)) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+@keyframes bp-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes bp-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 70%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+@keyframes bp-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bp-wave {
+  0%,
+  100% {
+    filter: none;
+    transform: none;
+  }
+  50% {
+    filter: brightness(var(--wave-brightness, 1.3))
+      drop-shadow(0 0 var(--wave-glow, 1.5px) var(--color-brand));
+    transform: scale(var(--wave-scale, 1.08));
+  }
+}
+@keyframes bp-ticker {
+  0%,
+  28% {
+    transform: translateY(0);
+  }
+  33%,
+  61% {
+    transform: translateY(-1.5em);
+  }
+  66%,
+  94% {
+    transform: translateY(-3em);
+  }
+  100% {
+    transform: translateY(-4.5em);
+  }
+}
+@keyframes bp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@layer components {
+  .bp-rise {
+    animation: bp-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .bp-caret {
+    animation: bp-caret 1s steps(1) infinite;
+  }
+  .bp-pulse {
+    animation: bp-pulse 2.2s ease-out infinite;
+  }
+  .bp-marquee {
+    animation: bp-marquee 48s linear infinite;
+  }
+  .bp-marquee-wrap:hover .bp-marquee {
+    animation-play-state: paused;
+  }
+  /* Only days with activity shine, more on busier days; empty days stay still. */
+  .bp-wave:not([data-level="0"]) {
+    animation: bp-wave 3.6s ease-in-out infinite;
+  }
+  .bp-wave[data-level="3"] {
+    --wave-brightness: 1.4;
+    --wave-glow: 2.5px;
+    --wave-scale: 1.12;
+  }
+  .bp-wave[data-level="4"] {
+    --wave-brightness: 1.5;
+    --wave-glow: 4px;
+    --wave-scale: 1.15;
+  }
+  .bp-ticker {
+    animation: bp-ticker 9s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+  }
+  .bp-float {
+    animation: bp-float 5s ease-in-out infinite;
+  }
+
+  .bp-tile {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .bp-tile svg {
+    transition: filter 0.25s ease;
+  }
+  .bp-tile:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--tile-brand) 60%, transparent);
+    background-color: color-mix(in oklab, var(--tile-brand) 12%, var(--surface));
+    box-shadow: 0 12px 30px -12px color-mix(in oklab, var(--tile-brand) 80%, transparent);
+  }
+  .bp-tile:hover svg {
+    filter: drop-shadow(0 0 8px var(--tile-brand));
+  }
+
+  .bp-card img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bp-card:hover img {
+    transform: scale(1.045);
+  }
+  .bp-card:hover .bp-card-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .bp-card {
+    transition: background-color 0.3s ease;
+  }
+  .bp-card:hover {
+    background-color: var(--surface);
+  }
+
+  .bp-arrow {
+    transition: transform 0.2s ease;
+  }
+  .bp-link:hover .bp-arrow {
+    transform: translate(2px, -2px);
+  }
+  .bp-link {
+    transition: background-color 0.25s ease;
+  }
+  .bp-link:hover {
+    background-color: var(--surface);
+  }
+  .bp-btn {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      filter 0.2s ease;
+  }
+  .bp-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  /* Corner crosshair at the bottom edges of a column, used on section separators. */
+  .bp-cross {
+    position: absolute;
+    bottom: -5px;
+    width: 9px;
+    height: 9px;
+    background:
+      linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground)) center / 9px 1px
+      no-repeat,
+      linear-gradient(var(--color-muted-foreground), var(--color-muted-foreground)) center / 1px 9px
+      no-repeat;
+    opacity: 0.7;
+  }
+}
+
+/* A post takes the color of its cover; light mode keeps the darker brand for text contrast. */
+.dark [data-post-accent] {
+  --brand: var(--post-accent, #38bdf8);
+  --color-brand: var(--post-accent, #38bdf8);
+}
+
+/* Blog post body, styled after the redesign canvas: sans text, numbered sections, brand links. */
+@layer components {
+  .post-article {
+    counter-reset: post-section;
+    font-size: 16px;
+    line-height: 1.7;
+    color: color-mix(in oklab, var(--foreground) 84%, transparent);
+  }
+  .post-article > p:first-child {
+    font-size: 18px;
+    line-height: 31px;
+    color: color-mix(in oklab, var(--foreground) 92%, transparent);
+  }
+  .post-article p {
+    margin-block: 0 20px;
+  }
+  .post-article :is(p, li, td) a {
+    color: var(--foreground);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-brand);
+    text-underline-offset: 4px;
+  }
+  .post-article h2 {
+    counter-increment: post-section;
+    align-items: baseline;
+    gap: 12px;
+    margin: 40px 0 16px;
+    border: 0;
+    padding: 0;
+    font-size: 26px;
+    line-height: 34px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .post-article h2::before {
+    content: counter(post-section, decimal-leading-zero);
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-brand);
+  }
+  .post-article h2 > a,
+  .post-article h3 > a {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+  }
+  .post-article h3 {
+    margin: 28px 0 12px;
+    font-size: 19px;
+    line-height: 28px;
+    color: var(--foreground);
+  }
+  .post-article strong {
+    color: var(--foreground);
+  }
+  .post-article blockquote {
+    display: flex;
+    gap: 16px;
+    margin: 28px 0;
+    border: 0;
+    padding: 8px 0;
+    font-size: 24px;
+    line-height: 34px;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+    text-wrap: balance;
+  }
+  .post-article blockquote::before {
+    content: "\201C";
+    flex-shrink: 0;
+    font-size: 64px;
+    line-height: 52px;
+    font-weight: 700;
+    color: var(--color-brand);
+  }
+  .post-article blockquote p {
+    margin: 0;
+  }
+  .post-article blockquote p::before,
+  .post-article blockquote p::after {
+    content: none;
+  }
+  .post-article li::marker {
+    color: var(--color-brand);
+  }
+  .post-article img {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-rise,
+  .bp-caret,
+  .bp-pulse,
+  .bp-marquee,
+  .bp-wave,
+  .bp-ticker,
+  .bp-float {
+    animation: none !important;
+  }
+  .bp-tile,
+  .bp-card,
+  .bp-card img,
+  .bp-arrow,
+  .bp-btn {
+    transition: none !important;
   }
 }

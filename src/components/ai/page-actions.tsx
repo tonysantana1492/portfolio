@@ -17,7 +17,14 @@ const cache = new Map<string, string>();
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
+/** `pill` is the standalone "Copy page" button used in the page toolbars. */
+export function LLMCopyButton({
+  markdownUrl,
+  variant = "split",
+}: {
+  markdownUrl: string;
+  variant?: "split" | "pill";
+}) {
   const [state, setState] = useOptimistic<"idle" | "fetching" | "copied" | "failed">("idle");
   const [, startTransition] = useTransition();
 
@@ -53,6 +60,23 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
     });
   };
 
+  const icon =
+    state === "copied" ? <CheckIcon /> : state === "failed" ? <TriangleAlertIcon /> : <CopyIcon />;
+
+  if (variant === "pill") {
+    return (
+      <button
+        type="button"
+        className="bp-btn inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3 font-medium text-[13px] text-foreground shadow-[inset_0_0_0_1px] shadow-border disabled:opacity-50 [&_svg]:size-3.75"
+        disabled={state === "fetching"}
+        onClick={handleCopy}
+      >
+        {icon}
+        Copy page
+      </button>
+    );
+  }
+
   return (
     <Button
       variant="secondary"
@@ -60,13 +84,7 @@ export function LLMCopyButton({ markdownUrl }: { markdownUrl: string }) {
       disabled={state === "fetching"}
       onClick={handleCopy}
     >
-      {state === "copied" ? (
-        <CheckIcon />
-      ) : state === "failed" ? (
-        <TriangleAlertIcon />
-      ) : (
-        <CopyIcon />
-      )}
+      {icon}
       Page
     </Button>
   );

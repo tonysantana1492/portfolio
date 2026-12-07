@@ -1,32 +1,41 @@
 ---
 title: Welcome to tonysantana.dev
-description: A minimal portfolio, component registry, and blog to showcase my work as a Software Engineer.
+description: What this site is, how it is built, and what I write about here, from document engines in Rust to AI assistants inside real products.
+tags: ["Personal"]
 image: /images/blog/welcome.webp
 createdAt: 2025-09-21
-updatedAt: 2025-09-21
+updatedAt: 2026-12-06
 ---
 
-## Tech Stack
+This is where I keep my work in one place: a portfolio, a small component registry, and a blog where I write down how I built things and what I would do again.
 
-- Next.js 15
-- Tailwind CSS v4
-- shadcn/ui
+I am a senior full-stack engineer. Most of my days are spent on APIs, browser and mobile apps, and the infrastructure under them, in TypeScript, React, Next.js, NestJS and PostgreSQL. When documents get serious I switch to Rust and WebAssembly.
 
-## Featured
+## What I write about
 
-- Clean & modern design
-- Light & Dark theme support
-- vCard integration
-- SEO optimization: [JSON-LD schema](https://json-ld.org), sitemap, robots
-- AI-friendly [/llms.txt](https://llmstxt.org)
-- Installable PWA
+- **Document engines.** How [PressJet](/blog/building-a-native-pdf-engine) turns JSON and print HTML into paginated, signed PDFs, and why I stopped [printing with a headless browser](/blog/print-pdf-in-vercel) for that job.
+- **AI inside products.** Assistants that work with real data, ask before they act, and leave a person in charge of the change. See [Building an AI agent into a product workflow](/blog/building-an-ai-agent-into-a-product).
+- **Payments and other things that must not happen twice.** [One credit ledger across App Store, Google Play, and Stripe](/blog/one-credit-ledger-three-payment-providers).
+- **Tooling** that makes the day shorter, like my [terminal setup](/blog/awesome-terminal).
 
-## Blog
+## How the site is built
 
-- MDX & Markdown support
-- Access markdown by adding `.md` to URLs, e.g. `/blog/welcome.md`
-- Syntax Highlighting for better readability
-- RSS Feed for easy content distribution
-- Dynamic OG Images for rich previews
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, React Server Components) |
+| Styling | Tailwind CSS v4, shadcn/ui and Radix primitives |
+| Motion | Motion for small transitions |
+| Content | MDX with syntax highlighting, Mermaid diagrams and RSS |
+| PDF export | A print route rendered by headless Chromium on Vercel |
+| Hosting | Vercel, with analytics and Speed Insights |
 
-The source code is available on [GitHub](https://github.com/tonysantana1492/portfolio).
+## Small things I like about it
+
+- Light and dark themes that follow the system.
+- A downloadable vCard and a QR code for it on the home page.
+- A résumé that exports to PDF from the same data as the page.
+- SEO basics done properly: JSON-LD, sitemap, robots and dynamic Open Graph images.
+- An AI-friendly [/llms.txt](https://llmstxt.org), and every post as Markdown by adding `.md` to its URL, for example `/blog/welcome.md`.
+- Installable as a PWA.
+
+The source code is on [GitHub](https://github.com/tonysantana1492/portfolio). If something here is useful to you, take it.

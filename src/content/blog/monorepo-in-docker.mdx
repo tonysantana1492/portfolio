@@ -1,0 +1,57 @@
+---
+title: "A monorepo that runs entirely in Docker"
+author: "Tony Santana"
+description: "No Node on the host, 39 services in one Compose file, an 801-line launcher, a replica-set database and a fake AWS that sends real-looking email. How Hauler Network's development environment works, and what it cost."
+tags: ["Docker", "Monorepo", "Tooling"]
+image: /images/blog/monorepo-in-docker.webp
+createdAt: "2026-10-09T14:00:00Z"
+updatedAt: "2026-10-09T14:00:00Z"
+new: true
+---
+
+The rule in the Hauler Network repository is short and strict: **nothing runs on the host**. Not Node, not pnpm, not TypeScript, not Expo. Running `pnpm install` on your own machine is forbidden. Everything happens inside Linux containers built to match the ARM64 images that run in production on AWS.
+
+It sounds extreme. After a few months, it is the decision I defend the most.
+
+## Why go that far
+
+A monorepo with an API, a mobile app, a website, a backoffice and two PDF services has a lot of ways to break on one machine and not another: a different Node version, a native module compiled for macOS, a database that is not a replica set so transactions behave differently. Every one of those is a bug that does not exist in production.
+
+So the versions are pinned once, **Node 24.22.1** and **pnpm 11.28.2**, and the only thing a developer installs is Docker.
+
+## What runs locally
+
+| Piece | How it runs |
+| --- | --- |
+| Services in Compose | **~39** in an 856-line file |
+| Database | MongoDB as a **two-member replica set**, so transactions and secondary reads work like production |
+| Queues | 22 SQS queues created by Terraform against a local emulator |
+| Storage and email | S3 and SES emulated; email lands in a local inbox you can open |
+| AI | Bedrock answered by fixed stub replies, so tests never call a real model |
+
+The local cloud is **Floci**, an emulator that speaks the AWS APIs. It replaced MinIO in October, with a migration script that copied every local object across and verified it. The prize was one emulator for storage, queues, email and AI, with the queues created by Terraform rather than by hand.
+
+## One door: `./dev`
+
+Remembering 39 services is nobody's job, so the repository has one entry point: an **801-line launcher** with about **31 commands**. `./dev install`, `./dev run <script>`, `./dev e2e`, `./dev public-e2e`, `./dev ai-provider` and so on. A short Makefile covers the lifecycle: up, logs, restart, rebuild. The launcher replaced a set of PowerShell scripts in October, and it works the same on Linux, macOS and Windows.
+
+## Contracts are generated, boundaries are checked
+
+Two tools keep the pieces honest:
+
+- **Generated clients.** The mobile app and the backoffice call the API through a **7,321-line** client generated from its OpenAPI description. Translations are generated too, as typed functions. A renamed field or a missing translation parameter is a compile error, not a crash.
+- **Boundary checks.** A script fails the build if shared platform code imports product features, and another checks the API's architecture rules. Rules that live only in a document get broken; rules that fail the build do not.
+
+The dependency tree is guarded as well: about **45 security overrides**, each with the date and reason it was added, and installs refuse to run if the lockfile and the dependencies disagree.
+
+## The bug that only a monorepo can give you
+
+The backoffice once refused to render on the server with `Cannot read properties of null (reading 'useContext')`. The cause: two copies of React in the workspace, one pulled in through the hoisted install. Each copy had its own context, so the server render could not find the one the app had created. The fix was to pin a **single React version for the whole repository**, with a comment explaining why so nobody "fixes" it later.
+
+## What it costs
+
+- **Memory.** The database alone has a 3 GiB budget across its two members, and the full stack wants a capable machine.
+- **First start.** Building the images takes a while the first time.
+- **Indirection.** Every command goes through the launcher, which new contributors have to learn.
+
+What it buys is that "works on my machine" means "works in production", and that a new machine is ready with Docker and one command. For a single engineer, that is the difference between shipping and debugging environments.

@@ -1,0 +1,68 @@
+---
+title: "Paginating without starting over: how PressJet breaks pages"
+author: "Tony Santana"
+description: "Why naive pagination gets slower with every page, how PressJet lays out only what can decide the next cut, and the rules that keep headings, table rows and paragraphs where readers expect them."
+tags: ["PDF", "Layout", "Rust"]
+image: /images/blog/pressjet-windowed-pagination.webp
+createdAt: "2026-12-01T18:00:00Z"
+updatedAt: "2026-12-01T18:00:00Z"
+new: true
+---
+
+Laying out one page is a solved problem. Laying out page 37 of a lease, after a customer added three clauses to page 2, is where a document engine earns its keep. This post is about the part of [PressJet](/blog/building-a-native-pdf-engine) that decides where each page ends.
+
+## The trap: pagination that redoes everything
+
+The simple way to paginate is a loop: lay out the remaining content, find where the page overflows, cut there, and repeat with whatever is left. It is easy to get right and it is slow in exactly the documents that matter. Every iteration lays out the rest of the document again, so a 40-page contract does work proportional to the square of its length.
+
+```mermaid
+flowchart LR
+  A[Remaining content] --> B[Lay out]
+  B --> C{Overflows the page?}
+  C -->|yes| D[Cut, emit page]
+  D --> A
+  C -->|no| E[Last page]
+```
+
+## Lay out only what can decide the cut
+
+PressJet's paginator works in windows. For each page it lays out only the content that could influence where that page ends: enough to fill the page plus whatever the break rules need to look at, such as the heading that must stay with its next paragraph. When it cannot prove the window was enough, it falls back to a full layout pass for that page, so the shortcut never changes the result.
+
+Two details make this cheap:
+
+- **Nodes move, they are not copied.** Content that did not fit is handed to the next page as the same node, so the work already done on it is not thrown away.
+- **The fast path is tested against the slow one.** The test suite paginates documents both ways and compares the resulting trees node for node. A difference is a bug in the window logic, never an accepted approximation.
+
+On the published benchmarks the engine spends about **1.3 to 2.6 ms of CPU per page**.
+
+## The rules readers notice
+
+Speed is invisible when the page breaks are wrong. These are the behaviors I test on real-world documents rather than on toy examples:
+
+| Rule | What it prevents |
+| --- | --- |
+| Repeated table headers | Page 5 of an invoice showing numbers with no column names |
+| Rows that never split | Half of a line item at the bottom, the other half on the next page |
+| `keepWithNext` | A section heading stranded as the last line of a page |
+| `keepTogether` | A signature block divided across two pages |
+| Orphans and widows | A single line of a paragraph alone at the top or bottom |
+| Fixed headers and footers, `hideOnFirstPage` | A cover page carrying the running header |
+| "Page X of Y" | Totals that are only known after the last page is laid out |
+
+The last one is a good example of why pagination is its own phase. The footer on page 1 needs to know the page count, which is only known once the last page has been cut.
+
+## Matching the browser page for page
+
+Many teams arrive with print HTML that Chromium already renders, and the first question is always: will my 47-page document still be 47 pages? An early port took **55 pages** for a document Chromium laid out in **47**. Closing that gap meant matching CSS behaviors that are easy to overlook:
+
+- line height that follows CSS leading rather than font metrics alone,
+- vertical margins that disappear at the top of a new page, as browsers do,
+- and heading rules equivalent to `break-after: avoid`.
+
+Today five lease documents from 2 to 47 pages match Chromium page for page, from both the HTML and the JSON input, and the comparison checks where each page starts and the extracted text, not only the page count.
+
+## What I would tell someone building this
+
+Start with the slow, obviously correct paginator and keep it forever as the reference. Every optimization after that is a question with a yes-or-no answer: does it produce the same pages?
+
+[Read the document format](https://pressjet.dev/docs/) · [Try it in the playground](https://pressjet.dev/playground/)

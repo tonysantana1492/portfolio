@@ -10,12 +10,12 @@ export function IntroItem({
   href?: string;
 }) {
   return (
-    <div className="flex items-center gap-4 font-mono text-sm">
+    <div className="flex items-center gap-3 px-4 py-3.5 font-mono text-sm shadow-[1px_0_0,0_1px_0] shadow-edge">
       <div
-        className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-muted dark:inset-shadow-[1px_1px_1px,0px_0px_2px] dark:inset-shadow-white/15"
+        className="flex size-7.5 shrink-0 items-center justify-center rounded-[9px] bg-[color-mix(in_oklab,var(--color-brand)_14%,var(--color-muted))]"
         aria-hidden
       >
-        <Icon className="pointer-events-none size-4 text-muted-foreground" />
+        <Icon className="pointer-events-none size-4 text-brand" />
       </div>
 
       <p className="text-balance">

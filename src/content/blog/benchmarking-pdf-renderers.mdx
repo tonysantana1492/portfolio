@@ -1,0 +1,77 @@
+---
+title: "Benchmarking PDF renderers without fooling yourself"
+author: "Tony Santana"
+description: "The method behind PressJet's published numbers: one pinned CPU, warm requests, memory sampled from cgroups, and output checked page by page. Plus the results, including the target we missed."
+tags: ["PDF", "Benchmarks", "Rust"]
+image: /images/blog/benchmarking-pdf-renderers.webp
+createdAt: "2026-12-05T15:00:00Z"
+updatedAt: "2026-12-05T15:00:00Z"
+new: true
+---
+
+Every PDF library has a benchmark where it wins. Most of them measure a one-page "Hello world", on a laptop with turbo boost and twelve cores, and never open the PDF. When I published numbers for [PressJet](/blog/building-a-native-pdf-engine) I wanted a method someone else could rerun and argue with.
+
+## The rules
+
+<Steps>
+
+<Step>Render a document someone would ship</Step>
+
+The main fixture is a **500-item invoice that comes out at 17 pages**, with repeated table headers and totals. The lease suite adds five real-world contracts from 2 to 47 pages.
+
+<Step>Give every renderer the same small machine</Step>
+
+One **pinned logical CPU** and **1 GiB of memory** on an Intel i7-1265U. A renderer that is fast only when it can spread across twelve cores is measuring the laptop, not itself.
+
+<Step>Measure warm, sequential requests over HTTP</Step>
+
+**21 sequential requests after warm-up**, reporting the median. Everything goes through each tool's HTTP service, because that is how applications call them.
+
+<Step>Sample real memory</Step>
+
+CPU and RAM come from **cgroup v2, sampled every 5 ms**, so a short spike of a browser process is not missed.
+
+<Step>Open the PDF</Step>
+
+Every output is checked with Poppler: page count, where each page starts and the extracted text. A fast renderer that drops a clause fails the run.
+
+</Steps>
+
+## The results
+
+17-page invoice, median HTTP time and peak memory:
+
+| Renderer | Median time | Peak memory |
+| --- | ---: | ---: |
+| **PressJet (JSON)** | **52.73 ms** | **25.65 MiB** |
+| **PressJet (HTML)** | **108.21 ms** | **25.65 MiB** |
+| jsPDF | 133.56 ms | 47.01 MiB |
+| Gotenberg | 536.87 ms | 573.20 MiB |
+| Browserless | 804.84 ms | 817.73 MiB |
+| Dompdf | 902.41 ms | 94.64 MiB |
+| WeasyPrint | 2,419.25 ms | 117.82 MiB |
+| react-pdf | 2,524.93 ms | 173.69 MiB |
+
+On the 47-page lease, PressJet took **116.2 ms against 405.6 ms** for Chromium through Gotenberg, and peaked at **22 MiB against 569 MiB**, with the same 47 pages and the same text on each.
+
+A few more numbers from the same runs:
+
+- Process start to first healthy response: **6.2 to 6.8 ms**.
+- One-page documents: **592.8 PDFs per second** with one client, **791** with eight.
+- CPU per page: **1.3 to 2.6 ms**.
+
+## The target we missed
+
+PressJet runs each job in a worker process with its own memory limit and deadline. With four workers, I expected throughput to grow at least **3.2×**. It grew **1.69×** on one workload and **2.14×** on another. That target is marked as **not met** in the published results.
+
+The same test had a better story to tell: with one worker killed with `SIGKILL` in the middle of the run, **no document was lost or produced twice**. A missed scaling target is a performance task. A lost document would have been a design flaw.
+
+## What the numbers do not say
+
+- They describe these fixtures on this machine. Your documents will differ, which is why the fixtures and raw measurements are in the repository.
+- Browser-based renderers support far more of CSS than PressJet's print subset. If your document needs that, speed will not matter.
+- Medians hide tails. The raw data includes every request for anyone who wants the p95.
+
+If you think a number is unfair, the most useful reply is a pull request with a better fixture.
+
+[Performance methodology and raw data](https://pressjet.dev/docs/) · [Benchmark suite on GitHub](https://github.com/tonysantana1492/pressjet/tree/main/bench)

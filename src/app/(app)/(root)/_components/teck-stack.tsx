@@ -1,55 +1,107 @@
-import Image from "next/image";
-
-import { Panel, PanelContent, PanelHeader, PanelTitle } from "./panel";
-import { SimpleTooltip } from "@/components/ui/tooltip";
-import type { IProfile } from "@/content/profile";
+import { Row, SectionHeader } from "@/components/shared/blueprint";
+import type { IProfile, TechStack as TechStackItem } from "@/content/profile";
+import { TECH_ICONS } from "@/content/tech-icons";
 import { cn } from "@/lib/utils";
 
+/** `compact` is the résumé version: no marquee, no counts, smaller tiles. */
 export function TeckStack({
   profile,
-  className,
-}: React.ComponentProps<typeof Panel> & { profile: IProfile }) {
+  index = "05",
+  compact = false,
+}: {
+  profile: IProfile;
+  index?: string;
+  compact?: boolean;
+}) {
   const techStack = profile.sections.techStack;
   const items = techStack?.items ?? [];
-  const name = techStack?.name ?? "";
-  const id = techStack?.id ?? "";
+
+  const groups = new Map<string, TechStackItem[]>();
+  for (const item of items) {
+    const group = item.categories[0] ?? "Other";
+    groups.set(group, [...(groups.get(group) ?? []), item]);
+  }
 
   return (
-    <Panel className={className} id={id}>
-      <PanelHeader>
-        <PanelTitle>{name}</PanelTitle>
-      </PanelHeader>
+    <section id={techStack?.id}>
+      <SectionHeader
+        index={index}
+        title={techStack?.name ?? "Tech Stack"}
+        aside={
+          compact ? undefined : (
+            <span className="font-mono text-muted-foreground text-xs">{items.length} tools</span>
+          )
+        }
+      />
 
-      <PanelContent
-        className={cn(
-          "[--pattern-foreground:var(--color-zinc-950)]/5 dark:[--pattern-foreground:var(--color-white)]/5",
-          "bg-[radial-gradient(var(--pattern-foreground)_1px,transparent_0)] bg-center bg-size-[10px_10px]",
-          "bg-zinc-950/0.75 dark:bg-white/0.75"
-        )}
-      >
-        <ul className="flex select-none flex-wrap gap-4">
-          {items.map((tech) => (
-            <li key={tech.key} className="flex">
-              <SimpleTooltip content={tech.title}>
+      {!compact && (
+        <Row innerClassName="bp-marquee-wrap overflow-hidden bg-surface py-3.5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+          <div className="bp-marquee flex w-max gap-7 pl-7" aria-hidden>
+            {[...items, ...items].map((tech, index) => (
+              <span
+                // biome-ignore lint/suspicious/noArrayIndexKey: the list is repeated once for a seamless loop.
+                key={`${tech.key}-${index}`}
+                className="inline-flex items-center gap-2 whitespace-nowrap font-medium text-foreground/85 text-sm"
+              >
+                <TechMark itemKey={tech.key} size={20} />
+                {tech.title}
+              </span>
+            ))}
+          </div>
+        </Row>
+      )}
+
+      {[...groups.entries()].map(([group, groupItems]) => (
+        <Row key={group} innerClassName="grid grid-cols-[150px_minmax(0,1fr)] max-sm:grid-cols-1">
+          <div
+            className={cn(
+              "flex flex-col gap-0.5 border-edge px-4 max-sm:border-b sm:border-r",
+              compact ? "py-3" : "py-3.5"
+            )}
+          >
+            <span className="font-medium font-mono text-foreground/90 text-xs uppercase tracking-[0.08em]">
+              {group}
+            </span>
+            {!compact && (
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {groupItems.length} {groupItems.length === 1 ? "tool" : "tools"}
+              </span>
+            )}
+          </div>
+          <ul className={cn("flex flex-wrap", compact ? "gap-1.5 px-3 py-2.5" : "gap-2 p-3")}>
+            {groupItems.map((tech) => (
+              <li key={tech.key} className="flex">
                 <a
                   href={tech.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={tech.title}
+                  className={cn(
+                    "bp-tile inline-flex items-center border border-border bg-surface font-medium text-[13px] text-foreground/90",
+                    compact
+                      ? "h-7.5 gap-1.75 rounded-lg pr-2.5 pl-2"
+                      : "h-9 gap-2 rounded-[10px] pr-3 pl-2.5"
+                  )}
+                  style={{ "--tile-brand": TECH_ICONS[tech.key]?.color } as React.CSSProperties}
                 >
-                  <Image
-                    src={`/tech-icons/${tech.key}.svg`}
-                    alt=""
-                    width={36}
-                    height={36}
-                    unoptimized
-                  />
+                  <TechMark itemKey={tech.key} size={compact ? 16 : 18} />
+                  {tech.title}
                 </a>
-              </SimpleTooltip>
-            </li>
-          ))}
-        </ul>
-      </PanelContent>
-    </Panel>
+              </li>
+            ))}
+          </ul>
+        </Row>
+      ))}
+    </section>
+  );
+}
+
+function TechMark({ itemKey, size }: { itemKey: string; size: number }) {
+  const icon = TECH_ICONS[itemKey];
+  if (!icon) return null;
+
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="shrink-0">
+      <path d={icon.path} fill={icon.color} fillRule={icon.fillRule ?? "nonzero"} />
+    </svg>
   );
 }

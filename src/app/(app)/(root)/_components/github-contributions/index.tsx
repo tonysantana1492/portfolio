@@ -1,16 +1,17 @@
 import { Suspense } from "react";
 
-import { Panel } from "../panel";
 import { GitHubContributionFallback, GitHubContributionGraph } from "./graph";
+import { Row, SectionHeader } from "@/components/shared/blueprint";
 
 export function GitHubContributions() {
   return (
-    <Panel>
-      <h2 className="sr-only">GitHub Contributions</h2>
-
-      <Suspense fallback={<GitHubContributionFallback />}>
-        <GitHubContributionGraph />
-      </Suspense>
-    </Panel>
+    <section>
+      <SectionHeader index="04" title="GitHub Contributions" />
+      <Row innerClassName="px-2 py-3">
+        <Suspense fallback={<GitHubContributionFallback />}>
+          <GitHubContributionGraph />
+        </Suspense>
+      </Row>
+    </section>
   );
 }

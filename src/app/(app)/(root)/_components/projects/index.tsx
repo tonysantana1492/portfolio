@@ -1,28 +1,21 @@
-import { Panel, PanelHeader, PanelTitle } from "../panel";
 import { ProjectItem } from "./project-item";
-import { CollapsibleList } from "@/components/shared/collapsible-list";
+import { SectionHeader } from "@/components/shared/blueprint";
 import type { IProfile } from "@/content/profile";
 
-export function Projects({
-  className,
-  profile,
-}: React.ComponentProps<typeof Panel> & { profile: IProfile }) {
-  return (
-    <Panel className={className} id={profile.sections.projects?.id}>
-      <PanelHeader>
-        <PanelTitle>
-          {profile.sections.projects?.name}
-          <sup className="ml-1 select-none font-mono text-muted-foreground text-sm">
-            ({profile.sections.projects?.items.length})
-          </sup>
-        </PanelTitle>
-      </PanelHeader>
+export function Projects({ profile }: { profile: IProfile }) {
+  const projects = profile.sections.projects;
+  const items = projects?.items ?? [];
 
-      <CollapsibleList
-        items={profile.sections.projects?.items ?? []}
-        max={4}
-        renderItem={(item) => <ProjectItem project={item} />}
-      />
-    </Panel>
+  return (
+    <section id={projects?.id}>
+      <SectionHeader index="02" title={projects?.name ?? "Projects"}>
+        <sup className="ml-1.5 select-none font-mono font-normal text-[13px] text-muted-foreground">
+          ({items.length})
+        </sup>
+      </SectionHeader>
+      {items.map((project, index) => (
+        <ProjectItem key={project.id} project={project} index={index} />
+      ))}
+    </section>
   );
 }

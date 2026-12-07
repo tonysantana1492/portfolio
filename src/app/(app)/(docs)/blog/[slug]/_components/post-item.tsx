@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { format } from "date-fns";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
 import { PinIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
 import type { Post } from "@/types/post";
+
+dayjs.extend(utc);
 
 export function PostItem({
   post,
@@ -13,63 +15,47 @@ export function PostItem({
   post: Post;
   shouldPreloadImage?: boolean;
 }) {
+  const { title, image, pinned, createdAt, tags = [] } = post.metadata;
+
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className={cn(
-        "group/post flex flex-col gap-2 p-2",
-        "max-sm:screen-line-before max-sm:screen-line-after",
-        "sm:nth-[2n+1]:screen-line-before sm:nth-[2n+1]:screen-line-after"
-      )}
+      className="bp-card flex flex-col gap-2.5 p-3 shadow-[1px_0_0,0_1px_0] shadow-edge"
     >
-      {post.metadata.image && (
-        <div className="relative select-none [&_img]:aspect-1200/630 [&_img]:rounded-xl">
+      {image && (
+        <span className="relative block overflow-hidden rounded-xl shadow-[0_0_0_1px] shadow-border">
           <Image
-            src={post.metadata.image}
-            alt={post.metadata.title}
+            src={image}
+            alt={title}
             width={1200}
             height={630}
-            quality={100}
             priority={shouldPreloadImage}
-            unoptimized
+            className="block aspect-1200/630 w-full object-cover"
           />
-
-          <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-black/10 ring-inset dark:ring-white/10" />
-
-          {/* {post.metadata.new && (
-            <span className="absolute top-1.5 right-1.5 rounded-md bg-info px-1.5 font-mono text-sm font-medium text-white text-shadow-xs">
-              New
-            </span>
-          )} */}
-
-          {post.metadata.pinned && (
-            <span className="absolute top-1.5 right-1.5 flex size-6 items-center justify-center rounded-md bg-secondary">
-              <PinIcon className="size-4 rotate-45 text-secondary-foreground" />
+          {pinned && (
+            <span className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-md bg-zinc-950/75 text-zinc-50 backdrop-blur-sm">
+              <PinIcon className="size-3.5 rotate-45" />
               <span className="sr-only">Pinned</span>
             </span>
           )}
-        </div>
+        </span>
       )}
 
-      <div className="flex flex-col gap-1 p-2">
-        <h3 className="text-balance font-medium text-lg leading-snug underline-offset-4 group-hover/post:underline">
-          {post.metadata.title}
-          {post.metadata.new && (
-            <span className="ml-2 inline-block size-2 -translate-y-px rounded-full bg-info">
-              <span className="sr-only">New</span>
-            </span>
-          )}
-        </h3>
+      <span className="bp-card-title text-balance font-medium text-[17px] leading-6">
+        {title}
+        {post.metadata.new && (
+          <span className="ml-2 inline-block size-2 -translate-y-px rounded-full bg-brand">
+            <span className="sr-only">New</span>
+          </span>
+        )}
+      </span>
 
-        <dl>
-          <dt className="sr-only">Published on</dt>
-          <dd className="text-muted-foreground text-sm">
-            <time dateTime={new Date(post.metadata.createdAt).toISOString()}>
-              {format(new Date(post.metadata.createdAt), "dd.MM.yyyy")}
-            </time>
-          </dd>
-        </dl>
-      </div>
+      <span className="font-mono text-muted-foreground text-xs">
+        <time dateTime={dayjs.utc(createdAt).toISOString()}>
+          {dayjs.utc(createdAt).format("MM.DD.YYYY")}
+        </time>
+        {tags.length > 0 && <> · {tags.join(" / ")}</>}
+      </span>
     </Link>
   );
 }

@@ -1,0 +1,52 @@
+---
+title: "Releasing a car with no signal: signed credentials that work offline"
+author: "Tony Santana"
+description: "Pickups happen in parking garages and rural lots. How Hauler Network lets a driver verify a vehicle release with no connection, using a signed credential, an expiry and a fallback code, and replays queued actions safely later."
+tags: ["Mobile", "Security", "Offline"]
+image: /images/blog/offline-vehicle-release.webp
+createdAt: "2026-11-13T12:30:00Z"
+updatedAt: "2026-11-13T12:30:00Z"
+new: true
+---
+
+Car transport has a moment of truth: the driver arrives, someone hands over the keys, and both sides need to know the release is legitimate. That moment often happens in an underground garage, an auction lot or a rural dealership with one bar of signal. An app that needs the server to say yes will fail exactly there.
+
+At Hauler Network I worked on making that handover work offline without making it easier to fake.
+
+## Verify a signature, not a server response
+
+When a release is saved, the server issues a **release credential**: a small document that names the release authorization and the trip it belongs to, signed with **ECDSA P-256**. The driver's phone downloads it while it still has a connection. The public key that checks it ships inside the app, so verification never has to ask anyone.
+
+```mermaid
+sequenceDiagram
+  participant S as Server
+  participant D as Driver's phone
+  participant R as Person releasing the car
+  S->>D: signed release credential (while online)
+  Note over D: later, no signal
+  R->>D: says the release code
+  D->>D: check signature, trip, expiry, code
+  D-->>R: verified: keys can be handed over
+  Note over D: queued, replayed when online
+```
+
+At pickup, the phone checks everything locally: the signature is valid, the credential belongs to this authorization and this trip, it has not expired, and the release code matches. None of that needs the network, and none of it can be forged without the server's private key.
+
+## A release code that is not stored in clear
+
+The credential alone is not enough; the person handing over the car also gives the driver a **release code**. The credential carries that code only as a **salted SHA-256 hash**. The driver types what they are told, the app hashes it with the salt and compares. The plain code never sits on the driver's phone, and because the hash is inside the signed credential, it cannot be swapped for another one.
+
+## Expiry keeps old credentials harmless
+
+Every credential has an expiry. A screenshot from last week or a credential for a cancelled release stops working on its own, without the phone having to receive a revocation it may never get while offline.
+
+## Queue actions with an owner and a timestamp
+
+Offline verification is half the job. The arrival, the handover and the next steps still have to reach the server. The app queues them with two rules:
+
+- **Every queued action has an owner**, the user and workspace that created it. An entry without an owner is never replayed. If someone signs out and another user signs in on the same phone, nothing from the first session is sent as the second user.
+- **Arrivals keep the time of the tap**, one per stop, not the time the queue was flushed. A driver who reconnects two hours later still records when they actually arrived.
+
+## What made it work
+
+The design choice that unlocked everything was deciding what the phone may decide alone. Checking a signature and an expiry is safe offline. Changing who owns a trip is not. Once that line was clear, the offline flow became a small, auditable set of checks instead of a second copy of the backend on the phone.

@@ -1,0 +1,66 @@
+---
+title: "Signing PDFs that still verify in ten years: PAdES in Rust"
+author: "Tony Santana"
+description: "What the PAdES levels B-B, B-T, B-LT and B-LTA actually add, how PressJet signs and validates them offline, where the keys can live, and what I have not verified yet."
+tags: ["PDF", "Signatures", "Rust"]
+image: /images/blog/pressjet-pades-signatures.webp
+createdAt: "2026-12-03T16:00:00Z"
+updatedAt: "2026-12-03T16:00:00Z"
+new: true
+---
+
+Generating a contract is half the job. The other half is proving, years later, that nobody changed it after it was signed. PDFs have a standard for that, PAdES, and [PressJet](/blog/building-a-native-pdf-engine) implements it in Rust, in its own crate, `pressjet-pades`.
+
+## The four levels, in plain words
+
+Each level keeps everything from the previous one and adds something a verifier will need later.
+
+| Level | Adds | Answers the question |
+| --- | --- | --- |
+| **B-B** | The signature and the signer's certificate | Who signed, and was the file changed afterwards? |
+| **B-T** | A trusted timestamp | When did the signature exist? |
+| **B-LT** | Certificate chains and revocation data stored in the PDF | Was the certificate valid then, even if the CA is offline now? |
+| **B-LTA** | A document timestamp over all of the above | Does the evidence survive the original algorithms getting weaker? |
+
+```mermaid
+flowchart LR
+  BB[B-B<br/>signature] --> BT[B-T<br/>+ timestamp]
+  BT --> BLT[B-LT<br/>+ chains and revocation]
+  BLT --> BLTA[B-LTA<br/>+ archive timestamp]
+```
+
+The first release of PressJet shipped B-B only. B-T to B-LTA, validation and external key providers came later.
+
+## Certify, then let others sign
+
+A PDF can be **certified** by its author with DocMDP, which declares what may change after certification: nothing (level 1), only form fields and signatures (level 2), or also annotations (level 3). That is how a template locks its clauses and still accepts signatures from the parties.
+
+## Validation without the internet
+
+`POST /v1/validate-signatures` checks every signature and returns the indications defined in ETSI EN 319 102-1. It works **offline**, from the validation data stored inside the PDF itself, which is the whole point of B-LT and B-LTA: the evidence travels with the document.
+
+Algorithms supported: RSA with PKCS#1 v1.5 and PSS, and ECDSA on P-256, P-384 and P-521.
+
+## Where the private key lives
+
+Keys rarely belong on the application server. PressJet signs through providers:
+
+- PKCS#12 files for development and simple deployments,
+- PKCS#11 for hardware security modules,
+- AWS KMS, Azure Key Vault and Google Cloud KMS.
+
+The engine computes the digest and asks the provider to sign it, so a cloud KMS key never leaves the KMS.
+
+## Fast enough to sign everything
+
+Measured in-process: a **B-B signature with RSA-2048 takes 5.32 ms**, and **validating a P-256 B-LTA signature takes 19.26 ms**. Signing is cheap enough to apply to every document rather than only the ones someone remembered to sign.
+
+## From one signature to a signing workflow
+
+On top of the cryptography sit the workflows: up to 32 signers in sequence or in parallel, agreements stored in PostgreSQL, and at the end a sealed PDF with the evidence of each acceptance next to it. Teams that already have their own database can use the signing API instead and keep agreements where they are.
+
+## What I have not verified yet
+
+The PKCS#11 tests run against SoftHSM and the cloud KMS tests use simulated transports. Validation in Adobe Acrobat and use with production HSMs and KMS keys are **not verified yet**, and the documentation says so. Signatures are a field where a confident claim you have not tested is worse than no claim at all.
+
+[Read the signatures guide](https://pressjet.dev/docs/) · [See the signing workflow](https://pressjet.dev/signing/)

@@ -14,7 +14,7 @@ export function ToggleTheme() {
   }, [resolvedTheme, setTheme]);
 
   return (
-    <Button variant="outline" size="icon" onClick={handleToggle}>
+    <Button variant="ghost" size="icon" className="bp-btn size-9" onClick={handleToggle}>
       <MoonStarIcon className="hidden text-primary [html.dark_&]:block" />
       <SunIcon className="hidden text-primary [html.light_&]:block" />
       <span className="sr-only">Toggle Theme</span>
