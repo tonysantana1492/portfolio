@@ -1,3 +1,5 @@
+import { isValidElement } from "react";
+
 import { CodeTabs } from "./code-tabs";
 import { getIconForLanguageExtension, Icons } from "./icons";
 import type { MDXRemoteProps } from "next-mdx-remote/rsc";
@@ -28,6 +30,11 @@ import { rehypeNpmCommand } from "@/lib/rehype-npm-command";
 import { remarkCodeImport } from "@/lib/remark-code-import";
 import type { NpmCommands } from "@/lib/unist";
 import { cn } from "@/lib/utils";
+
+function isMermaidCode(children: React.ReactNode) {
+  if (!isValidElement<{ className?: string }>(children)) return false;
+  return /\blanguage-mermaid\b/.test(children.props.className ?? "");
+}
 
 export const components: MDXRemoteProps["components"] = {
   h1: (props: React.ComponentProps<"h1">) => <Heading as="h1" {...props} />,
@@ -76,6 +83,11 @@ export const components: MDXRemoteProps["components"] = {
     __rawString__?: string;
   } & NpmCommands) {
     const isNpmCommand = __pnpm__ && __yarn__ && __npm__ && __bun__;
+
+    // Mermaid fences render as diagrams; they need neither the code block's box nor a copy button.
+    if (isMermaidCode(props.children)) {
+      return <>{props.children}</>;
+    }
 
     if (isNpmCommand) {
       return (
