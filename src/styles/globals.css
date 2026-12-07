@@ -368,6 +368,11 @@
   .bp-wave:not([data-level="0"]) {
     animation: bp-wave 3.6s ease-in-out infinite;
   }
+  /* ScrollPausedAnimations stops the wave while the page scrolls or the graph is off screen:
+     the cells are SVG, so each animated frame is a repaint the compositor cannot take over. */
+  [data-animations="paused"] .bp-wave {
+    animation-play-state: paused;
+  }
   .bp-wave[data-level="3"] {
     --wave-brightness: 1.4;
     --wave-glow: 2.5px;
