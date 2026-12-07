@@ -1,11 +1,11 @@
 ---
 title: "A layout report a coding agent can act on"
 author: "Tony Santana"
-description: "Agents are good at writing templates and bad at looking at PDFs. PressJet's layout report turns a rendered document into findings with a location and a fix, and in our study agents finished faster and used fewer tokens."
+description: "Agents are good at writing templates and bad at looking at PDFs. PressJet's layout report turns a rendered document into findings with a location and a fix, and our study measured agents using the PressJet tools and instructions together."
 tags: ["PDF", "AI", "Agents"]
 image: /images/blog/pressjet-layout-report-for-agents.webp
 createdAt: "2026-12-04T17:00:00Z"
-updatedAt: "2026-12-04T17:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -13,16 +13,16 @@ Ask a coding agent to build an invoice template and it will happily write one. A
 
 ## What the report says
 
-`pressjet check`, `pressjet render` and `POST /v1/check` return the same structure:
+`POST /v1/check` returns the report as JSON. The CLI’s `pressjet check` presents the findings as text. Here is a warning-only example.
 
 ```json title="Layout report (trimmed)"
 {
-  "ok": false,
+  "ok": true,
   "pageCount": 3,
   "pages": [
-    { "number": 1, "filled": 0.94 },
-    { "number": 2, "filled": 0.97 },
-    { "number": 3, "filled": 0.08 }
+    { "number": 1, "width": 595.3, "height": 841.9, "filled": 0.94 },
+    { "number": 2, "width": 595.3, "height": 841.9, "filled": 0.97 },
+    { "number": 3, "width": 595.3, "height": 841.9, "filled": 0.08 }
   ],
   "diagnostics": [
     {
@@ -37,7 +37,7 @@ Ask a coding agent to build an invoice template and it will happily write one. A
 }
 ```
 
-Every finding has a stable `code`, a `severity`, a **JSON Pointer** to the node that caused it, the page it is on, a human message and a suggested `fix`. The example values are illustrative; the shape is the real one, published as a JSON Schema.
+Every finding has a stable `code`, a `severity`, a **JSON Pointer** to the node that caused it, the page it is on, a human message and a suggested `fix`. The example values are illustrative; the shape follows the [published JSON Schema](https://github.com/tonysantana1492/pressjet/blob/main/spec/check.schema.json). A warning alone leaves `ok` true.
 
 ## Only things a machine can measure
 
@@ -59,7 +59,7 @@ An agent can fix every one of these without an opinion about design, and a perso
 A few constraints make the report safe to feed straight back into a model:
 
 - **At most 50 diagnostics.** A broken template does not flood the context window.
-- **Errors are never displaced by warnings.** If something is truly wrong, it is in the list.
+- **Errors take priority over warnings.** The `dropped` count records findings beyond the cap.
 - **A document that cannot render still returns a report**, not an HTTP error, so the agent learns why.
 - `pressjet inspect --json-report` goes deeper when needed: box trees, which fonts were used, why each page broke and how long each phase took.
 
@@ -68,7 +68,7 @@ flowchart LR
   A[Agent writes template] --> B[pressjet check]
   B -->|diagnostics with pointer + fix| C[Agent edits that node]
   C --> B
-  B -->|ok: true| D[Template approved]
+  B -->|review output and warnings| D[Template approved]
   D --> E[App fills it with data, no model call]
 ```
 
@@ -80,7 +80,7 @@ The same engine runs as an MCP server, over stdio or at `/mcp` on the HTTP servi
 
 ## Did it help?
 
-We measured it. Four documents, five runs each, with and without PressJet's tools:
+We tried four documents, five runs each, with and without the PressJet toolset and instructions. The [study notes](https://github.com/tonysantana1492/pressjet/blob/main/bench/agents/results/2026-11-29-phase2/README.md) describe a Claude rerun after template and instruction changes, as well as cache effects. The comparison measures the combined workflow.
 
 | Agent | Output tokens | Time | PDFs passing review |
 | --- | --- | --- | --- |

@@ -5,9 +5,9 @@ export const PRESSJET = {
   description:
     "I built PressJet, a native Rust engine that generates, inspects and signs PDFs. It turns JSON or print HTML into paginated documents without a browser, gives coding agents a layout report they can act on, and signs with PAdES up to B-LTA. It runs as a CLI, an HTTP service, an MCP server, or in the browser through WebAssembly.",
   facts: [
-    { value: "53 ms", label: "17-page invoice" },
-    { value: "26 MiB", label: "peak memory" },
-    { value: "47 / 47", label: "pages match Chromium" },
+    { value: "53 ms", label: "17-page invoice from JSON" },
+    { value: "26 MiB", label: "sampled invoice container memory" },
+    { value: "47 / 47", label: "synthetic lease pages matched by text" },
     { value: "B-LTA", label: "PAdES signatures" },
   ],
 } as const;

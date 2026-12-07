@@ -1,11 +1,11 @@
 ---
 title: "Deleting 1,897 strings: translations that fail at compile time"
 author: "Tony Santana"
-description: "How Hauler Network moved its English and Spanish copy to generated, typed functions over ICU messages: a missing parameter is a build error, unused copy gets pruned automatically, and a text edit shows up on a phone in under a second."
+description: "How Hauler Network moved its English and Spanish copy to generated, typed functions over ICU messages: a missing parameter is a build error, unused copy gets pruned automatically, and three warm text updates reached a phone in under a second."
 tags: ["TypeScript", "i18n", "DX"]
 image: /images/blog/typed-translations.webp
 createdAt: "2026-10-29T11:00:00Z"
-updatedAt: "2026-10-29T11:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -50,7 +50,7 @@ The mobile app also loads each language's copy **only when it is needed**, inste
 ## What changed
 
 - Copy lives in one JSON file per language. An invalid ICU message prints an error and the last valid version stays live, so a typo never blanks a screen.
-- Every message has autocomplete, and every mistake is a compile error.
+- Every generated message has autocomplete. Type checking catches missing messages and mismatched arguments at typed call sites.
 - "Is this key used anywhere?" is a script, not a question.
 
 If your app has more than one language, give your copy the same type safety as your API.

@@ -173,14 +173,14 @@ export interface IProfile {
   };
 }
 
-/** The year I started working as a software engineer; drives the "years building software" figures. */
+/** The year I started working in technology as a network administrator. */
 export const CAREER_START_YEAR = 2016;
 
 export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-05",
+  dateUpdated: "2026-12-07",
   dateDeleted: "",
   isActive: true,
 
@@ -273,9 +273,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I have spent **10 years** turning hard problems into software people rely on every day, from the network infrastructure of an air navigation company to retail platforms, healthcare products and my own document engine.
+      content: `I started in network administration in **2016** and moved into software engineering in **2018**. Since then I have worked on retail platforms, healthcare products and my own document engine.
 
-Lately my focus is **bringing AI into real applications**: assistants that work with live business data, ask before they act and prepare changes a person reviews and can undo; provider layers that switch between OpenAI, Anthropic and AWS Bedrock without touching a feature; and agent workflows built with LangChain, LangGraph, MCP and n8n. I build the whole path, from the NestJS or Next.js backend to the React and React Native screens where people use it.`,
+Lately my focus is **bringing AI into real applications**: assistants that work with business data, ask before they act and prepare changes for a person to review; provider layers that switch between OpenAI, Anthropic and AWS Bedrock without touching a feature; and agent workflows built with LangChain, LangGraph, MCP and n8n. I build the whole path, from the NestJS or Next.js backend to the React and React Native screens where people use it.`,
       items: [],
     },
     techStack: {
@@ -594,13 +594,13 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           logo: "/images/projects/pressjet.svg",
           skills: ["Rust", "WebAssembly", "PDF", "PAdES", "MCP", "OpenAPI", "Docker", "Helm"],
           isExpanded: true,
-          description: `Native Rust infrastructure for generating, inspecting, processing and signing PDFs. It turns a typed JSON document or print HTML into paginated documents without a browser: 17 pages in about 53 ms with 26 MiB of memory, and the same pages as Chromium on real 47-page contracts.
+          description: `Native Rust infrastructure for generating, inspecting, processing and signing PDFs. It turns a typed JSON document or print HTML into paginated documents without a browser. In the published single-CPU benchmark, a 17-page invoice took a median of 53 ms from JSON and 108 ms from HTML, with about 26 MiB of sampled container memory. A synthetic 47-page lease matched Chromium on page count and the benchmark’s text checks.
 
 - **Pagination you can trust.** Repeated table headers, rows that never split, keep-with-next, orphans and widows, fixed headers and footers, Page X of Y.
 - **Real typography.** OpenType shaping, right-to-left text, hyphenation by language, balanced line breaking and custom fonts.
 - **Charts, barcodes and SVG.** Bar, line, area, pie, donut and scatter charts; QR, PDF417, Data Matrix and Code 128 as vectors.
-- **Layout report for AI agents.** Findings with a JSON Pointer and a fix. Agents finished up to 45% faster with up to 53% fewer output tokens.
-- **PAdES signatures.** B-B to B-LTA, DocMDP certification and offline validation, with keys in PKCS#12, HSMs, AWS, Azure or Google KMS.
+- **Layout report for AI agents.** Findings with a JSON Pointer and a fix. In a small study using PressJet tools and instructions together, Codex took 45% less time and generated 53% fewer output tokens.
+- **PAdES signatures.** B-B to B-LTA, DocMDP certification and offline validation with configured trust roots. The HSM and cloud KMS integrations were tested with SoftHSM and simulated transports.
 - **Signing workflows.** Up to 32 signers in sequence or parallel, then a sealed PDF with the evidence of every acceptance.
 - **Archive and accessibility.** PDF/A-2b, 3b, 4 and 4f, PDF/UA-1 and UA-2, and Factur-X e-invoices.
 - **Runs everywhere.** CLI, HTTP with OpenAPI, MCP server, WebAssembly for React, Vue, Svelte and Preact, SDKs for Python, Go, PHP and Rust, Docker and Helm.
@@ -636,8 +636,8 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
 - Customers request a transport and get quotes by text, without installing the app; the request rings on the carrier’s phone.
 - Trips from pickup to delivery, with vehicle inspections and handovers that work with no signal, invoices and in-person card payments.
 - Large orders of up to 100 cars split into rounds, each with its own truck and driver.
-- Mr. K, an AI assistant that reads the business data, answers in text or voice and prepares changes a person reviews and can undo.
-- Plans and credits paid with Stripe on the web and through the App Store and Google Play in the apps.`,
+- Mr. K, an AI assistant that reads the business data, answers in text or voice, prepares changes for review and supports undo for reversible actions.
+- Web billing with Stripe. The first native credit-pack flow through StoreKit and Google Play Billing was built for a test-account pilot.`,
         },
         {
           id: "tonysantana.dev",
@@ -647,7 +647,7 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           },
           link: "https://github.com/tonysantana1492/portfolio",
           skills: [
-            "Open Source",
+            "Public Source Code",
             "Next.js 16",
             "Tailwind CSS v4",
             "Radix UI",
@@ -809,9 +809,9 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "business",
-              description: `- Virtualized servers with PROMOX, accelerating deployments by 80% and reducing hardware costs.
+              description: `- Virtualized servers with Proxmox, accelerating deployments by 80% and reducing hardware costs.
 - Implemented a digital signature server integrated with Active Directory, saving 10% in office supplies and increasing procedure speed by 70%.`,
-              skills: ["PROMOX", "Virtualization", "Active Directory", "Linux", "Networking"],
+              skills: ["Proxmox", "Virtualization", "Active Directory", "Linux", "Networking"],
             },
           ],
         },

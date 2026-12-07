@@ -1,11 +1,11 @@
 ---
-title: "Nine days, nine betas: the story of shipping PressJet"
+title: "Nine days to beta.9: the story of shipping PressJet"
 author: "Tony Santana"
 description: "819 commits, 125,000 lines of Rust and a peak of 148 commits in one day. What happened between PressJet's first public commit and beta.9, including the bugs that taught me the most."
 tags: ["PressJet", "Rust", "Shipping"]
 image: /images/blog/pressjet-nine-days-nine-betas.webp
 createdAt: "2026-12-06T20:00:00Z"
-updatedAt: "2026-12-06T20:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -36,7 +36,7 @@ Every new piece arrived as its own crate, roughly one a day: the HTML compiler o
 
 The first real test was a 104-clause lease that Chromium printed in **47 pages**. PressJet printed **55**. Headings were tied to their whole first paragraph, so whenever a long paragraph could not fit, the heading and the paragraph both jumped to the next page and left a hole behind.
 
-The fix was to stop inventing my own rules and implement the ones print CSS already has: keep a heading with the next block, orphans and widows inherited like CSS, and vertical margins that disappear at the top of a page. The next run: **47 pages, every page starting on the same line as Chromium**, in 116 ms and 22 MiB instead of 406 ms and 569 MiB.
+The fix was to stop inventing my own rules and implement the ones print CSS already has: keep a heading with the next block, orphans and widows inherited like CSS, and vertical margins that disappear at the top of a page. The next run: **47 pages, page starts and normalized text matching Chromium under the lease checker**, in 116 ms and 22 MiB instead of 406 ms and 569 MiB.
 
 ## Day 7: a dependency bot broke main
 
@@ -57,7 +57,7 @@ On December 3 I wondered whether skipping compression would make rendering faste
 
 ## Signatures in one push
 
-Beta.1 could only sign at PAdES B-B. On December 3 a single change added B-T, B-LT and B-LTA, validation, AES-256 encryption and KMS and HSM providers: **85 files and 13,275 lines**. The details are in [Signing PDFs that still verify in ten years](/blog/pressjet-pades-signatures).
+Beta.1 could only sign at PAdES B-B. On December 3 a single change added B-T, B-LT and B-LTA, validation, AES-256 encryption and KMS and HSM providers: **85 files and 13,275 lines**. The details are in [Signing PDFs for long-term verification](/blog/pressjet-pades-signatures).
 
 ## The target I did not hit
 

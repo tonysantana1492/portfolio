@@ -5,7 +5,7 @@ description: "No Node on the host, 39 services in one Compose file, an 801-line 
 tags: ["Docker", "Monorepo", "Tooling"]
 image: /images/blog/monorepo-in-docker.webp
 createdAt: "2026-10-09T14:00:00Z"
-updatedAt: "2026-10-09T14:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -17,14 +17,14 @@ It sounds extreme. After a few months, it is the decision I defend the most.
 
 A monorepo with an API, a mobile app, a website, a backoffice and two PDF services has a lot of ways to break on one machine and not another: a different Node version, a native module compiled for macOS, a database that is not a replica set so transactions behave differently. Every one of those is a bug that does not exist in production.
 
-So the versions are pinned once, **Node 24.22.1** and **pnpm 11.28.2**, and the only thing a developer installs is Docker.
+The current pins are **Node 24.22.1** and **pnpm 11.28.2**. Docker supplies the local toolchain.
 
 ## What runs locally
 
 | Piece | How it runs |
 | --- | --- |
 | Services in Compose | **~39** in an 856-line file |
-| Database | MongoDB as a **two-member replica set**, so transactions and secondary reads work like production |
+| Database | MongoDB as a **two-member replica set**, to exercise transactions and secondary reads locally |
 | Queues | 22 SQS queues created by Terraform against a local emulator |
 | Storage and email | S3 and SES emulated; email lands in a local inbox you can open |
 | AI | Bedrock answered by fixed stub replies, so tests never call a real model |
@@ -54,4 +54,4 @@ The backoffice once refused to render on the server with `Cannot read properties
 - **First start.** Building the images takes a while the first time.
 - **Indirection.** Every command goes through the launcher, which new contributors have to learn.
 
-What it buys is that "works on my machine" means "works in production", and that a new machine is ready with Docker and one command. For a single engineer, that is the difference between shipping and debugging environments.
+The setup reduces differences across development machines and gets a new machine ready with Docker and one command. Production availability and failover need their own tests. For a single engineer, that is the difference between shipping and debugging environments.

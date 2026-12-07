@@ -5,7 +5,7 @@ description: "How I approached a shared entitlement model for native purchases a
 tags: ["Payments", "Stripe", "Mobile"]
 image: /images/blog/one-credit-ledger-three-payment-providers.webp
 createdAt: "2026-11-04T15:00:00Z"
-updatedAt: "2026-11-04T15:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -30,7 +30,7 @@ Keeping the billing origin is useful for support and reconciliation. A customer 
 
 Imagine a customer buys a 100-credit pack on a phone. The device sends the purchase for verification, the server grants the credits, and the network drops before the response reaches the device. When the device retries, the customer should see the same successful outcome and a balance increased by exactly 100 credits.
 
-I handle that by tying the grant to the verified provider transaction and making the ledger entry unique for that purchase. The user-facing operation can return its existing result on retry. A pending or unverified purchase earns zero credits. The same goes for a purchase that belongs to a different beneficiary.
+I handle that by tying the grant to the verified provider transaction and making the ledger entry unique for that purchase. The user-facing operation can return its existing result on retry. If the balance is stored separately, the grant and balance update need to commit together. Deriving the balance from the ledger is another option. A pending or unverified purchase earns zero credits. The same goes for a purchase that belongs to a different beneficiary.
 
 That gives me a concrete test matrix. I can retry the same confirmation, interrupt the device between purchase and sync, or submit a purchase under the wrong account. In each case I can compare the ledger entries and the balance with what the customer sees.
 

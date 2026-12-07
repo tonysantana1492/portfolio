@@ -44,7 +44,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
         <SpotlightBand className="flex min-h-26 grow justify-between gap-3 px-4 py-3">
           <div className="flex flex-col justify-between font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
             <span>{profile.address} · 25.76° N, 80.19° W</span>
-            <span>Building software since {CAREER_START_YEAR}</span>
+            <span>Working in technology since {CAREER_START_YEAR}</span>
           </div>
           <div className="bp-float shrink-0 self-end max-sm:hidden">
             <VCardQR size={64} />

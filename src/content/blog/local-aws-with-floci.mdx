@@ -1,11 +1,11 @@
 ---
-title: "All of AWS on my laptop: local development with Floci"
+title: "An AWS development stack on my laptop: local development with Floci"
 author: "Tony Santana"
-description: "How Hauler Network runs S3, SQS, SES, Bedrock, Parameter Store and a mock ECS cluster locally with Floci, applies the same Terraform modules as production against it, and verifies the whole thing with one command. No cloud account, no bill, no internet."
+description: "How Hauler Network runs S3, SQS, SES, Bedrock, Parameter Store and a mock ECS cluster locally with Floci, applies the same Terraform modules as production against it, and verifies the whole thing with one command. The emulated flows use local services and dummy credentials."
 tags: ["AWS", "Docker", "Tooling"]
 image: /images/blog/local-aws-with-floci.webp
 createdAt: "2026-10-23T10:00:00Z"
-updatedAt: "2026-10-23T10:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -71,4 +71,4 @@ An emulator is honest only if you know its limits:
 
 ## Was it worth it?
 
-The biggest change is not speed. It is that infrastructure code is now **code I run every day**. A broken queue policy, a missing parameter or a CloudFront rule that leaks a private file shows up on my laptop with a clear error, not in a staging deploy an hour later. And it needs no AWS account, no AWS bill and no internet.
+The biggest change is not speed. It is that infrastructure code is now **code I run every day**. A broken queue policy, a missing parameter or a CloudFront rule that leaks a private file shows up on my laptop with a clear error, not in a staging deploy an hour later. After images and Terraform providers are available locally, the emulated workflows can run without an AWS account or a network connection. Integrations that use real providers still require connectivity.

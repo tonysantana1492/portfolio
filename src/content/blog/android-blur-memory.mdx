@@ -1,11 +1,11 @@
 ---
 title: "27 MB per pane of glass: why our Android app felt slow"
 author: "Tony Santana"
-description: "The app felt sluggish on a mid-range Android phone and the profiler blamed nobody. The cause was frosted-glass blur: 14 live blurs, 457 MB of GPU memory and 250 ms frames on one screen. How we measured it, and how a blur modeled on Telegram's brought it down to 5 MB."
+description: "The app felt sluggish on a mid-range Android phone and the profiler blamed nobody. The cause was frosted-glass blur: 14 live blurs, 457 MB of GPU memory and 250 ms frames on one screen. How we measured it and how a blur modeled on Telegram’s cut idle render-target memory from about 70 MB to 4.9 MB in a later test."
 tags: ["Android", "React Native", "Performance"]
 image: /images/blog/android-blur-memory.webp
 createdAt: "2026-11-09T12:00:00Z"
-updatedAt: "2026-11-09T12:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -29,9 +29,9 @@ Each blur cost about **27 MB**, whatever its size. A tiny filter pill cost the s
 
 ## Why a pill costs as much as a dock
 
-The blur library on Android gives every blurred view its own render buffer the size of the **whole screen**, at full resolution, and redraws it every frame. Fourteen blurs means fourteen full-screen buffers and fourteen full-screen passes per frame. A scroll gesture on the network screen produced about **220 frames at a median of 250 ms each**: four frames per second.
+The blur library on Android gives every blurred view its own render buffer the size of the **whole screen**, at full resolution, and redraws it every frame. Fourteen blurs means fourteen full-screen buffers and fourteen full-screen passes per frame. A scroll gesture on the network screen produced about **220 frames with a median duration of 250 ms**. That is a frame-time statistic. The overall frame rate would require the duration of the full capture.
 
-It is a GPU cost, so a release build would not have saved us.
+The measurements pointed to GPU work. I did not isolate the effect of a release build in this comparison.
 
 ## Step 1: one blur per band
 
