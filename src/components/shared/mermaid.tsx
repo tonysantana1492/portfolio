@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 
 import mermaid from "mermaid";
 import { useTheme } from "next-themes";
+import { AreaChart, parseXyChart } from "@/components/shared/area-chart";
 import { cn } from "@/lib/utils";
 
 type Palette = {
@@ -187,6 +188,16 @@ function renderInQueue<T>(task: () => Promise<T>) {
  * page's accent (each post's cover color), redrawn when the theme changes.
  */
 export default function Mermaid({ chart, className }: { chart: string; className?: string }) {
+  // Bar and line charts are drawn as a dotted area chart; Mermaid draws everything else.
+  const xyChart = parseXyChart(chart);
+  return xyChart ? (
+    <AreaChart chart={xyChart} className={className} />
+  ) : (
+    <MermaidDiagram chart={chart} className={className} />
+  );
+}
+
+function MermaidDiagram({ chart, className }: { chart: string; className?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const id = `mermaid-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const { resolvedTheme } = useTheme();
