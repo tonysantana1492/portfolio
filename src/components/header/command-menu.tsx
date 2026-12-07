@@ -101,6 +101,8 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
         variant="secondary"
         className={cn(
           "bp-btn h-8 select-none gap-1.5 rounded-full bg-surface pr-1.5 pl-2.5 text-muted-foreground hover:bg-surface",
+          // On phones only the icon shows, so the pill becomes a circle with the icon centered.
+          "max-sm:w-8 max-sm:justify-center max-sm:px-0",
           "shadow-[inset_0_0_0_1px] shadow-edge"
         )}
         onClick={() => setOpen(true)}

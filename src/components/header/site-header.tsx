@@ -19,7 +19,7 @@ export function SiteHeader({ profile }: { profile: IProfile }) {
   return (
     <SiteHeaderWrapper
       className={cn(
-        "sticky inset-0 top-0 z-50 max-w-screen overflow-x-clip bg-background/72 px-2 pt-2 backdrop-blur-md",
+        "sticky inset-0 top-0 z-50 max-w-screen overflow-x-clip bg-background/72 px-4 pt-2 backdrop-blur-md",
         "data-[affix=true]:shadow-[0_0_16px_0_black]/8 dark:data-[affix=true]:shadow-[0_0_16px_0_black]/80",
         "not-dark:data-[affix=true]:**:data-header-container:after:bg-border",
         "transition-shadow duration-300"

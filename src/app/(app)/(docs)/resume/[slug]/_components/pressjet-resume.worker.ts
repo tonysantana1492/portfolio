@@ -77,7 +77,14 @@ self.onmessage = async ({ data }: MessageEvent<ResumeRenderRequest>) => {
     const setupMs = performance.now() - setupStart;
 
     const renderStart = performance.now();
-    const { pdf, inspection } = await renderer.renderHtml(data.html, { fonts, inspect: true });
+    // PDF/UA-1 tags the semantic HTML (headings, lists, table, sections) and records the language,
+    // so screen readers and résumé parsers read the structure, not just the text.
+    const { pdf, inspection } = await renderer.renderHtml(data.html, {
+      fonts,
+      inspect: true,
+      profile: "pdf-ua-1",
+      lang: "en-US",
+    });
     const renderMs = performance.now() - renderStart;
 
     const response: ResumeRenderResponse = {
