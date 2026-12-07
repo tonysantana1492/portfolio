@@ -5,7 +5,7 @@ description: "A provider layer with one adapter per wire protocol, a catalog tha
 tags: ["AI", "Architecture", "AWS Bedrock"]
 image: /images/blog/switching-ai-providers.webp
 createdAt: "2026-11-25T13:00:00Z"
-updatedAt: "2026-11-25T13:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -38,11 +38,11 @@ Providers are not interchangeable. Some call tools, some return strict JSON, som
 | Catalog validation | When a binding is saved | Pointing transcription at a model that cannot transcribe |
 | Registry startup | When the API boots | A declared capability with no adapter implementing it |
 
-Both failures happen before a user is involved. A misconfiguration is an error in the admin screen or a service that refuses to start, never a broken answer in the app.
+These checks surface the configuration errors they cover before a user runs the feature. I still need provider-specific tests for tool calls, output schemas and response quality.
 
 ## Keep state on your side
 
-The assistant calls the OpenAI Responses API with `store: false`, one tool call at a time, and keeps no conversation state at the provider. The conversation, proposals and receipts live in our database, which is what makes [reviewable, undoable changes](/blog/ai-assistant-propose-review-undo) possible, and what makes switching providers mid-conversation safe.
+The assistant calls the OpenAI Responses API with `store: false`, one tool call at a time, so response objects are not stored for later retrieval as application state. Provider retention policies still apply. We keep the conversation, proposals and receipts in our database for [reviewable changes](/blog/ai-assistant-propose-review-undo). Switching a conversation to another provider also requires handling any tool calls or provider-specific state still in flight. See [OpenAI’s data controls](https://developers.openai.com/api/docs/guides/your-data).
 
 ## Local models for development
 

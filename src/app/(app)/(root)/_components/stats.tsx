@@ -14,7 +14,7 @@ export function Stats({ profile }: { profile: IProfile }) {
 
   return (
     <Row innerClassName="grid grid-cols-4 max-sm:grid-cols-2">
-      <Stat delay="0.05s" label="years building software">
+      <Stat delay="0.05s" label="years in technology">
         {years}
         <span className="text-brand">+</span>
       </Stat>

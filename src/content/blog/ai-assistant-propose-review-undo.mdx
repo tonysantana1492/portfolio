@@ -1,11 +1,11 @@
 ---
 title: "Propose, review, undo: designing an AI assistant people can trust with their business"
 author: "Tony Santana"
-description: "How Mr. K, the assistant inside Hauler Network, reads live data, proposes changes that cannot drift after review, rechecks everything before applying them, and lets the user take it back."
+description: "How Mr. K, the assistant inside Hauler Network, reads live data, proposes changes that cannot drift after review, rechecks everything before applying them, and gives the user an undo path for reversible changes."
 tags: ["AI", "Agents", "UX"]
 image: /images/blog/ai-assistant-propose-review-undo.webp
 createdAt: "2026-11-19T14:00:00Z"
-updatedAt: "2026-11-19T14:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -59,7 +59,7 @@ Permissions get the same treatment. They are read fresh on every call, never cac
 
 ## Undo is a first-class action
 
-Every applied change has an Undo, and Undo is idempotent: it marks the run as undone in the same transaction as the domain undo, so pressing it twice changes nothing the second time. Actions that reach someone outside the company, like a load request to a customer, wait out a short grace period first, so Undo can still stop them before anyone else sees them.
+For a reversible change, Undo marks the run as undone in the same transaction as the domain undo. A second press leaves the result unchanged. Actions such as a load request to a customer have a short grace period. Undo can cancel the pending send during that period. Once the message is delivered, the application cannot recall it.
 
 ## Streaming that survives a phone
 

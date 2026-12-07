@@ -5,7 +5,7 @@ description: "The method behind PressJet's published numbers: one pinned CPU, wa
 tags: ["PDF", "Benchmarks", "Rust"]
 image: /images/blog/benchmarking-pdf-renderers.webp
 createdAt: "2026-12-05T15:00:00Z"
-updatedAt: "2026-12-05T15:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -17,7 +17,7 @@ Every PDF library has a benchmark where it wins. Most of them measure a one-page
 
 <Step>Render a document someone would ship</Step>
 
-The main fixture is a **500-item invoice that comes out at 17 pages**, with repeated table headers and totals. The lease suite adds five real-world contracts from 2 to 47 pages.
+The main fixture is a **500-item invoice that comes out at 17 pages**, with repeated table headers and totals. The lease suite adds five synthetic contracts modeled on business documents from 2 to 47 pages.
 
 <Step>Give every renderer the same small machine</Step>
 
@@ -25,15 +25,15 @@ One **pinned logical CPU** and **1 GiB of memory** on an Intel i7-1265U. A rende
 
 <Step>Measure warm, sequential requests over HTTP</Step>
 
-**21 sequential requests after warm-up**, reporting the median. Everything goes through each tool's HTTP service, because that is how applications call them.
+The invoice comparison uses **21 sequential requests after warm-up**. The lease comparison uses seven. Both report the median. Everything goes through each tool's HTTP service, because that is how applications call them.
 
 <Step>Sample real memory</Step>
 
-CPU and RAM come from **cgroup v2, sampled every 5 ms**, so a short spike of a browser process is not missed.
+CPU usage comes from cgroup v2 counters. Memory is sampled every 5 ms for the entire container, including its service and charged file cache. A spike between samples can go unobserved.
 
 <Step>Open the PDF</Step>
 
-Every output is checked with Poppler: page count, where each page starts and the extracted text. A fast renderer that drops a clause fails the run.
+The lease suite uses Poppler to check page count, the first words of each page and normalized text. The invoice checks look for the expected items, amounts, total and footer. Geometry can differ between renderers.
 
 </Steps>
 
@@ -62,9 +62,9 @@ A few more numbers from the same runs:
 
 ## The target we missed
 
-PressJet runs each job in a worker process with its own memory limit and deadline. With four workers, I expected throughput to grow at least **3.2×**. It grew **1.69×** on one workload and **2.14×** on another. That target is marked as **not met** in the published results.
+PressJet runs each job in a worker process with its own memory limit and deadline. With four workers, I expected throughput to grow at least **3.2×**. Two runs of the same workload and configuration on a shared host reached **1.69×** and **2.14×**. That target is marked as **not met** in the published results.
 
-The same test had a better story to tell: with one worker killed with `SIGKILL` in the middle of the run, **no document was lost or produced twice**. A missed scaling target is a performance task. A lost document would have been a design flaw.
+The same test had a better story to tell: with one worker killed with `SIGKILL` in the middle of the run, **all expected artifacts were present at unique output keys**. One job executed twice and wrote to the same key. The test checked the final outputs.
 
 ## What the numbers do not say
 

@@ -1,10 +1,10 @@
 ---
-title: Awesome Terminal — iTerm2 + Zsh + Oh My Zsh + Amazon Q
-description: A fast, good-looking macOS terminal in about ten minutes, with iTerm2, Zsh, Oh My Zsh, three plugins that pay for themselves every day, and AI completions on the command line.
+title: Awesome Terminal — iTerm2 + Zsh + Oh My Zsh
+description: A fast, good-looking macOS terminal in about ten minutes, with iTerm2, Zsh, Oh My Zsh, and three plugins for directory jumps, shell history suggestions and syntax highlighting.
 tags: ["Terminal", "Zsh", "Tooling"]
 image: /images/blog/awesome-terminal.webp
 createdAt: 2025-09-20
-updatedAt: 2026-12-06
+updatedAt: "2026-12-07"
 ---
 
 A terminal you enjoy using is one you use more. This is the setup I install on every new Mac. Each piece does one job, and nothing here needs more than a copy and paste.
@@ -16,7 +16,6 @@ A terminal you enjoy using is one you use more. This is the setup I install on e
 | zsh-z | Jump to any folder you have visited with a few letters |
 | zsh-autosuggestions | Grey suggestions from your history, accepted with → |
 | zsh-syntax-highlighting | Commands turn red before you run something mistyped |
-| Amazon Q | Completions for hundreds of CLIs and natural-language to shell |
 
 <Steps>
 
@@ -80,10 +79,6 @@ export HOMEBREW_EDITOR="/usr/bin/nano"
 
 Run `reload` (or open a new tab) to apply everything.
 
-<Step>Add Amazon Q for the command line</Step>
-
-Follow the [official installation guide](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/command-line-installing.html). After signing in you get inline completions for common CLIs such as `git`, `docker`, `npm` and `aws`, and you can describe a command in plain English instead of searching for the flags.
-
 </Steps>
 
 ## Check that it works
@@ -93,7 +88,7 @@ z port          # jumps to ~/Workspace/portfolio after you have visited it once
 git stauts      # shows in red before you press Enter
 ```
 
-Start typing a command you ran yesterday and the rest of it appears in grey. Press → to accept it.
+Start typing a command you ran yesterday and zsh-autosuggestions can fill in the rest from your history. Press → to accept it. The original guide also covered Amazon Q CLI. AWS moved it to Kiro CLI, and [Kiro CLI 3.0](https://kiro.dev/changelog/cli/3-0/) retired inline autocomplete.
 
 ## If something looks wrong
 

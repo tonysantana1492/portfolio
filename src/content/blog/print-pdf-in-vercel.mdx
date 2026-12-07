@@ -6,7 +6,7 @@ tags: ["PDF", "Puppeteer", "Vercel"]
 readingTime: "8 min read"
 image: /images/blog/print-pdf-in-vercel.webp
 createdAt: 2025-09-26
-updatedAt: 2026-12-06
+updatedAt: "2026-12-07"
 ---
 
 I first wrote this guide in September 2025, when I needed a PDF export for this portfolio's résumé. The original version worked, but it passed raw HTML in a query string and left out most of the things that break once real users press the button. This update keeps the same idea, a Vercel Function that drives headless Chrome, and adds what I learned running it.
@@ -24,7 +24,7 @@ flowchart LR
   B -->|application/pdf| A
 ```
 
-The browser does not receive HTML from the client. It opens a print page that your app renders from its own data, the same way the résumé on this site is exported.
+The browser does not receive HTML from the client. It opens a print page that your app renders from its own data, the same way this site originally exported its résumé.
 
 ## Step 1: Project setup
 
@@ -35,7 +35,7 @@ pnpm add puppeteer-core @sparticuz/chromium
 pnpm add -D puppeteer
 ```
 
-`@sparticuz/chromium` ships a Chromium build small enough for a serverless function. Locally, the full `puppeteer` package downloads a regular Chrome so you can develop without the serverless binary. Keep both packages on matching major versions; a mismatch between the Chromium build and `puppeteer-core` is the most common cause of a launch that works locally and fails on Vercel.
+`@sparticuz/chromium` ships a Chromium build small enough for a serverless function. Locally, the full `puppeteer` package downloads a regular Chrome so you can develop without the serverless binary. Pin `puppeteer` and `puppeteer-core` to the same Puppeteer version. Use the [Puppeteer browser compatibility table](https://pptr.dev/supported-browsers) to choose a compatible Chromium build and pin that package too.
 
 ## Step 2: Tell Next.js not to bundle the browser
 
@@ -56,6 +56,7 @@ Both packages load native files at runtime. Leaving them out of the bundle keeps
 Create a page whose only job is to be printed. It reads the same data as your normal page and uses print CSS for paper size and margins.
 
 ```tsx title="app/print/[slug]/page.tsx"
+import "../print.css";
 import { notFound } from "next/navigation";
 import { getDocument } from "@/lib/documents";
 
@@ -71,7 +72,9 @@ export default async function PrintPage({
   return (
     <article className="print-document">
       <h1>{doc.title}</h1>
-      <div dangerouslySetInnerHTML={{ __html: doc.html }} />
+      {doc.paragraphs.map((paragraph) => (
+        <p key={paragraph.id}>{paragraph.text}</p>
+      ))}
     </article>
   );
 }
@@ -92,7 +95,7 @@ export default async function PrintPage({
 }
 ```
 
-`getDocument` is your own data access. The important part is that the print page renders trusted content from your database, so a user cannot make your server visit an arbitrary URL or run arbitrary markup.
+Implement `getDocument` for your own data. This example renders public documents as structured text. For private documents, enforce access on the export and print paths and authorize the browser render explicitly.
 
 ## Step 4: The API route
 
@@ -101,17 +104,17 @@ import { type NextRequest, NextResponse } from "next/server";
 import chromium from "@sparticuz/chromium";
 import puppeteer, { type Browser } from "puppeteer-core";
 
-export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const SLUG_PATTERN = /^[a-z0-9-]{1,80}$/;
+const MAX_PDF_BYTES = 4_500_000;
 
 async function launchBrowser(): Promise<Browser> {
   if (process.env.VERCEL_ENV) {
     return puppeteer.launch({
       args: chromium.args,
       executablePath: await chromium.executablePath(),
-      headless: true,
+      headless: "shell",
     });
   }
   const local = await import("puppeteer");
@@ -121,8 +124,8 @@ async function launchBrowser(): Promise<Browser> {
 export async function POST(request: NextRequest) {
   const body: unknown = await request.json().catch(() => null);
   const slug =
-    typeof body === "object" && body !== null && "slug" in body
-      ? String(body.slug)
+    typeof body === "object" && body !== null && "slug" in body && typeof body.slug === "string"
+      ? body.slug
       : "";
 
   if (!SLUG_PATTERN.test(slug)) {
@@ -135,8 +138,12 @@ export async function POST(request: NextRequest) {
     const page = await browser.newPage();
     page.setDefaultTimeout(20_000);
 
-    const origin = new URL(request.url).origin;
-    await page.goto(`${origin}/print/${slug}`, { waitUntil: "networkidle0" });
+    const url = new URL(`/print/${slug}`, process.env.APP_URL ?? "http://localhost:3000");
+    const documentResponse = await page.goto(url.href, { waitUntil: "networkidle0" });
+    if (!documentResponse?.ok() || page.url() !== url.href) {
+      const status = documentResponse?.status() === 404 ? 404 : 502;
+      return NextResponse.json({ error: "The print page could not be loaded." }, { status });
+    }
     await page.emulateMediaType("print");
     await page.evaluate(() => document.fonts.ready);
 
@@ -144,6 +151,10 @@ export async function POST(request: NextRequest) {
       printBackground: true,
       preferCSSPageSize: true,
     });
+
+    if (pdf.byteLength > MAX_PDF_BYTES) {
+      return NextResponse.json({ error: "The PDF exceeds the export size limit." }, { status: 422 });
+    }
 
     return new NextResponse(Buffer.from(pdf), {
       headers: {
@@ -169,7 +180,7 @@ What changed compared with the first version:
 | `page.setContent(html)` | `page.goto('/print/slug')` | The print page uses your real components, fonts and data. |
 | Default timeouts | `maxDuration` and `setDefaultTimeout` | A slow page fails with a clear error instead of hanging the function. |
 | Default page size | `preferCSSPageSize` and `@page` | Paper size and margins live in CSS, next to the layout. |
-| No font wait | `document.fonts.ready` | Text no longer prints in a fallback font on a cold start. |
+| No font wait | `document.fonts.ready` | Waits for the page’s font loading to settle before printing. |
 
 ## Step 5: Call it from the page
 
@@ -183,23 +194,25 @@ export function DownloadPdfButton({ slug }: { slug: string }) {
 
   async function download() {
     setState("working");
-    const response = await fetch("/api/pdf", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ slug }),
-    });
-    if (!response.ok) {
+    try {
+      const response = await fetch("/api/pdf", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug }),
+      });
+      if (!response.ok) throw new Error("PDF export failed");
+
+      const url = URL.createObjectURL(await response.blob());
+      const link = Object.assign(document.createElement("a"), {
+        href: url,
+        download: `${slug}.pdf`,
+      });
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setState("idle");
+    } catch {
       setState("error");
-      return;
     }
-    const url = URL.createObjectURL(await response.blob());
-    const link = Object.assign(document.createElement("a"), {
-      href: url,
-      download: `${slug}.pdf`,
-    });
-    link.click();
-    URL.revokeObjectURL(url);
-    setState("idle");
   }
 
   return (
@@ -217,7 +230,7 @@ export function DownloadPdfButton({ slug }: { slug: string }) {
 pnpm dev
 ```
 
-Open the page, press the button, and check the PDF. Then deploy to Vercel. In the project settings, give the function enough memory for Chromium; the first request after a deploy also pays a cold start while the browser binary is unpacked, so expect it to be the slowest one.
+Open the page, press the button, and check the PDF. Then deploy to Vercel and set `APP_URL` to the trusted origin of the deployed app. The sample handles the [4.5 MB buffered response limit](https://vercel.com/docs/functions/limitations#request-body-size). In the project settings, give the function enough memory for Chromium; the first request after a deploy also pays a cold start while the browser binary is unpacked, so expect it to be the slowest one.
 
 ## When a browser is the wrong tool
 
@@ -227,6 +240,6 @@ Headless Chrome is the fastest path when you already have a web page and want a 
 - **Pagination you have to guarantee.** Contracts and invoices need repeated table headers, rows that never split, and the same page breaks on every run. Print CSS gets you most of the way, but you are debugging the browser's layout engine.
 - **Feedback.** When a heading lands at the bottom of a page, Chrome gives you a PDF, not a reason.
 
-Those limits are why I later built [PressJet](/blog/building-a-native-pdf-engine), a native PDF engine in Rust that takes JSON or print HTML, paginates deterministically, and reports where and why a layout broke. For a résumé export like this one, the browser approach above is still the one I use.
+Those limits are why I later built [PressJet](/blog/building-a-native-pdf-engine), a native PDF engine in Rust that takes JSON or print HTML, paginates deterministically, and reports where and why a layout broke. The current résumé export uses PressJet’s WebAssembly engine in the browser. Puppeteer remains useful for exporting an existing page that needs general browser HTML and CSS.
 
 The original example is on [GitHub](https://github.com/tonysantana1492/html-to-pdf-on-vercel).

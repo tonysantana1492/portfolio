@@ -5,7 +5,7 @@ description: "Pickups happen in parking garages and rural lots. How Hauler Netwo
 tags: ["Mobile", "Security", "Offline"]
 image: /images/blog/offline-vehicle-release.webp
 createdAt: "2026-11-13T12:30:00Z"
-updatedAt: "2026-11-13T12:30:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -34,11 +34,11 @@ At pickup, the phone checks everything locally: the signature is valid, the cred
 
 ## A release code that is not stored in clear
 
-The credential alone is not enough; the person handing over the car also gives the driver a **release code**. The credential carries that code only as a **salted SHA-256 hash**. The driver types what they are told, the app hashes it with the salt and compares. The plain code never sits on the driver's phone, and because the hash is inside the signed credential, it cannot be swapped for another one.
+The credential alone is not enough; the person handing over the car also gives the driver a **release code**. The credential carries that code only as a **salted SHA-256 hash**. The driver types what they are told, the app hashes it with the salt and compares. The credential stores the hash, and the signature protects it against substitution. The salt by itself does not make a short code hard to guess. The code needs enough entropy for the validity window.
 
-## Expiry keeps old credentials harmless
+## Expiry limits the offline authorization window
 
-Every credential has an expiry. A screenshot from last week or a credential for a cancelled release stops working on its own, without the phone having to receive a revocation it may never get while offline.
+Every credential has an expiry. A phone that downloaded a credential before a server-side cancellation can still accept it offline until it expires. Immediate revocation requires a fresh status check, and use across several disconnected devices cannot establish a global single-use guarantee.
 
 ## Queue actions with an owner and a timestamp
 

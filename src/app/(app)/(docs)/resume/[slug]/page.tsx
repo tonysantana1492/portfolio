@@ -117,7 +117,7 @@ export default async function Page({
           <span className="text-brand">+</span>
         </>
       ),
-      label: "years building software",
+      label: "years in technology",
     },
     { value: roles, label: `roles across ${companies.length} companies` },
     { value: profile.sections.techStack?.items.length ?? 0, label: "technologies in my stack" },

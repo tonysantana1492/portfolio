@@ -1,11 +1,11 @@
 ---
-title: "Signing PDFs that still verify in ten years: PAdES in Rust"
+title: "Signing PDFs for long-term verification: PAdES in Rust"
 author: "Tony Santana"
 description: "What the PAdES levels B-B, B-T, B-LT and B-LTA actually add, how PressJet signs and validates them offline, where the keys can live, and what I have not verified yet."
 tags: ["PDF", "Signatures", "Rust"]
 image: /images/blog/pressjet-pades-signatures.webp
 createdAt: "2026-12-03T16:00:00Z"
-updatedAt: "2026-12-03T16:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -37,7 +37,7 @@ A PDF can be **certified** by its author with DocMDP, which declares what may ch
 
 ## Validation without the internet
 
-`POST /v1/validate-signatures` checks every signature and returns the indications defined in ETSI EN 319 102-1. It works **offline**, from the validation data stored inside the PDF itself, which is the whole point of B-LT and B-LTA: the evidence travels with the document.
+`POST /v1/validate-signatures` checks every signature and returns the indications defined in ETSI EN 319 102-1. It can work **offline** when the PDF carries sufficient validation data and the verifier has the appropriate trust roots configured. Long-term preservation can require renewed archive timestamps before algorithms or existing evidence become weak.
 
 Algorithms supported: RSA with PKCS#1 v1.5 and PSS, and ECDSA on P-256, P-384 and P-521.
 
@@ -53,7 +53,7 @@ The engine computes the digest and asks the provider to sign it, so a cloud KMS 
 
 ## Fast enough to sign everything
 
-Measured in-process: a **B-B signature with RSA-2048 takes 5.32 ms**, and **validating a P-256 B-LTA signature takes 19.26 ms**. Signing is cheap enough to apply to every document rather than only the ones someone remembered to sign.
+Measured in-process: a **B-B signature with RSA-2048 takes 5.32 ms**, and **validating a P-256 B-LTA signature takes 19.26 ms**. These tests used local fixtures with in-memory timestamp and revocation sources. Production signing latency also depends on the timestamp authority and key provider.
 
 ## From one signature to a signing workflow
 

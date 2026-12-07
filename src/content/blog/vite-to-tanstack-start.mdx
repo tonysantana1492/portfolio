@@ -5,7 +5,7 @@ description: "Hauler Network's backoffice started as a plain Vite and React app 
 tags: ["Vite", "TanStack", "React"]
 image: /images/blog/vite-to-tanstack-start.webp
 createdAt: "2026-10-15T16:30:00Z"
-updatedAt: "2026-10-15T16:30:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -57,7 +57,7 @@ TypeError: Cannot read properties of null (reading 'useContext')
 
 The backoffice lives in a monorepo with a mobile app, a website and an API. The workspace's hoisted install had brought in **a second copy of React**. The router's provider was created with one copy and read with the other, so the context it looked for was simply not there.
 
-The fix was a single line of configuration with a long comment: **one React version, 19.3.0, pinned for the whole repository**. The comment is there so that nobody "cleans up" the pin six months from now and meets the same error.
+The fix was a single line of configuration with a long comment: **one React version, 19.3.0, pinned for the whole repository**. The pin fixed our dependency graph. Two copies can still share a version number, so [React’s troubleshooting guide](https://react.dev/warnings/invalid-hook-call-warning#duplicate-react) recommends checking that the app and React DOM resolve to the same module instance.
 
 ## Keeping it patched
 

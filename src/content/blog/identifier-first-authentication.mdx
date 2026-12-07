@@ -5,7 +5,7 @@ description: "Why Hauler Network's accounts are not an email or a username but a
 tags: ["Auth", "Security", "NestJS"]
 image: /images/blog/identifier-first-authentication.webp
 createdAt: "2026-11-17T16:00:00Z"
-updatedAt: "2026-11-17T16:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -33,7 +33,7 @@ The sign-in methods available today:
 | Phone code | The verified phone number |
 | Email code or magic link | The email address |
 | Google, Apple | Provider name **and** provider subject |
-| Passkeys | One credential ID per device |
+| Passkeys | One ID per credential, including [passkeys synced across devices](https://fidoalliance.org/passkeys-2/) |
 
 On top of these sit a second factor, biometric unlock on the phone, and handoffs that move a signed-in session safely between the app and the web.
 
@@ -69,12 +69,12 @@ The partial filters matter. A phone-first account has no email, so the email ind
 When someone signs in with Google, the server resolves the identity in a fixed order:
 
 1. **Find by provider + subject.** If an account already has this Google identity, that is the account.
-2. **Otherwise, find by email.** If an account owns that exact email and is allowed to accept this provider, attach the identity to it.
+2. **Otherwise, check for a possible match by email.** A match can identify a candidate account. Linking requires a separate decision about how ownership of that account is proven.
 3. **Otherwise, it is a new account.**
 
 Attaching is a guarded, atomic update. It refuses if the account is inactive or suspended, if the identity or the email already belongs to someone else, or if the account already has a *different* Google identity. The write itself only succeeds when the account does not yet have an identity for that provider, so even a retried request cannot add it twice.
 
-There is a nice side effect for phone-first accounts: if they have no email yet, linking Google gives them their first **verified** email, marked as proven by the provider.
+Phone-first accounts can add an email during linking. [Google’s guidance](https://developers.google.com/identity/gsi/web/guides/verify-google-id-token) distinguishes Gmail and Workspace addresses it can vouch for from third-party addresses. For third-party addresses, `email_verified` may describe a past verification. Require fresh proof before using that address to link accounts or mark it verified.
 
 ## Adding and removing methods safely
 

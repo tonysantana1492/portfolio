@@ -5,7 +5,7 @@ description: "What it took to build a platform for the vehicle carriers of the U
 tags: ["Monorepo", "React Native", "NestJS"]
 image: /images/blog/building-hauler-network.webp
 createdAt: "2026-10-03T15:00:00Z"
-updatedAt: "2026-10-03T15:00:00Z"
+updatedAt: "2026-12-07"
 new: true
 ---
 
@@ -63,7 +63,7 @@ The details are in [Propose, review, undo](/blog/ai-assistant-propose-review-und
 
 ## Three decisions I would make again
 
-**Run everything in containers.** Node, pnpm, the database, queues and even the cloud services run in Docker on every machine, the same way they run in production. I wrote about it in [A monorepo that runs entirely in Docker](/blog/monorepo-in-docker).
+**Run everything in containers.** Node, pnpm, the database and queues run in Docker on every development machine. The local cloud emulator exercises the application’s AWS integrations. I wrote about it in [A monorepo that runs entirely in Docker](/blog/monorepo-in-docker).
 
 **Generate the contracts.** The mobile app never guesses what the API returns: a **7,321-line** client is generated from the API's OpenAPI description, and translations are generated as typed functions. When something changes on one side, the other side stops compiling instead of breaking at runtime.
 

@@ -205,7 +205,7 @@ export function buildResumeHtml(profile: IProfile) {
 </header>
 
 <div class="facts">
-  <div class="fact"><div class="value">${years}<span>+</span></div><div class="label">years building software</div></div>
+  <div class="fact"><div class="value">${years}<span>+</span></div><div class="label">years in technology</div></div>
   <div class="fact"><div class="value">${roles}</div><div class="label">roles across ${companies.length} companies</div></div>
   <div class="fact"><div class="value">${techCount}</div><div class="label">technologies in my stack</div></div>
   <div class="fact"><div class="value">B.Eng.</div><div class="label">telecommunications</div></div>
