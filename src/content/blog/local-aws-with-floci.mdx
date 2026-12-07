@@ -1,0 +1,74 @@
+---
+title: "All of AWS on my laptop: local development with Floci"
+author: "Tony Santana"
+description: "How Hauler Network runs S3, SQS, SES, Bedrock, Parameter Store and a mock ECS cluster locally with Floci, applies the same Terraform modules as production against it, and verifies the whole thing with one command. No cloud account, no bill, no internet."
+tags: ["AWS", "Docker", "Tooling"]
+image: /images/blog/local-aws-with-floci.webp
+createdAt: "2026-10-23T10:00:00Z"
+updatedAt: "2026-10-23T10:00:00Z"
+new: true
+---
+
+Hauler Network runs on AWS: files in S3, background work through SQS, email through SES, AI through Bedrock, configuration in Parameter Store, the API and workers on ECS. For a long time, local development covered almost none of that. Storage was MinIO, queues were something else, email went nowhere, and the AWS-specific code paths were mostly exercised only after a deploy.
+
+In October 2026 I moved local development onto **Floci**, an emulator that speaks the AWS APIs, and pointed it at the **same Terraform modules that build staging and production**.
+
+## What runs locally now
+
+| In production | On my machine |
+| --- | --- |
+| S3 uploads and signed reads | Floci S3, used by the real API |
+| SQS | **22 application queues**, created by Terraform, used by the real API and worker |
+| SES outbound email | Floci SES, relayed to a **Mailpit** inbox I can open in the browser |
+| Bedrock Runtime | Fixed stub replies with synthetic token usage |
+| Parameter Store | SecureString parameters for the API and PDF service |
+| ECS cluster, tasks, IAM, autoscaling | Floci's ECS **mock control plane** |
+| VPC, load balancers, ACM, Route 53, WAF, CloudFront | Emulated resources |
+| MongoDB Atlas | A MongoDB replica set in Docker Compose |
+
+What is not emulated is just as clear: Stripe, Google Maps and sign-in, Firebase and APNs, and inbound email stay real external providers. The table lives in the repository so nobody has to guess.
+
+## One command to start, one to prove it works
+
+```bash
+pnpm dev:cloud:up
+pnpm dev:cloud:terraform plan -input=false
+pnpm dev:cloud:verify
+```
+
+`dev:cloud:verify` is my favorite part. It does not trust that things exist; it uses them:
+
+- uploads a private file to S3 and reads it back through a signed URL,
+- checks that an **unsigned** read is rejected,
+- sends and receives a real SQS message,
+- checks Bedrock's reply and streaming framing,
+- writes public and private fixtures and checks that CloudFront delivers **only** the public one,
+- and confirms the API and PDF service report ready.
+
+Then it cleans up after itself.
+
+## Safety rules I did not want to learn the hard way
+
+Pointing production Terraform at a laptop is powerful and a little scary. These rules make it boring:
+
+- **Dummy credentials only.** The local root never loads an AWS profile, production variables or a remote state backend.
+- **No internet.** Terraform, the AWS CLI and the verifier run on an internal Docker network without outbound access. Only the one-time `init` step may download signed providers.
+- **TLS stays on.** Floci serves HTTPS with its own local certificate authority, trusted per tool through `AWS_CA_BUNDLE`. Nothing touches the system trust store, and the verifier only ever sees the public certificate.
+- **Never "fix" it with destroy.** Deleting the state while Floci keeps its data creates duplicate-name failures, so the docs say plainly: keep the state, never destroy as a shortcut.
+
+## Moving off MinIO without breaking a link
+
+Local files used to live in MinIO, and some of them, like the images in emails, were already referenced by public links. The move came with a migration script that copies every object into Floci and verifies it. The old bucket stays for existing links, and Terraform creates separate "parity" buckets that carry the production storage policies, so the policies can be tested without touching the files people already use.
+
+## Where emulation stops
+
+An emulator is honest only if you know its limits:
+
+- **The AWS provider is pinned to 6.0.0.** Newer bucket tagging uses S3 Control APIs that Floci does not implement.
+- **Some attributes do not round-trip.** A few tags on flow logs and CloudFront can show as changes in every plan. They never add or destroy resources, and the docs list them.
+- **A mock ECS task in `RUNNING` is not a running app.** The real processes run in Compose; real health comes from the API's readiness route.
+- **The Bedrock stub cannot prove reasoning.** It checks the plumbing, request shapes and streaming, not whether an agent run would succeed. For that, Floci can proxy to a real OpenAI-compatible model, configured separately.
+
+## Was it worth it?
+
+The biggest change is not speed. It is that infrastructure code is now **code I run every day**. A broken queue policy, a missing parameter or a CloudFront rule that leaks a private file shows up on my laptop with a clear error, not in a staging deploy an hour later. And it needs no AWS account, no AWS bill and no internet.

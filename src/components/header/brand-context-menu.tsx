@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
+
 import { useTheme } from "next-themes";
 import { toast } from "sonner";
-import { getLogoSVG, Logo } from "@/components/header/logo";
+import { CodeMark, getLogoSVG, Logo } from "@/components/header/logo";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -11,12 +13,20 @@ import {
 } from "@/components/ui/context-menu";
 import { copyText } from "@/lib/copy";
 
-export function BrandContextMenu({ children }: { children: React.ReactNode }) {
+/** The header home link; right-click offers to copy the logo as SVG. */
+export function BrandContextMenu() {
   const { resolvedTheme } = useTheme();
 
   return (
     <ContextMenu>
-      <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
+      <ContextMenuTrigger asChild>
+        <Link href="/" aria-label="Home" className="flex items-center gap-2.5 text-foreground">
+          <CodeMark className="size-7.5" />
+          <span className="font-mono text-muted-foreground text-xs max-sm:hidden">
+            tonysantana.dev
+          </span>
+        </Link>
+      </ContextMenuTrigger>
 
       <ContextMenuContent className="w-64">
         <ContextMenuItem

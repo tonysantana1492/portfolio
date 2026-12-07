@@ -1,187 +1,45 @@
 ---
 title: "Deploying an HTML-to-PDF API on Vercel with Puppeteer"
 author: "Tony Santana"
-description: "In this article, we will explore how to create an HTML-to-PDF API on Vercel using Puppeteer"
-readingTime: "4 min read"
+description: "A serverless HTML-to-PDF endpoint with Puppeteer and @sparticuz/chromium on Vercel, updated for Next.js 16: a print route instead of raw HTML, request limits, timeouts, and the point where a browser stops being the right tool."
+tags: ["PDF", "Puppeteer", "Vercel"]
+readingTime: "8 min read"
 image: /images/blog/print-pdf-in-vercel.webp
 createdAt: 2025-09-26
-updatedAt: 2025-09-26
-new: true
+updatedAt: 2026-12-06
 ---
 
-## Step 1: Project Setup
+I first wrote this guide in September 2025, when I needed a PDF export for this portfolio's résumé. The original version worked, but it passed raw HTML in a query string and left out most of the things that break once real users press the button. This update keeps the same idea, a Vercel Function that drives headless Chrome, and adds what I learned running it.
 
-Start by creating a new Next.js project:
+The short version: render a **route you control**, not arbitrary HTML; give the function a time budget; and print with the page's own CSS. If you need hundreds of pages or exact, repeatable pagination, read the last section first.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[Button in the app] -->|POST slug| B[Route Handler /api/pdf]
+  B --> C[Chromium from @sparticuz/chromium]
+  C -->|goto /print/slug| D[Print-only page]
+  D -->|page.pdf| B
+  B -->|application/pdf| A
+```
+
+The browser does not receive HTML from the client. It opens a print page that your app renders from its own data, the same way the résumé on this site is exported.
+
+## Step 1: Project setup
 
 ```bash
-npx create-next-app@latest html-to-pdf-on-vercel --typescript --tailwind --app
+pnpm create next-app@latest html-to-pdf-on-vercel --ts --tailwind --app
+cd html-to-pdf-on-vercel
+pnpm add puppeteer-core @sparticuz/chromium
+pnpm add -D puppeteer
 ```
 
-Install the required packages for Puppeteer:
+`@sparticuz/chromium` ships a Chromium build small enough for a serverless function. Locally, the full `puppeteer` package downloads a regular Chrome so you can develop without the serverless binary. Keep both packages on matching major versions; a mismatch between the Chromium build and `puppeteer-core` is the most common cause of a launch that works locally and fails on Vercel.
 
-```bash
-npm install puppeteer-core @sparticuz/chromium
-```
+## Step 2: Tell Next.js not to bundle the browser
 
-```bash
-npm install -D puppeteer
-```
-
----
-
-## Step 2: Setup the API Route
-
-Create a new file at `app/api/pdf/route.ts`:
-
-```ts
-import { NextRequest, NextResponse } from "next/server";
-import puppeteer from "puppeteer-core";
-import chromium from "@sparticuz/chromium";
-
-export async function GET(request: NextRequest) {
-  const { searchParams } = new URL(request.url);
-  const htmlParam = searchParams.get("html");
-  if (!htmlParam) {
-    return new NextResponse("Please provide the HTML.", { status: 400 });
-  }
-  let browser;
-  try {
-    const isVercel = !!process.env.VERCEL_ENV;
-    const pptr = isVercel
-      ? puppeteer
-      : ((await import("puppeteer")) as unknown as typeof puppeteer);
-    browser = await pptr.launch(
-      isVercel
-        ? {
-            args: chromium.args,
-            executablePath: await chromium.executablePath(),
-            headless: true,
-          }
-        : { headless: true, args: puppeteer.defaultArgs() }
-    );
-
-    const page = await browser.newPage();
-    await page.setContent(htmlParam, { waitUntil: "load" });
-    const pdf = await page.pdf({ printBackground: true });
-
-    return new NextResponse(Buffer.from(pdf), {
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": 'inline; filename="page-output.pdf"',
-      },
-    });
-  } catch (error) {
-    console.error(error);
-    return new NextResponse("An error occurred while generating the PDF.", {
-      status: 500,
-    });
-  } finally {
-    if (browser) {
-      await browser.close();
-    }
-  }
-}
-```
-
-This route takes an HTML string as a query param, renders it with Puppeteer, and returns a **PDF**.
-
----
-
-## Step 3: Add a Frontend
-
-To interact with the API, replace the content of `app/page.tsx`:
-
-```tsx
-"use client";
-
-import { useState } from "react";
-
-const defaultHtml = `<p style="text-align:center">
-Hello World! <br />
-
-  <b>
-    This PDF was created using <br />
-    <a href="https://github.com/tonysantana1492/html-to-pdf-on-vercel">
-      https://github.com/tonysantana1492/html-to-pdf-on-vercel
-    </a>
-  </b>
-</p>`;
-
-export default function HomePage() {
-  const [html, setHtml] = useState(defaultHtml);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const createPDF = async () => {
-    if (!html) {
-      setError("Please enter a valid HTML.");
-      return;
-    }
-    setLoading(true);
-    setError(null);
-    try {
-      const response = await fetch(
-        `/api/pdf?html=\${encodeURIComponent(html)}`
-      );
-      if (!response.ok) throw new Error("Failed to create PDF.");
-
-      const blob = await response.blob();
-      const objectUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = objectUrl;
-      link.download = "output.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(objectUrl);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "An unknown error occurred."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-gray-50">
-      <div className="w-full max-w-2xl text-center">
-        <h1 className="text-4xl font-bold mb-4 text-gray-800">
-          HTML to PDF on Vercel using Puppeteer
-        </h1>
-        <p className="text-lg text-gray-600 mb-8">
-          Enter the HTML below to generate a PDF using Puppeteer running in a
-          Vercel Function.
-        </p>
-        <div className="flex gap-2 flex-col">
-          <textarea
-            value={html}
-            rows={13}
-            onChange={(e) => setHtml(e.target.value)}
-            className="grow p-3 border border-gray-300 rounded-lg font-mono"
-          />
-          <button
-            onClick={createPDF}
-            disabled={loading}
-            className="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 disabled:bg-gray-400 transition-colors"
-          >
-            {loading ? "Creating PDF..." : "Create PDF"}
-          </button>
-        </div>
-        {error && <p className="text-red-500 mt-4">{error}</p>}
-      </div>
-    </main>
-  );
-}
-```
-
----
-
-## Step 4: Configure Next.js
-
-Update your `next.config.ts` to ensure Puppeteer runs correctly:
-
-```ts
+```ts title="next.config.ts"
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -191,23 +49,184 @@ const nextConfig: NextConfig = {
 export default nextConfig;
 ```
 
----
+Both packages load native files at runtime. Leaving them out of the bundle keeps the function small and lets Chromium find its binary.
 
-## Step 5: Run & Deploy
+## Step 3: Add a print route
 
-Run locally:
+Create a page whose only job is to be printed. It reads the same data as your normal page and uses print CSS for paper size and margins.
 
-```bash
-npm run dev
+```tsx title="app/print/[slug]/page.tsx"
+import { notFound } from "next/navigation";
+import { getDocument } from "@/lib/documents";
+
+export default async function PrintPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const doc = await getDocument(slug);
+  if (!doc) notFound();
+
+  return (
+    <article className="print-document">
+      <h1>{doc.title}</h1>
+      <div dangerouslySetInnerHTML={{ __html: doc.html }} />
+    </article>
+  );
+}
 ```
 
-Then open [http://localhost:3000](http://localhost:3000) to test.
-Finally, deploy it to **Vercel** 🚀.
+```css title="app/print/print.css"
+@page {
+  size: A4;
+  margin: 18mm 16mm;
+}
 
----
+.print-document h2 {
+  break-after: avoid;
+}
 
-## Conclusion
+.print-document table thead {
+  display: table-header-group; /* repeat headers on every page */
+}
+```
 
-We built and deployed an **HTML-to-PDF API with Puppeteer** on Vercel, along with a simple frontend interface. This approach is lightweight, serverless, and works both in development and production.
+`getDocument` is your own data access. The important part is that the print page renders trusted content from your database, so a user cannot make your server visit an arbitrary URL or run arbitrary markup.
 
----
+## Step 4: The API route
+
+```ts title="app/api/pdf/route.ts"
+import { type NextRequest, NextResponse } from "next/server";
+import chromium from "@sparticuz/chromium";
+import puppeteer, { type Browser } from "puppeteer-core";
+
+export const runtime = "nodejs";
+export const maxDuration = 60;
+
+const SLUG_PATTERN = /^[a-z0-9-]{1,80}$/;
+
+async function launchBrowser(): Promise<Browser> {
+  if (process.env.VERCEL_ENV) {
+    return puppeteer.launch({
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
+      headless: true,
+    });
+  }
+  const local = await import("puppeteer");
+  return local.default.launch({ headless: true });
+}
+
+export async function POST(request: NextRequest) {
+  const body: unknown = await request.json().catch(() => null);
+  const slug =
+    typeof body === "object" && body !== null && "slug" in body
+      ? String(body.slug)
+      : "";
+
+  if (!SLUG_PATTERN.test(slug)) {
+    return NextResponse.json({ error: "A valid slug is required." }, { status: 400 });
+  }
+
+  let browser: Browser | undefined;
+  try {
+    browser = await launchBrowser();
+    const page = await browser.newPage();
+    page.setDefaultTimeout(20_000);
+
+    const origin = new URL(request.url).origin;
+    await page.goto(`${origin}/print/${slug}`, { waitUntil: "networkidle0" });
+    await page.emulateMediaType("print");
+    await page.evaluate(() => document.fonts.ready);
+
+    const pdf = await page.pdf({
+      printBackground: true,
+      preferCSSPageSize: true,
+    });
+
+    return new NextResponse(Buffer.from(pdf), {
+      headers: {
+        "Content-Type": "application/pdf",
+        "Content-Disposition": `inline; filename="${slug}.pdf"`,
+        "Cache-Control": "private, no-store",
+      },
+    });
+  } catch (error) {
+    console.error("PDF export failed", error);
+    return NextResponse.json({ error: "The PDF could not be created." }, { status: 500 });
+  } finally {
+    await browser?.close();
+  }
+}
+```
+
+What changed compared with the first version:
+
+| Before | Now | Why |
+| --- | --- | --- |
+| `GET ?html=...` | `POST { slug }` | URLs have length limits, end up in logs, and let anyone render anything. |
+| `page.setContent(html)` | `page.goto('/print/slug')` | The print page uses your real components, fonts and data. |
+| Default timeouts | `maxDuration` and `setDefaultTimeout` | A slow page fails with a clear error instead of hanging the function. |
+| Default page size | `preferCSSPageSize` and `@page` | Paper size and margins live in CSS, next to the layout. |
+| No font wait | `document.fonts.ready` | Text no longer prints in a fallback font on a cold start. |
+
+## Step 5: Call it from the page
+
+```tsx title="components/download-pdf-button.tsx"
+"use client";
+
+import { useState } from "react";
+
+export function DownloadPdfButton({ slug }: { slug: string }) {
+  const [state, setState] = useState<"idle" | "working" | "error">("idle");
+
+  async function download() {
+    setState("working");
+    const response = await fetch("/api/pdf", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug }),
+    });
+    if (!response.ok) {
+      setState("error");
+      return;
+    }
+    const url = URL.createObjectURL(await response.blob());
+    const link = Object.assign(document.createElement("a"), {
+      href: url,
+      download: `${slug}.pdf`,
+    });
+    link.click();
+    URL.revokeObjectURL(url);
+    setState("idle");
+  }
+
+  return (
+    <button onClick={download} disabled={state === "working"}>
+      {state === "working" ? "Preparing PDF…" : "Download PDF"}
+      {state === "error" && " · Try again"}
+    </button>
+  );
+}
+```
+
+## Step 6: Run and deploy
+
+```bash
+pnpm dev
+```
+
+Open the page, press the button, and check the PDF. Then deploy to Vercel. In the project settings, give the function enough memory for Chromium; the first request after a deploy also pays a cold start while the browser binary is unpacked, so expect it to be the slowest one.
+
+## When a browser is the wrong tool
+
+Headless Chrome is the fastest path when you already have a web page and want a printout of it. It gets harder when the document is the product:
+
+- **Long documents.** Every export starts a browser and lays out the whole document in it, so time and memory grow with page count.
+- **Pagination you have to guarantee.** Contracts and invoices need repeated table headers, rows that never split, and the same page breaks on every run. Print CSS gets you most of the way, but you are debugging the browser's layout engine.
+- **Feedback.** When a heading lands at the bottom of a page, Chrome gives you a PDF, not a reason.
+
+Those limits are why I later built [PressJet](/blog/building-a-native-pdf-engine), a native PDF engine in Rust that takes JSON or print HTML, paginates deterministically, and reports where and why a layout broke. For a résumé export like this one, the browser approach above is still the one I use.
+
+The original example is on [GitHub](https://github.com/tonysantana1492/html-to-pdf-on-vercel).

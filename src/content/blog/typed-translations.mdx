@@ -1,0 +1,56 @@
+---
+title: "Deleting 1,897 strings: translations that fail at compile time"
+author: "Tony Santana"
+description: "How Hauler Network moved its English and Spanish copy to generated, typed functions over ICU messages: a missing parameter is a build error, unused copy gets pruned automatically, and a text edit shows up on a phone in under a second."
+tags: ["TypeScript", "i18n", "DX"]
+image: /images/blog/typed-translations.webp
+createdAt: "2026-10-29T11:00:00Z"
+updatedAt: "2026-10-29T11:00:00Z"
+new: true
+---
+
+Most translation bugs are the same three bugs. A key that does not exist, so the user sees `quote_request_title` instead of words. A placeholder that is never filled, so they see `{count} loads`. And copy that nobody uses anymore but everybody is afraid to delete.
+
+Hauler Network ships in English and Spanish across a mobile app, a website and a backoffice. In October 2026 I rebuilt how copy works so that those three bugs stop at the compiler.
+
+## Functions, not keys
+
+There is no `t("some_key")` anywhere in the code. Each message is a **generated function** with a name and typed inputs:
+
+```ts
+import * as messages from "@repo/i18n-core/messages/direct";
+
+messages.loading();
+messages.show_load_count({ count: 2 });
+```
+
+The generator reads the ICU messages in **both languages**, including nested plural and select branches, and builds the function signatures from them. The consequences are mechanical:
+
+- a message that does not exist is a missing import, so the build fails,
+- a missing `count` is a type error,
+- a plural that receives a string instead of a number is a type error,
+- and the two languages must have the same keys, or generation stops.
+
+The tests even include **code that must fail to compile**, to prove the types still catch these mistakes.
+
+## The cleanup nobody wanted to do
+
+With every message reachable through a named import, finding unused copy became a static analysis problem instead of a guessing game. A pruning script scans the applications, shared packages and tooling, understands namespace imports and template calls, and **refuses to delete anything** if it finds a dynamic access it cannot resolve.
+
+Its first run removed **1,897 unused entries from each language**, leaving 5,607. That is roughly one string in four that had been translated, reviewed and shipped for nothing. The catalog has since grown again, to about 9,100 entries per language, as the product grew.
+
+## Fast enough to write copy on a phone
+
+Typed functions are worthless if editing a sentence means a full rebuild. The text is stored apart from the generated functions, so changing words does not touch the JavaScript or the type declarations at all. A watcher publishes the new text and the app picks it up.
+
+On an Android phone over USB, warm edits appeared in **754, 612 and 590 ms**. On the Galaxy A15 the full round trip, changing "Enviar código" to "Enviar código de acceso" and seeing it confirmed on screen, took about **3.2 seconds**, including two animation frames and the USB trip back.
+
+The mobile app also loads each language's copy **only when it is needed**, instead of registering every catalog at startup.
+
+## What changed
+
+- Copy lives in one JSON file per language. An invalid ICU message prints an error and the last valid version stays live, so a typo never blanks a screen.
+- Every message has autocomplete, and every mistake is a compile error.
+- "Is this key used anywhere?" is a script, not a question.
+
+If your app has more than one language, give your copy the same type safety as your API.

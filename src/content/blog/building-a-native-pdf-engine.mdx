@@ -2,9 +2,11 @@
 title: "Building a native PDF engine in Rust"
 author: "Tony Santana"
 description: "How PressJet turns print HTML and JSON into paginated PDFs, measures fidelity, and gives developers and agents layout feedback they can act on."
+tags: ["Rust", "WebAssembly", "PDF"]
 image: /images/blog/building-a-native-pdf-engine.webp
-createdAt: "2026-12-05T17:00:00Z"
-updatedAt: "2026-12-05T17:00:00Z"
+imageCaption: "Print HTML and JSON in, paginated PDF out"
+createdAt: "2026-11-29T17:00:00Z"
+updatedAt: "2026-11-29T17:00:00Z"
 new: true
 pinned: true
 ---
@@ -34,3 +36,10 @@ The same layout engine can report findings with a path to the affected node. A r
 The [signing pilot](https://pressjet.dev/signing/) picks up where rendering ends. Participants review the agreement and record their acceptances. After the final acceptance, the workflow seals the finished PDF and makes the signed evidence available alongside it.
 
 [Try a template in the browser](https://pressjet.dev/playground/) · [Read the rendering documentation](https://pressjet.dev/docs/rendering/) · [See the agent workflow](https://pressjet.dev/docs/agents/)
+
+## More in this series
+
+- [Paginating without starting over: how PressJet breaks pages](/blog/pressjet-windowed-pagination)
+- [A layout report a coding agent can act on](/blog/pressjet-layout-report-for-agents)
+- [Signing PDFs that still verify in ten years: PAdES in Rust](/blog/pressjet-pades-signatures)
+- [Benchmarking PDF renderers without fooling yourself](/blog/benchmarking-pdf-renderers)

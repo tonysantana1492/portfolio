@@ -1,0 +1,74 @@
+---
+title: "Building Hauler Network: 263 commits, 7 apps and one engineer"
+author: "Tony Santana"
+description: "What it took to build a platform for the vehicle carriers of the United States: an API, iOS and Android apps, a public website, a backoffice and two PDF services, with more than 3,600 automated tests and an AI assistant inside."
+tags: ["Monorepo", "React Native", "NestJS"]
+image: /images/blog/building-hauler-network.webp
+createdAt: "2026-10-03T15:00:00Z"
+updatedAt: "2026-10-03T15:00:00Z"
+new: true
+---
+
+Hauler Network is a platform for the companies that move cars across the United States. A carrier can publish its company profile and website, connect with drivers and other carriers, receive transport requests from customers, run every trip from pickup to delivery, and get paid. Customers can ask for a quote without installing anything.
+
+I have been building it since late August 2026. This is the view from the repository.
+
+## The size of it
+
+| | |
+| --- | ---: |
+| Commits | **263** |
+| Tracked files | **7,922** |
+| Applications | **7** |
+| Shared packages | **8** |
+| Engineers | **1** |
+
+The seven applications are the NestJS API, the Expo app for iOS and Android, the public website in Astro, an internal backoffice, the local infrastructure, and two PDF services. The API alone is almost **4,000 files** and the mobile app about **2,500**.
+
+```mermaid
+xychart-beta
+  title "Commits per month, 2026"
+  x-axis ["Aug", "Sep", "Oct", "Nov", "Dec"]
+  y-axis "Commits" 0 --> 130
+  bar [31, 71, 118, 42, 1]
+```
+
+October was the busiest month, with **118 commits**. It is when the AI assistant, the agent runtime and the local cloud emulation all landed.
+
+## The tests that let one person move fast
+
+A one-person team cannot afford to click through every screen after every change. What it can afford is tests:
+
+- **1,507** API tests in 294 suites,
+- **1,767** mobile tests in 310 files,
+- **390** live end-to-end tests against the real local stack,
+- plus native Android journeys for onboarding, payments and push notifications.
+
+That is more than **3,600 automated checks**, and they are what makes a change to something like the payment flow safe to ship.
+
+The tests were not always green. One browser run passed **39 of 41** journeys the first time, and the testing document says so plainly: there was never a single fully green 41-journey run. I would rather keep that sentence than pretend otherwise.
+
+## The AI assistant arrived in one week
+
+Mr. K, the assistant inside the app, went from an empty folder to a working agent in October:
+
+| Date | What landed |
+| --- | --- |
+| Oct 11 | The AI platform design and the AWS Bedrock client |
+| Oct 14 | The agent runtime and its API |
+| Oct 15 | LangGraph with a MongoDB checkpointer for durable runs |
+| Nov 26 | A provider layer that picks a model per feature |
+
+The details are in [Propose, review, undo](/blog/ai-assistant-propose-review-undo) and [Switching AI providers without touching a feature](/blog/switching-ai-providers).
+
+## Three decisions I would make again
+
+**Run everything in containers.** Node, pnpm, the database, queues and even the cloud services run in Docker on every machine, the same way they run in production. I wrote about it in [A monorepo that runs entirely in Docker](/blog/monorepo-in-docker).
+
+**Generate the contracts.** The mobile app never guesses what the API returns: a **7,321-line** client is generated from the API's OpenAPI description, and translations are generated as typed functions. When something changes on one side, the other side stops compiling instead of breaking at runtime.
+
+**Measure on a real phone.** The app felt slow on a mid-range Android phone. The cause was not JavaScript at all, it was blurred glass. That story is in [27 MB per pane of glass](/blog/android-blur-memory).
+
+## What I would do differently
+
+I would write the decision records earlier. Some of the best choices in the repository, like moving the backoffice to TanStack Start, happened in a day and left no note explaining why. A month later, the why is the first thing you want.

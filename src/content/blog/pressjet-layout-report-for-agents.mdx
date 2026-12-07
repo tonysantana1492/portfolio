@@ -1,0 +1,92 @@
+---
+title: "A layout report a coding agent can act on"
+author: "Tony Santana"
+description: "Agents are good at writing templates and bad at looking at PDFs. PressJet's layout report turns a rendered document into findings with a location and a fix, and in our study agents finished faster and used fewer tokens."
+tags: ["PDF", "AI", "Agents"]
+image: /images/blog/pressjet-layout-report-for-agents.webp
+createdAt: "2026-12-04T17:00:00Z"
+updatedAt: "2026-12-04T17:00:00Z"
+new: true
+---
+
+Ask a coding agent to build an invoice template and it will happily write one. Ask it whether the totals table spills onto a nearly empty last page and it has to guess, or render a PNG and squint at it. That loop is slow, expensive and unreliable. PressJet answers the question directly: every render can come with a **layout report**.
+
+## What the report says
+
+`pressjet check`, `pressjet render` and `POST /v1/check` return the same structure:
+
+```json title="Layout report (trimmed)"
+{
+  "ok": false,
+  "pageCount": 3,
+  "pages": [
+    { "number": 1, "filled": 0.94 },
+    { "number": 2, "filled": 0.97 },
+    { "number": 3, "filled": 0.08 }
+  ],
+  "diagnostics": [
+    {
+      "code": "sparse_last_page",
+      "severity": "warning",
+      "pointer": "/children/4",
+      "page": 3,
+      "message": "Page 3 holds a single row of the totals table.",
+      "fix": "Allow the table to start on page 2 or reduce the spacing above it."
+    }
+  ]
+}
+```
+
+Every finding has a stable `code`, a `severity`, a **JSON Pointer** to the node that caused it, the page it is on, a human message and a suggested `fix`. The example values are illustrative; the shape is the real one, published as a JSON Schema.
+
+## Only things a machine can measure
+
+The diagnostic codes are deliberately about geometry and font coverage, never taste:
+
+| Code | Meaning |
+| --- | --- |
+| `missing_glyph` | A character the chosen fonts cannot draw |
+| `outside_page`, `overflows_parent` | Content drawn outside where it belongs |
+| `stranded_heading` | A heading left at the bottom of a page |
+| `word_broken`, `loose_line`, `cramped_lines` | Line breaking that reads badly |
+| `sparse_last_page` | A last page that is almost empty |
+| `low_resolution_image` | An image that will print blurry |
+
+An agent can fix every one of these without an opinion about design, and a person reviewing the result can check the same list.
+
+## Built for a loop, not a log
+
+A few constraints make the report safe to feed straight back into a model:
+
+- **At most 50 diagnostics.** A broken template does not flood the context window.
+- **Errors are never displaced by warnings.** If something is truly wrong, it is in the list.
+- **A document that cannot render still returns a report**, not an HTTP error, so the agent learns why.
+- `pressjet inspect --json-report` goes deeper when needed: box trees, which fonts were used, why each page broke and how long each phase took.
+
+```mermaid
+flowchart LR
+  A[Agent writes template] --> B[pressjet check]
+  B -->|diagnostics with pointer + fix| C[Agent edits that node]
+  C --> B
+  B -->|ok: true| D[Template approved]
+  D --> E[App fills it with data, no model call]
+```
+
+The last step is the point. Once a person approves the template, the application renders it with real data as many times as it needs, with no model in the loop.
+
+## Agents use it through MCP
+
+The same engine runs as an MCP server, over stdio or at `/mcp` on the HTTP service, with tools to render, preview pages, merge PDFs, sign them and fetch an authoring guide. Each call has a 32 MiB budget for input and output, so a runaway request cannot take the server down.
+
+## Did it help?
+
+We measured it. Four documents, five runs each, with and without PressJet's tools:
+
+| Agent | Output tokens | Time | PDFs passing review |
+| --- | --- | --- | --- |
+| Claude Code | **38.7% fewer** | **29.0% less** | — |
+| Codex | **52.8% fewer** | **45.0% less** | 19/20 → **20/20** |
+
+Not every number went the right way. An earlier run found Claude Code consumed **27.8% more input** with the tools, because reading the report costs tokens too. That result is published next to the good ones. If a benchmark only ever improves, I stop trusting it.
+
+[Read the agent guide](https://pressjet.dev/docs/agents/) · [Layout report reference](https://pressjet.dev/docs/)

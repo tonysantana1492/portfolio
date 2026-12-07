@@ -35,6 +35,7 @@ export type Project = {
   skills: string[];
   description?: string;
   logo?: string;
+  status?: "coming-soon";
   isExpanded?: boolean;
 };
 
@@ -172,6 +173,9 @@ export interface IProfile {
   };
 }
 
+/** The year I started working as a software engineer; drives the "years building software" figures. */
+export const CAREER_START_YEAR = 2016;
+
 export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
@@ -269,9 +273,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I am a senior full-stack software engineer and project manager. I build APIs, browser and mobile experiences, and the infrastructure behind them. I work across TypeScript, React, Next.js, NestJS, and PostgreSQL, with Rust and WebAssembly for document processing.
+      content: `I have spent **10 years** turning hard problems into software people rely on every day, from the network infrastructure of an air navigation company to retail platforms, healthcare products and my own document engine.
 
-Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engine, and worked on a tool-using assistant and cross-platform billing for Hauler Network. I write about [how I built those systems](/blog), including the boundaries that keep them predictable when a document grows, a user reviews an action, or a payment arrives twice.`,
+Lately my focus is **bringing AI into real applications**: assistants that work with live business data, ask before they act and prepare changes a person reviews and can undo; provider layers that switch between OpenAI, Anthropic and AWS Bedrock without touching a feature; and agent workflows built with LangChain, LangGraph, MCP and n8n. I build the whole path, from the NestJS or Next.js backend to the React and React Native screens where people use it.`,
       items: [],
     },
     techStack: {
@@ -286,193 +290,289 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           key: "typescript",
           title: "TypeScript",
           href: "https://www.typescriptlang.org/",
-          categories: ["Language"],
-        },
-        {
-          key: "js",
-          title: "JavaScript",
-          href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-          categories: ["Language"],
-        },
-        {
-          key: "python",
-          title: "Python",
-          href: "https://www.python.org/",
-          categories: ["Language"],
-        },
-        {
-          key: "nodejs",
-          title: "Node.js",
-          href: "https://nodejs.org/",
-          categories: ["Runtime Environment"],
-        },
-        {
-          key: "bun",
-          title: "Bun",
-          href: "https://bun.sh/",
-          categories: ["Runtime Environment"],
-        },
-        {
-          key: "react",
-          title: "React",
-          href: "https://react.dev/",
-          categories: ["Library", "UI Library"],
-        },
-        {
-          key: "nextjs2",
-          title: "Next.js",
-          href: "https://nextjs.org/",
-          categories: ["Framework"],
-        },
-        {
-          key: "tailwindcss",
-          title: "Tailwind CSS",
-          href: "https://tailwindcss.com/",
-          categories: ["Framework"],
-        },
-        {
-          key: "shadcn-ui",
-          title: "shadcn/ui",
-          href: "https://ui.shadcn.com/",
-          categories: ["Library", "Component Library"],
-        },
-        {
-          key: "radixui",
-          title: "Radix UI",
-          href: "https://www.radix-ui.com/",
-          categories: ["Library", "Component Library"],
-        },
-        {
-          key: "motion",
-          title: "Motion",
-          href: "https://motion.dev/",
-          categories: ["Library", "Animation"],
-        },
-        {
-          key: "mobx-state-tree",
-          title: "MobX-State-Tree",
-          href: "https://mobx-state-tree.js.org/",
-          categories: ["State Management"],
-        },
-        {
-          key: "redux",
-          title: "Redux",
-          href: "https://redux.js.org/",
-          categories: ["State Management"],
-        },
-        {
-          key: "react-router",
-          title: "React Router",
-          href: "https://reactrouter.com/",
-          categories: ["Library", "Navigation"],
-        },
-        {
-          key: "git",
-          title: "Git",
-          href: "https://git-scm.com/",
-          categories: ["Version Control"],
-        },
-        {
-          key: "docker",
-          title: "Docker",
-          href: "https://www.docker.com/",
-          categories: ["Containerization"],
-        },
-        {
-          key: "postgresql",
-          title: "PostgreSQL",
-          href: "https://www.postgresql.org/",
-          categories: ["Database"],
-        },
-        {
-          key: "mysql",
-          title: "MySQL",
-          href: "https://www.mysql.com/",
-          categories: ["Database"],
-        },
-        {
-          key: "mongodb",
-          title: "MongoDB",
-          href: "https://www.mongodb.com/",
-          categories: ["Database"],
-        },
-        {
-          key: "redis",
-          title: "Redis",
-          href: "https://redis.io/",
-          categories: ["Database"],
-        },
-        {
-          key: "figma",
-          title: "Figma",
-          href: "https://www.figma.com/",
-          categories: ["Tools", "Design"],
-        },
-        {
-          key: "chatgpt",
-          title: "ChatGPT",
-          href: "https://chatgpt.com/",
-          categories: ["Tools", "AI"],
+          categories: ["Languages"],
         },
         {
           key: "rust",
           title: "Rust",
           href: "https://www.rust-lang.org/",
-          categories: ["Language", "Systems"],
+          categories: ["Languages"],
+        },
+        {
+          key: "php",
+          title: "PHP",
+          href: "https://www.php.net/",
+          categories: ["Languages"],
+        },
+        {
+          key: "python",
+          title: "Python",
+          href: "https://www.python.org/",
+          categories: ["Languages"],
         },
         {
           key: "webassembly",
           title: "WebAssembly",
           href: "https://webassembly.org/",
-          categories: ["Runtime Environment"],
+          categories: ["Languages"],
         },
         {
-          key: "nestjs",
-          title: "NestJS",
-          href: "https://nestjs.com/",
-          categories: ["Framework", "Backend"],
+          key: "react",
+          title: "React",
+          href: "https://react.dev/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "next-js",
+          title: "Next.js",
+          href: "https://nextjs.org/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "vue-js",
+          title: "Vue.js",
+          href: "https://vuejs.org/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "nuxt",
+          title: "Nuxt",
+          href: "https://nuxt.com/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "astro",
+          title: "Astro",
+          href: "https://astro.build/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "preact",
+          title: "Preact",
+          href: "https://preactjs.com/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "tanstack-start",
+          title: "TanStack Start",
+          href: "https://tanstack.com/start",
+          categories: ["Frontend"],
+        },
+        {
+          key: "tailwind-css",
+          title: "Tailwind CSS",
+          href: "https://tailwindcss.com/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "shadcn-ui",
+          title: "shadcn/ui",
+          href: "https://ui.shadcn.com/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "radix-ui",
+          title: "Radix UI",
+          href: "https://www.radix-ui.com/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "redux",
+          title: "Redux",
+          href: "https://redux.js.org/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "react-router",
+          title: "React Router",
+          href: "https://reactrouter.com/",
+          categories: ["Frontend"],
         },
         {
           key: "react-native",
           title: "React Native",
           href: "https://reactnative.dev/",
-          categories: ["Framework", "Mobile"],
+          categories: ["Mobile"],
         },
         {
           key: "expo",
           title: "Expo",
           href: "https://expo.dev/",
-          categories: ["Framework", "Mobile"],
+          categories: ["Mobile"],
         },
         {
-          key: "mcp",
-          title: "Model Context Protocol",
-          href: "https://modelcontextprotocol.io/",
-          categories: ["AI", "Protocol"],
+          key: "app-store",
+          title: "App Store",
+          href: "https://developer.apple.com/storekit/",
+          categories: ["Mobile"],
         },
         {
-          key: "openai-responses",
-          title: "OpenAI Responses API",
-          href: "https://platform.openai.com/docs/api-reference/responses",
-          categories: ["AI", "API"],
+          key: "google-play",
+          title: "Google Play",
+          href: "https://developer.android.com/google/play/billing",
+          categories: ["Mobile"],
+        },
+        {
+          key: "node-js",
+          title: "Node.js",
+          href: "https://nodejs.org/",
+          categories: ["Backend"],
+        },
+        {
+          key: "bun",
+          title: "Bun",
+          href: "https://bun.sh/",
+          categories: ["Backend"],
+        },
+        {
+          key: "nestjs",
+          title: "NestJS",
+          href: "https://nestjs.com/",
+          categories: ["Backend"],
+        },
+        {
+          key: "graphql",
+          title: "GraphQL",
+          href: "https://graphql.org/",
+          categories: ["Backend"],
         },
         {
           key: "stripe",
           title: "Stripe",
           href: "https://stripe.com/",
-          categories: ["Billing"],
+          categories: ["Backend"],
         },
         {
-          key: "storekit",
-          title: "StoreKit",
-          href: "https://developer.apple.com/storekit/",
-          categories: ["Billing", "Mobile"],
+          key: "postgresql",
+          title: "PostgreSQL",
+          href: "https://www.postgresql.org/",
+          categories: ["Data"],
         },
         {
-          key: "google-play-billing",
-          title: "Google Play Billing",
-          href: "https://developer.android.com/google/play/billing",
-          categories: ["Billing", "Mobile"],
+          key: "mysql",
+          title: "MySQL",
+          href: "https://www.mysql.com/",
+          categories: ["Data"],
+        },
+        {
+          key: "mongodb",
+          title: "MongoDB",
+          href: "https://www.mongodb.com/",
+          categories: ["Data"],
+        },
+        {
+          key: "redis",
+          title: "Redis",
+          href: "https://redis.io/",
+          categories: ["Data"],
+        },
+        {
+          key: "aws",
+          title: "AWS",
+          href: "https://aws.amazon.com/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "kubernetes",
+          title: "Kubernetes",
+          href: "https://kubernetes.io/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "docker",
+          title: "Docker",
+          href: "https://www.docker.com/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "cloudflare",
+          title: "Cloudflare",
+          href: "https://www.cloudflare.com/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "vercel",
+          title: "Vercel",
+          href: "https://vercel.com/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "github-actions",
+          title: "GitHub Actions",
+          href: "https://github.com/features/actions",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "linux",
+          title: "Linux",
+          href: "https://www.kernel.org/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "git",
+          title: "Git",
+          href: "https://git-scm.com/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "openai",
+          title: "OpenAI",
+          href: "https://platform.openai.com/",
+          categories: ["AI"],
+        },
+        {
+          key: "claude",
+          title: "Claude",
+          href: "https://www.anthropic.com/claude",
+          categories: ["AI"],
+        },
+        {
+          key: "gemini",
+          title: "Gemini",
+          href: "https://ai.google.dev/",
+          categories: ["AI"],
+        },
+        {
+          key: "aws-bedrock",
+          title: "AWS Bedrock",
+          href: "https://aws.amazon.com/bedrock/",
+          categories: ["AI"],
+        },
+        {
+          key: "langchain",
+          title: "LangChain",
+          href: "https://www.langchain.com/",
+          categories: ["AI"],
+        },
+        {
+          key: "langgraph",
+          title: "LangGraph",
+          href: "https://www.langchain.com/langgraph",
+          categories: ["AI"],
+        },
+        {
+          key: "n8n",
+          title: "n8n",
+          href: "https://n8n.io/",
+          categories: ["AI"],
+        },
+        {
+          key: "mcp",
+          title: "MCP",
+          href: "https://modelcontextprotocol.io/",
+          categories: ["AI"],
+        },
+        {
+          key: "ollama",
+          title: "Ollama",
+          href: "https://ollama.com/",
+          categories: ["AI"],
+        },
+        {
+          key: "figma",
+          title: "Figma",
+          href: "https://www.figma.com/",
+          categories: ["Design"],
         },
       ],
     },
@@ -491,15 +591,20 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
             start: "11.2026",
           },
           link: "https://pressjet.dev/",
-          skills: ["Rust", "WebAssembly", "PDF", "Docker", "MCP", "PAdES"],
+          logo: "/images/projects/pressjet.svg",
+          skills: ["Rust", "WebAssembly", "PDF", "PAdES", "MCP", "OpenAPI", "Docker", "Helm"],
           isExpanded: true,
-          description: `I built a self-hosted PDF engine that turns structured JSON and print-ready HTML into paginated documents. The native engine runs as a CLI or HTTP service, and the WebAssembly SDK renders in the browser or at the edge.
+          description: `Native Rust infrastructure for generating, inspecting, processing and signing PDFs. It turns a typed JSON document or print HTML into paginated documents without a browser: 17 pages in about 53 ms with 26 MiB of memory, and the same pages as Chromium on real 47-page contracts.
 
-- Added layout diagnostics that point an AI agent to the part of the document it needs to fix.
-- Built a signing pilot that collects electronic acceptances and seals the finished PDF.
-- Published reproducible performance and output checks with sample documents.
-
-[Try the playground](https://pressjet.dev/playground/) · [Read the engineering write-up](/blog/building-a-native-pdf-engine) · [Source on GitHub](https://github.com/tonysantana1492/pressjet)`,
+- **Pagination you can trust.** Repeated table headers, rows that never split, keep-with-next, orphans and widows, fixed headers and footers, Page X of Y.
+- **Real typography.** OpenType shaping, right-to-left text, hyphenation by language, balanced line breaking and custom fonts.
+- **Charts, barcodes and SVG.** Bar, line, area, pie, donut and scatter charts; QR, PDF417, Data Matrix and Code 128 as vectors.
+- **Layout report for AI agents.** Findings with a JSON Pointer and a fix. Agents finished up to 45% faster with up to 53% fewer output tokens.
+- **PAdES signatures.** B-B to B-LTA, DocMDP certification and offline validation, with keys in PKCS#12, HSMs, AWS, Azure or Google KMS.
+- **Signing workflows.** Up to 32 signers in sequence or parallel, then a sealed PDF with the evidence of every acceptance.
+- **Archive and accessibility.** PDF/A-2b, 3b, 4 and 4f, PDF/UA-1 and UA-2, and Factur-X e-invoices.
+- **Runs everywhere.** CLI, HTTP with OpenAPI, MCP server, WebAssembly for React, Vue, Svelte and Preact, SDKs for Python, Go, PHP and Rust, Docker and Helm.
+- **Built for production.** Each job in an isolated worker with memory limits and deadlines; identical requests share one render; busy servers answer 503 with Retry-After.`,
         },
         {
           id: "hauler-network",
@@ -507,23 +612,32 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
           period: {
             start: "08.2026",
           },
-          link: "/blog/building-an-ai-agent-into-a-product",
+          link: "/blog/building-hauler-network",
+          logo: "/images/projects/hauler-network.webp",
+          status: "coming-soon",
           skills: [
             "TypeScript",
             "NestJS",
+            "MongoDB",
             "Expo",
-            "OpenAI Responses API",
+            "React Native",
+            "Astro",
+            "OpenAI",
+            "AWS Bedrock",
+            "LangGraph",
             "Stripe",
-            "StoreKit",
-            "Google Play Billing",
+            "AWS",
           ],
           isExpanded: true,
-          description: `I worked on a logistics application across its NestJS backend and Expo mobile app.
+          description: `One platform that brings together the vehicle carriers of the United States: the companies that move cars, their drivers and the customers who need a car moved. It combines a professional network, company websites, a marketplace for transport requests and the tools to run every trip, on the web and in iOS and Android apps.
 
-- Built a tool-using assistant that can work with authorized product data and prepare changes for a person to review.
-- Built reusable components for credit purchases through Apple's App Store and Google Play alongside Stripe on the web. The backend verifies purchases before granting credits and handles repeated confirmations without granting the same purchase twice.
-
-[AI agent write-up](/blog/building-an-ai-agent-into-a-product) · [Billing write-up](/blog/one-credit-ledger-three-payment-providers)`,
+- Professional network: people and companies with public profiles, connections and the trucks and trailers they run.
+- A website for every company at its own address, showing its services, equipment and delivered transports.
+- Customers request a transport and get quotes by text, without installing the app; the request rings on the carrier’s phone.
+- Trips from pickup to delivery, with vehicle inspections and handovers that work with no signal, invoices and in-person card payments.
+- Large orders of up to 100 cars split into rounds, each with its own truck and driver.
+- Mr. K, an AI assistant that reads the business data, answers in text or voice and prepares changes a person reviews and can undo.
+- Plans and credits paid with Stripe on the web and through the App Store and Google Play in the apps.`,
         },
         {
           id: "tonysantana.dev",
@@ -543,21 +657,7 @@ Most recently I built [PressJet](https://pressjet.dev/), a self-hosted PDF engin
             "Vercel",
           ],
           isExpanded: true,
-          description: `A minimal portfolio, component registry, and blog.
-- Clean & modern design
-- Light & Dark theme support
-- vCard integration
-- SEO optimization: [JSON-LD schema](https://json-ld.org), sitemap, robots
-- AI-friendly [/llms.txt](https://llmstxt.org)
-- Spam-protected email
-- Installable PWA
-
-Blog Features:
-- MDX & Markdown support
-- Syntax Highlighting for better readability
-- RSS Feed for easy content distribution
-- Dynamic OG Images for rich previews`,
-          logo: "/images/logo.svg",
+          description: `A minimal portfolio, component registry, and blog: light and dark themes, vCard, JSON-LD and sitemap, /llms.txt, an installable PWA, and MDX posts with syntax highlighting and RSS.`,
         },
       ],
     },
@@ -573,7 +673,7 @@ Blog Features:
           id: "officepuzzle",
           companyName: "OfficePuzzle",
           website: "https://officepuzzle.com",
-          companyLogo: "https://s3.amazonaws.com/cdn.officepuzzle.com/images/opzle-logo.png",
+          companyLogo: "/images/companies/officepuzzle.webp",
           positions: [
             {
               id: "1",
@@ -826,6 +926,18 @@ Blog Features:
           title: "GitHub",
           description: "tonysantana1492",
           href: "https://github.com/tonysantana1492",
+        },
+        {
+          icon: "/images/link-icons/x.webp",
+          title: "X",
+          description: "@tonysantana1492",
+          href: "https://x.com/tonysantana1492",
+        },
+        {
+          icon: "/images/link-icons/devto.webp",
+          title: "DEV",
+          description: "tonysantana1492",
+          href: "https://dev.to/tonysantana1492",
         },
       ],
     },

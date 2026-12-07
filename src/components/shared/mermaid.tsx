@@ -344,7 +344,6 @@ const Mermaid: React.FC<MermaidProps> = ({ chart, className, zoomingEnabled = fa
     }
   }, [svg, zoomingEnabled]);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation >
   useEffect(() => {
     if (!chart) return;
 
@@ -396,7 +395,7 @@ const Mermaid: React.FC<MermaidProps> = ({ chart, className, zoomingEnabled = fa
     return () => {
       isMounted = false;
     };
-  }, [chart, status]);
+  }, [chart]);
 
   const handleDiagramClick = () => {
     if (!error && svg) {

@@ -1,19 +1,7 @@
-import { BriefcaseBusinessIcon, CodeXmlIcon, LightbulbIcon } from "lucide-react";
+import { BriefcaseBusinessIcon } from "lucide-react";
 import { IntroItem } from "@/app/(app)/(root)/_components/overview/intro-item";
 import { UTM_PARAMS } from "@/config/site.config";
 import { addQueryParams } from "@/lib/url";
-
-function getJobIcon(title: string) {
-  if (/(developer|engineer)/i.test(title)) {
-    return CodeXmlIcon;
-  }
-
-  if (/(founder|co-founder)/i.test(title)) {
-    return LightbulbIcon;
-  }
-
-  return BriefcaseBusinessIcon;
-}
 
 export function JobItem({
   title,
@@ -26,12 +14,12 @@ export function JobItem({
 }) {
   return (
     <IntroItem
-      icon={getJobIcon(title)}
+      icon={BriefcaseBusinessIcon}
       content={
         <>
           {title} @
           <a
-            className="ml-0.5 font-medium underline-offset-4 hover:underline"
+            className="ml-0.5 font-semibold underline decoration-brand underline-offset-4"
             href={addQueryParams(website, UTM_PARAMS)}
             target="_blank"
             rel="noopener"

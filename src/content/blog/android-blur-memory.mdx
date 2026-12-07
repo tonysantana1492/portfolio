@@ -1,0 +1,68 @@
+---
+title: "27 MB per pane of glass: why our Android app felt slow"
+author: "Tony Santana"
+description: "The app felt sluggish on a mid-range Android phone and the profiler blamed nobody. The cause was frosted-glass blur: 14 live blurs, 457 MB of GPU memory and 250 ms frames on one screen. How we measured it, and how a blur modeled on Telegram's brought it down to 5 MB."
+tags: ["Android", "React Native", "Performance"]
+image: /images/blog/android-blur-memory.webp
+createdAt: "2026-11-09T12:00:00Z"
+updatedAt: "2026-11-09T12:00:00Z"
+new: true
+---
+
+The Hauler Network app felt heavy on a Samsung Galaxy A15, a popular mid-range Android phone. Scrolling the network screen stuttered. The JavaScript profiler showed nothing unusual. The answer was hiding in the most decorative part of the design: frosted glass.
+
+## Measure first
+
+I used Android's own tools on the real phone over USB: `dumpsys meminfo` for GPU memory and `dumpsys gfxinfo` for frame times, plus a temporary probe in the app that listed every live blur and which component owned it.
+
+The numbers on the network screen were hard to argue with:
+
+| Screen | Live blurs | GPU memory |
+| --- | ---: | ---: |
+| Home | 4 | 126 MB |
+| Loads | 11 | 331 MB |
+| Company | 10 | 367 MB |
+| Inventory | 12 | 409 MB |
+| Network | **14** | **457 MB** |
+
+Each blur cost about **27 MB**, whatever its size. A tiny filter pill cost the same as the whole bottom dock.
+
+## Why a pill costs as much as a dock
+
+The blur library on Android gives every blurred view its own render buffer the size of the **whole screen**, at full resolution, and redraws it every frame. Fourteen blurs means fourteen full-screen buffers and fourteen full-screen passes per frame. A scroll gesture on the network screen produced about **220 frames at a median of 250 ms each**: four frames per second.
+
+It is a GPU cost, so a release build would not have saved us.
+
+## Step 1: one blur per band
+
+The design had a blur on the header, on each header button, on each filter pill and on the tab switch. Visually, they all blur the same thing: the content scrolling under the top of the screen. So the header became the only blurred surface for that whole band, and it rests while the list is at the top, where there is nothing under it to blur yet.
+
+| Network screen | Before | After step 1 |
+| --- | ---: | ---: |
+| GPU render targets at the top | 308 MB | **2 MB** |
+| Frames in the same scroll gesture | ~220 | **~1,120** |
+
+Better, but each remaining blur still cost 10 to 30 ms per frame.
+
+## Step 2: blur only what you can see
+
+Telegram's Android app solves the same problem by blurring only the strip behind a surface, at a fraction of the resolution, and switching blur off on weak phones. I built a small native module on the same idea:
+
+- record only the **rectangle behind the surface**, plus the blur's reach,
+- at **a quarter of the resolution on each axis**, using Android 12's `RenderEffect`,
+- and pick the engine by **device class**: phones under 2 GB of RAM get a solid surface instead of blur.
+
+The result on the same phone:
+
+| | Library blur | Band blur | No blur |
+| --- | ---: | ---: | ---: |
+| Render targets at rest | ~70 MB | **4.9 MB** | 3.9 MB |
+| Median frame while scrolling | 85 ms | **34–36 ms** | 24 ms |
+
+The glass looks the same to within **one gray level**. Shrinking the buffer further, 8× instead of 4×, changed neither the speed nor the look, which told me the remaining cost is the second drawing pass, not the pixels.
+
+## What I took away
+
+- **Measure on the phone your users have.** The flagship in your pocket hides this kind of problem.
+- **Decoration is code.** A visual effect can cost more than all of your JavaScript.
+- **Write the rule down.** "One blur per band on Android" is now part of the design system, so the next screen does not reintroduce the problem.

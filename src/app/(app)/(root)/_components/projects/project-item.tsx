@@ -1,106 +1,110 @@
 import Image from "next/image";
 
-import { ChevronsDownUpIcon, ChevronsUpDownIcon, InfinityIcon, LinkIcon } from "lucide-react";
-import { Icons } from "@/components/shared/icons";
-import { Markdown } from "@/components/shared/markdown";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { Tag } from "@/components/ui/tag";
-import { SimpleTooltip } from "@/components/ui/tooltip";
-import { Prose } from "@/components/ui/typography";
+import { Logo } from "@/components/header/logo";
 import { UTM_PARAMS } from "@/config/site.config";
 import type { Project } from "@/content/profile";
 import { addQueryParams } from "@/lib/url";
 
-export function ProjectItem({ className, project }: { className?: string; project: Project }) {
+export function ProjectItem({ project, index }: { project: Project; index: number }) {
   const { start, end } = project.period;
-  const isOngoing = !end;
+  const [summary, ...rest] = (project.description ?? "").split("\n\n");
+  const points = rest
+    .flatMap((block) => block.split("\n"))
+    .filter((line) => line.startsWith("- "))
+    .map((line) => line.slice(2));
 
   return (
-    <Collapsible defaultOpen={project.isExpanded} asChild>
-      <div className={className}>
-        <div className="flex items-center">
-          {project.logo ? (
-            <Image
-              src={project.logo}
-              alt={project.title}
-              width={32}
-              height={32}
-              quality={100}
-              className="mx-4 flex size-6 shrink-0"
-              unoptimized
-              aria-hidden="true"
-            />
-          ) : (
-            <div
-              className="mx-4 flex size-6 shrink-0 items-center justify-center text-muted-foreground"
-              aria-hidden="true"
-            >
-              <Icons.project className="size-5" />
-            </div>
+    <div className="screen-line-after px-2">
+      <a
+        href={addQueryParams(project.link, UTM_PARAMS)}
+        target={project.link.startsWith("/") ? undefined : "_blank"}
+        rel="noopener"
+        className="bp-card mx-auto grid grid-cols-[64px_minmax(0,1fr)] border-edge border-x bg-background max-sm:grid-cols-1 md:max-w-3xl"
+      >
+        <span className="bg-[color-mix(in_oklab,var(--color-brand)_6%,var(--color-background))] py-4.5 text-center font-mono font-semibold text-2xl text-brand leading-7 shadow-[1px_0_0] shadow-edge max-sm:hidden">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+        <span className="flex flex-col gap-2.5 px-4 pt-4.5 pb-5">
+          <span className="flex flex-wrap items-center justify-between gap-3">
+            <span className="flex flex-wrap items-center gap-3">
+              <ProjectLogo project={project} />
+              <span className="bp-card-title font-semibold text-xl leading-7">{project.title}</span>
+              {project.status === "coming-soon" && (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,#fb923c_14%,var(--color-background))] px-2.5 py-0.5 font-medium font-mono text-[#ea580c] text-[11px] uppercase tracking-[0.06em] dark:text-[#fdba74]">
+                  <span className="size-1.5 rounded-full bg-[#fb923c]" />
+                  Coming soon
+                </span>
+              )}
+            </span>
+            <span className="inline-flex items-center gap-2 font-mono text-muted-foreground text-xs">
+              <span className="bp-pulse size-1.75 rounded-full bg-brand" />
+              {start} — {end ?? "Present"}
+            </span>
+          </span>
+
+          {summary && <span className="text-foreground/85 text-sm leading-6">{summary}</span>}
+
+          {points.length > 0 && (
+            <span className="flex flex-col gap-1.5 text-muted-foreground text-sm leading-[22px]">
+              {points.map((point) => (
+                <span key={point} className="flex gap-2.5">
+                  <span className="shrink-0 text-brand">—</span>
+                  <span>{renderEmphasis(point)}</span>
+                </span>
+              ))}
+            </span>
           )}
 
-          <div className="flex-1 border-edge border-l border-dashed">
-            <CollapsibleTrigger className="group/project flex w-full select-none items-center gap-4 p-4 pr-2 text-left">
-              <div className="flex-1">
-                <h3 className="mb-1 text-balance font-medium leading-snug">{project.title}</h3>
-
-                <dl className="text-muted-foreground text-sm">
-                  <dt className="sr-only">Period</dt>
-                  <dd className="flex items-center gap-0.5">
-                    <span>{start}</span>
-                    <span className="font-mono">—</span>
-                    {isOngoing ? (
-                      <>
-                        <InfinityIcon className="size-4.5 translate-y-[0.5px]" aria-hidden />
-                        <span className="sr-only">Present</span>
-                      </>
-                    ) : (
-                      <span>{end}</span>
-                    )}
-                  </dd>
-                </dl>
-              </div>
-
-              <SimpleTooltip content="Open Project Link">
-                <a
-                  className="relative flex size-6 shrink-0 items-center justify-center text-muted-foreground after:absolute after:-inset-2 hover:text-foreground"
-                  href={addQueryParams(project.link, UTM_PARAMS)}
-                  target="_blank"
-                  rel="noopener"
+          {project.skills.length > 0 && (
+            <span className="flex flex-wrap gap-1.5 pt-1">
+              {project.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-full border border-border bg-surface px-2.5 py-px font-mono text-foreground/85 text-xs"
                 >
-                  <LinkIcon className="pointer-events-none size-4" />
-                  <span className="sr-only">Open Project Link</span>
-                </a>
-              </SimpleTooltip>
+                  {skill}
+                </span>
+              ))}
+            </span>
+          )}
+        </span>
+      </a>
+    </div>
+  );
+}
 
-              <div className="shrink-0 text-muted-foreground [&_svg]:size-4" aria-hidden>
-                <ChevronsDownUpIcon className="hidden group-data-[state=open]/project:block" />
-                <ChevronsUpDownIcon className="hidden group-data-[state=closed]/project:block" />
-              </div>
-            </CollapsibleTrigger>
-          </div>
-        </div>
+function ProjectLogo({ project }: { project: Project }) {
+  if (!project.logo) {
+    return (
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-zinc-900 p-1.5 text-zinc-50">
+        <Logo aria-hidden className="size-full" />
+      </span>
+    );
+  }
 
-        <CollapsibleContent className="overflow-hidden duration-300 data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-          <div className="space-y-4 border-edge border-t border-dashed p-4">
-            {project.description && (
-              <Prose>
-                <Markdown>{project.description}</Markdown>
-              </Prose>
-            )}
+  return (
+    <Image
+      src={project.logo}
+      alt=""
+      width={36}
+      height={36}
+      unoptimized
+      className="size-9 shrink-0 rounded-[9px] object-contain"
+    />
+  );
+}
 
-            {project.skills.length > 0 && (
-              <ul className="flex flex-wrap gap-1.5">
-                {project.skills.map((skill) => (
-                  <li key={skill} className="flex">
-                    <Tag>{skill}</Tag>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </CollapsibleContent>
-      </div>
-    </Collapsible>
+/** Bold lead-ins such as `**Pagination you can trust.**` in a project's bullet list. */
+function renderEmphasis(text: string) {
+  return text.split("**").map((part, index) =>
+    index % 2 === 1 ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: parts are positional and never reorder.
+      <span key={index} className="font-semibold text-foreground">
+        {part}
+      </span>
+    ) : (
+      part
+    )
   );
 }

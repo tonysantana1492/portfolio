@@ -2,24 +2,15 @@ import { PostItem } from "./post-item";
 import type { Post } from "@/types/post";
 
 export function PostList({ posts }: { posts: Post[] }) {
+  if (posts.length === 0) {
+    return <p className="px-4 py-6 font-mono text-muted-foreground text-sm">No posts found.</p>;
+  }
+
   return (
-    <div className="relative pt-4">
-      <div className="absolute inset-0 -z-1 grid grid-cols-1 gap-4 max-sm:hidden sm:grid-cols-2">
-        <div className="border-edge border-r" />
-        <div className="border-edge border-l" />
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {posts.map((post, index) => (
-          <PostItem key={post.slug} post={post} shouldPreloadImage={index <= 4} />
-        ))}
-
-        {posts.length === 0 && (
-          <div className="screen-line-before screen-line-after p-4">
-            <p className="font-mono text-sm">No posts found.</p>
-          </div>
-        )}
-      </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2">
+      {posts.map((post, index) => (
+        <PostItem key={post.slug} post={post} shouldPreloadImage={index < 6} />
+      ))}
     </div>
   );
 }

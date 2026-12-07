@@ -15,7 +15,7 @@ export function Nav({
   className?: string;
 }) {
   return (
-    <nav className={cn("flex items-center gap-4", className)}>
+    <nav className={cn("flex items-center gap-1", className)}>
       {items.map(({ title, href }) => {
         const active = activeId === href || (href !== "/" && activeId?.startsWith(href));
 
@@ -38,8 +38,8 @@ export function NavItem({
   return (
     <Link
       className={cn(
-        "font-medium font-mono text-muted-foreground text-sm transition-all duration-300",
-        active && "text-foreground"
+        "rounded-full px-2.5 py-1.5 font-medium text-muted-foreground text-sm transition-colors duration-300 hover:text-foreground",
+        active && "bg-accent text-foreground"
       )}
       {...props}
     />

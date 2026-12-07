@@ -6,6 +6,10 @@ export type PostMetadata = {
    * Use an absolute URL or a path under /public. Recommended size: 1200x630.
    */
   image?: string;
+  /** Topics shown above the title, e.g. ["Rust", "PDF"]. */
+  tags?: string[];
+  /** Caption under the cover image. */
+  imageCaption?: string;
   /**
    * Category identifier/slug used for filtering (see getPostsByCategory).
    */

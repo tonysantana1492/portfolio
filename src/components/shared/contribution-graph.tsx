@@ -310,11 +310,11 @@ export const ContributionGraphBlock = ({
   return (
     <rect
       className={cn(
-        'data-[level="0"]:fill-muted-foreground/5',
-        'data-[level="1"]:fill-muted-foreground/20',
-        'data-[level="2"]:fill-muted-foreground/40',
-        'data-[level="3"]:fill-muted-foreground/60',
-        'data-[level="4"]:fill-muted-foreground/80',
+        'data-[level="0"]:fill-muted',
+        'data-[level="1"]:fill-brand/25',
+        'data-[level="2"]:fill-brand/50',
+        'data-[level="3"]:fill-brand/75',
+        'data-[level="4"]:fill-brand',
         className
       )}
       data-count={activity.count}
@@ -441,11 +441,11 @@ export const ContributionGraphLegend = ({
             <title>{`${level} contributions`}</title>
             <rect
               className={cn(
-                'data-[level="0"]:fill-muted-foreground/5',
-                'data-[level="1"]:fill-muted-foreground/20',
-                'data-[level="2"]:fill-muted-foreground/40',
-                'data-[level="3"]:fill-muted-foreground/60',
-                'data-[level="4"]:fill-muted-foreground/80'
+                'data-[level="0"]:fill-muted',
+                'data-[level="1"]:fill-brand/25',
+                'data-[level="2"]:fill-brand/50',
+                'data-[level="3"]:fill-brand/75',
+                'data-[level="4"]:fill-brand'
               )}
               data-level={level}
               height={blockSize}

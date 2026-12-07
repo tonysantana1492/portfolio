@@ -2,65 +2,85 @@ import "server-only";
 
 import Image from "next/image";
 
+import { GetInTouchButton, SpotlightBand } from "./hero-client";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
-import { FlipSentences } from "@/app/(app)/(root)/_components/flip-sentences";
+import { Row } from "@/components/shared/blueprint";
 import { VCardQR } from "@/components/shared/v-card-qrcode";
-import { type IProfile, PROFILE } from "@/content/profile";
-import { cn } from "@/lib/utils";
+import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
 
-export function ProfileHeader({
-  profile,
-  className,
-}: React.ComponentProps<"div"> & { profile: IProfile }) {
+export function ProfileHeader({ profile }: { profile: IProfile }) {
+  const sentences = [...profile.flipSentences, profile.flipSentences[0]];
+
   return (
-    <div className={cn("screen-line-after flex border-edge border-x", className)}>
-      <div className="shrink-0 border-edge border-r">
-        <div className="mx-0.5 my-0.75">
+    <Row innerClassName="flex max-sm:flex-col">
+      <div className="bp-rise shrink-0 border-edge p-3.5 max-sm:flex max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
+        <div className="relative flex size-44 items-center justify-center">
+          <svg viewBox="0 0 176 176" className="absolute inset-0 size-44" aria-hidden="true">
+            <circle
+              cx="88"
+              cy="88"
+              r="86"
+              fill="none"
+              className="stroke-brand"
+              strokeWidth="1.5"
+              strokeDasharray="2 7"
+              strokeLinecap="round"
+            />
+            <circle cx="88" cy="2" r="3" className="fill-brand" />
+          </svg>
           <Image
-            className="size-32 select-none rounded-full ring-1 ring-border ring-offset-2 ring-offset-background sm:size-40"
+            className="size-39 select-none rounded-full object-cover shadow-[0_0_0_1px_var(--color-border),0_20px_50px_-20px_var(--color-brand)]"
             alt={`${profile.displayName}'s avatar`}
             src={profile.avatar}
-            width={160}
-            height={160}
+            width={156}
+            height={156}
             fetchPriority="high"
             priority
           />
         </div>
       </div>
-      <div className="flex flex-1 flex-col">
-        <div
-          className={cn(
-            "flex grow items-end pb-1 pl-4",
-            "bg-[repeating-linear-gradient(315deg,var(--pattern-foreground)_0,var(--pattern-foreground)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px] [--pattern-foreground:var(--color-edge)]/56",
-          )}
-        >
-          <div className="line-clamp-1 flex w-full select-none justify-end font-mono text-xs text-zinc-300 max-sm:hidden dark:text-zinc-800">
-            <VCardQR size={70} />
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <SpotlightBand className="flex min-h-26 grow justify-between gap-3 px-4 py-3">
+          <div className="flex flex-col justify-between font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
+            <span>{profile.address} · 25.76° N, 80.19° W</span>
+            <span>Building software since {CAREER_START_YEAR}</span>
           </div>
-        </div>
+          <div className="bp-float shrink-0 self-end max-sm:hidden">
+            <VCardQR size={64} />
+          </div>
+        </SpotlightBand>
 
         <div className="border-edge border-t">
-          <div className="flex items-center justify-start gap-4 px-2 py-1 sm:justify-between">
-            <h1 className="flex items-center font-semibold text-3xl">{PROFILE.displayName}</h1>
-            <ExportButton
-              className="hidden sm:flex"
-              slug={"tony-santana"}
-              fileName={profile.displayName}
-              text="Download Resume"
-            />
-            <ExportButton
-              className="sm:hidden"
-              slug={"tony-santana"}
-              fileName={profile.displayName}
-              tooltipText="Download Resume"
-            />
+          <div className="flex flex-wrap items-center justify-between gap-3 py-2 pr-3 pl-4">
+            <h1 className="font-semibold text-[44px] leading-[52px] tracking-[-0.025em] max-sm:text-[34px] max-sm:leading-10">
+              {profile.displayName}
+            </h1>
+            <div className="flex flex-wrap gap-2">
+              <ExportButton
+                slug="tony-santana"
+                fileName={profile.displayName}
+                text="Download Resume"
+                className="bp-btn h-9 rounded-full bg-brand px-4 font-semibold text-brand-foreground shadow-[0_8px_24px_-10px] shadow-brand hover:bg-brand"
+              />
+              <GetInTouchButton email={profile.email} />
+            </div>
           </div>
 
-          <div className="h-12 border-edge border-t py-1 pl-4 sm:h-auto">
-            <FlipSentences sentences={PROFILE.flipSentences} />
+          <div className="flex items-center gap-2 border-edge border-t px-4 py-2 font-mono text-muted-foreground text-sm">
+            <span className="text-brand">&gt;</span>
+            <span className="block h-[1.5em] overflow-hidden leading-[1.5em]">
+              <span className="bp-ticker flex flex-col">
+                {sentences.map((sentence, index) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: the first sentence repeats at the end for a seamless loop.
+                  <span key={index}>{sentence}</span>
+                ))}
+              </span>
+            </span>
+            <span aria-hidden className="bp-caret h-4 w-2 bg-brand" />
           </div>
         </div>
       </div>
-    </div>
+    </Row>
   );
 }

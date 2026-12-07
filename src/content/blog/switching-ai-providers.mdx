@@ -1,0 +1,57 @@
+---
+title: "Switching AI providers without touching a feature"
+author: "Tony Santana"
+description: "A provider layer with one adapter per wire protocol, a catalog that binds each feature to a model, and capability checks that fail at startup instead of in front of a user. OpenAI, Anthropic, Bedrock and OpenAI-compatible models behind one interface."
+tags: ["AI", "Architecture", "AWS Bedrock"]
+image: /images/blog/switching-ai-providers.webp
+createdAt: "2026-11-25T13:00:00Z"
+updatedAt: "2026-11-25T13:00:00Z"
+new: true
+---
+
+The first AI feature in a product usually calls one provider's SDK directly. By the third feature, you want to try a cheaper model for summaries, keep a stronger one for the assistant, and run something local while developing. At Hauler Network I moved every AI call behind a small provider layer so that choice became configuration.
+
+## Three pieces
+
+```mermaid
+flowchart LR
+  F[Feature<br/>assistant, transcription, extraction] --> C[Catalog<br/>feature → model → provider]
+  C --> R[Registry]
+  R --> O[OpenAI adapter]
+  R --> OC[OpenAI-compatible adapter]
+  R --> AN[Anthropic adapter]
+  R --> B[Bedrock adapter]
+```
+
+- **Features** ask for a capability, such as "call tools" or "return a JSON object", never for a vendor.
+- **The catalog**, stored in the database, binds each feature to a model and each model to a provider. Moving a feature to another provider is a catalog change, not a deploy.
+- **The registry** holds one adapter per **wire protocol**, not per vendor: OpenAI, OpenAI-compatible (which covers models such as DeepSeek and Qwen served behind that API), Anthropic, and AWS Bedrock.
+
+Organizing adapters by protocol keeps the list short. A new model that speaks an existing protocol needs a catalog entry, not code.
+
+## Capabilities are declared and checked twice
+
+Providers are not interchangeable. Some call tools, some return strict JSON, some transcribe audio. Each provider declares what it can do, and that declaration is enforced at two moments:
+
+| Check | When | What it prevents |
+| --- | --- | --- |
+| Catalog validation | When a binding is saved | Pointing transcription at a model that cannot transcribe |
+| Registry startup | When the API boots | A declared capability with no adapter implementing it |
+
+Both failures happen before a user is involved. A misconfiguration is an error in the admin screen or a service that refuses to start, never a broken answer in the app.
+
+## Keep state on your side
+
+The assistant calls the OpenAI Responses API with `store: false`, one tool call at a time, and keeps no conversation state at the provider. The conversation, proposals and receipts live in our database, which is what makes [reviewable, undoable changes](/blog/ai-assistant-propose-review-undo) possible, and what makes switching providers mid-conversation safe.
+
+## Local models for development
+
+Developers should not need a production key to work on an AI feature. In development the same catalog can point features at a development-only provider service that runs in the Docker Compose stack, switched with one command. Production code paths do not change; only the binding does.
+
+## What it bought us
+
+- Trying another model for one feature is a catalog change, and so is reverting it.
+- Cost and quality can be tuned per feature instead of per application.
+- Each adapter is small and testable against its protocol, with no feature logic inside it.
+
+The lesson generalizes beyond AI: put the volatile choice in data, put the stable contract in code, and make the system refuse an impossible combination as early as it can.

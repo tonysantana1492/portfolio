@@ -1,0 +1,80 @@
+---
+title: "Leaving Next.js for the admin: how splitting lets0 fixed a slow dev loop"
+author: "Tony Santana"
+description: "lets0 started as one Next.js app with 38 features in 673 files, and the dev server got slower every week. Three last optimizations, one plan, and a split into TanStack Start, Astro and a smaller Next.js app. What moved, what broke, and what I would do again."
+tags: ["Next.js", "TanStack", "Performance"]
+image: /images/blog/lets0-next-to-tanstack.webp
+createdAt: "2026-11-22T09:00:00Z"
+updatedAt: "2026-11-22T09:00:00Z"
+new: true
+---
+
+lets0 is a product for building public event and portfolio pages, called experiences, with RSVPs, guestbooks, polls, photo walls, galleries and gift registries, all edited from an admin studio. It began in November 2025 as a single Next.js app. By June 2026 that app held **38 features in 673 files**, and working on it had become slow.
+
+## The day before the decision
+
+On June 13, 2026 I made three last attempts to keep everything in Next.js:
+
+1. turned on Turbopack's **file system cache** for development,
+2. kept `optimizePackageImports` for the heavy packages,
+3. moved the API client into its own module to **shrink the compile graph**.
+
+They helped at the margins. The real problem was not a setting. One app was doing three jobs with opposite needs, and every change paid for all three.
+
+## Three jobs, one app
+
+The migration plan I wrote on June 14 put it in a table:
+
+| Area | What it needs |
+| --- | --- |
+| Admin studio | A heavy app behind a login. **No SEO**, and the dev loop was the slow part |
+| Marketing site | Content and SEO |
+| Public experience pages | **SEO and performance**: this is the business |
+
+Server components, streaming and SEO tooling are exactly right for the public pages and pure overhead for an admin behind a login. So instead of making one app faster, I split it into three.
+
+## Where everything went
+
+```mermaid
+flowchart LR
+  A[One Next.js app<br/>38 features · 673 files] --> B[Studio<br/>TanStack Start + Vite]
+  A --> C[Marketing<br/>Astro]
+  A --> D[Experiences<br/>Next.js 16]
+```
+
+- **Studio**, the admin, moved to **TanStack Start and TanStack Router on Vite**.
+- **Marketing** moved to **Astro**.
+- **Public experience pages** stayed on **Next.js 16**, in a new, much smaller app that does only that.
+
+The plan's goal for the studio phase was blunt: "dev compile dramatically faster". Vite serves the studio's modules on demand instead of compiling a large app graph, and the studio no longer drags the public site's rendering stack along with it.
+
+## Plan versus reality
+
+The plan said, in bold, **"Not TanStack Start"**: a plain Vite single-page app with TanStack Router and Query, since an admin behind a login gains nothing from server rendering.
+
+Five days later, the migration commit added TanStack Start anyway. The code shows where it paid off: authentication. A few server functions, written with `createServerFn`, let the studio keep the session in a **sealed, server-side cookie** instead of handing tokens to the browser. A plan is a hypothesis; the commit is what the code taught me.
+
+## The numbers of the move
+
+| | |
+| --- | ---: |
+| Files in the studio migration commit | **369** (+39,601 / −2,795 lines) |
+| Service functions moved into shared packages | **167** |
+| Query features moved into shared packages | **26** |
+| Old app deleted (July 5) | **998 files, 88,738 lines** |
+
+The shared code went into packages, `api-client`, `domain`, `query` and an i18n core, each extraction a move plus a re-export with **zero behavior change**. Query definitions take the API client as a parameter, so the same definition works in the browser, in server rendering and in the studio without sharing state between requests.
+
+## What broke along the way
+
+- **An 11.6 KB cookie.** The login response stored in the session cookie had grown to about **11.6 KB**, and some requests started failing with **HTTP 431, Request Header Fields Too Large**. Trimming it to **514 bytes** fixed it.
+- **Authentication, twice.** With NextAuth gone, I first made the API the only authority, with bearer tokens and no cookies. In the new studio, the session cookie came back, this time sealed and server-side. Google sign-in moved to ID tokens instead of an OAuth redirect.
+- **Translations.** The studio first kept `next-intl`, because switching libraries would have broken the shared UI components. A shared i18n package replaced it later; only the experiences app still uses `next-intl`.
+- **Vite in a pnpm workspace.** Dependencies pulled in by workspace packages live in that package's `node_modules`, so Vite's pre-bundling had to name them as `owner > dependency`.
+- **The bundle.** Leaving route loaders in the reference bundle **doubled the critical gzip size**, so they are kept out of it.
+
+## What I would do again
+
+- **Split by needs, not by framework fashion.** Next.js was the right choice for the public pages and the wrong one for an admin. Both stayed true.
+- **Write the plan, then let the code overrule it.** The "not Start" decision lasted five days, and that was fine because the reason it changed was written down in code.
+- **Measure before and after.** My one regret: I never recorded dev-server and hot-reload times before the split. The difference was obvious every day, but "obvious" is not a number. The studio now has a Playwright performance suite for Web Vitals, long tasks and server timings, so the next comparison will have one.

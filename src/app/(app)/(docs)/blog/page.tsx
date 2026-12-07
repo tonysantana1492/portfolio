@@ -5,12 +5,13 @@ import type { Metadata } from "next";
 import { PostList } from "@/app/(app)/(docs)/blog/[slug]/_components/post-list";
 import { PostListWithSearch } from "@/app/(app)/(docs)/blog/[slug]/_components/post-list-with-search";
 import { PostSearchInput } from "@/app/(app)/(docs)/blog/[slug]/_components/post-search-input";
+import { BandSeparator, Eyebrow, Row } from "@/components/shared/blueprint";
 import { SITE_INFO } from "@/config/site.config";
 import { getAllPosts } from "@/services/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "A collection of articles on development, design, and ideas.",
+  description: "Notes from building PressJet, Hauler Network and AI features in real products.",
   alternates: {
     canonical: `${SITE_INFO.url}/blog`,
   },
@@ -21,17 +22,31 @@ export default function Page() {
 
   return (
     <>
-      <div className="screen-line-after px-4">
-        <h1 className="font-semibold text-3xl">Blog</h1>
-      </div>
-
-      <div className="screen-line-after p-4">
-        <p className="text-balance font-mono text-muted-foreground text-sm">
+      <Row innerClassName="relative flex flex-col gap-3.5 overflow-hidden px-6 pt-9 pb-7">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute -top-7.5 -right-10 size-65 fill-foreground opacity-7"
+        >
+          <rect x="18" y="20" width="64" height="14" />
+          <path d="M43 34H57V84L50 77L43 84Z" />
+        </svg>
+        <Eyebrow className="bp-rise text-brand text-xs">{allPosts.length} articles</Eyebrow>
+        <h1
+          className="bp-rise font-semibold text-[46px] leading-[52px] tracking-[-0.03em]"
+          style={{ animationDelay: "0.06s" }}
+        >
+          Blog
+        </h1>
+        <p
+          className="bp-rise max-w-155 text-pretty text-lg text-muted-foreground leading-[29px]"
+          style={{ animationDelay: "0.12s" }}
+        >
           {metadata.description}
         </p>
-      </div>
+      </Row>
 
-      <div className="screen-line-before screen-line-after p-2">
+      <Row innerClassName="p-2">
         <Suspense
           fallback={
             <div className="flex h-9 w-full rounded-lg border border-input shadow-xs dark:bg-input/30" />
@@ -39,12 +54,14 @@ export default function Page() {
         >
           <PostSearchInput />
         </Suspense>
-      </div>
+      </Row>
 
-      <Suspense fallback={<PostList posts={allPosts} />}>
-        <PostListWithSearch posts={allPosts} />
-      </Suspense>
-      <div className="h-4" />
+      <Row>
+        <Suspense fallback={<PostList posts={allPosts} />}>
+          <PostListWithSearch posts={allPosts} />
+        </Suspense>
+      </Row>
+      <BandSeparator />
     </>
   );
 }
