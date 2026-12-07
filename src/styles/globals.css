@@ -224,46 +224,39 @@
 }
 
 @layer components {
-  [data-rehype-pretty-code-figure] {
-    @apply relative my-6 rounded-lg bg-code text-code-foreground;
-
-    pre {
-      @apply overflow-x-auto;
-    }
-
-    code {
-      @apply font-mono text-sm;
-    }
+  /* Code windows (code-window.tsx): Shiki colors both themes, these rules lay the code out. */
+  [data-code-window] pre {
+    @apply m-0 overflow-x-auto bg-transparent py-4 font-mono text-[13px] leading-6;
+    scrollbar-width: thin;
   }
 
-  [data-line] {
-    @apply py-0.5;
+  [data-code-window] code {
+    @apply grid min-w-full border-0 bg-transparent p-0 text-code-foreground;
+    counter-reset: line;
+  }
+
+  [data-code-window] [data-line] {
+    @apply px-4 sm:px-5;
   }
 
   [data-line] span {
     @apply text-(--shiki-light) dark:text-(--shiki-dark);
   }
 
-  [data-rehype-pretty-code-title] {
-    @apply flex items-center gap-2 border-b px-4 py-2.5 text-sm text-muted-foreground [&_svg]:size-4 [&_svg]:text-muted-foreground;
-  }
-
-  [data-line-numbers] {
-    counter-reset: line;
-  }
-
-  [data-line-numbers] > [data-line]::before {
+  [data-code-window] [data-line-numbers] > [data-line]::before {
     counter-increment: line;
     content: counter(line);
-    @apply sticky left-0 inline-block w-16 bg-code pr-6 text-right text-sm text-code-number;
+    @apply mr-5 inline-block w-5 text-right text-code-number/70 select-none;
   }
 
-  [data-line-numbers] [data-highlighted-line][data-line]::before {
-    @apply bg-code-highlight;
+  [data-code-window] [data-highlighted-line] {
+    background-color: color-mix(in oklab, var(--brand) 12%, transparent);
+    box-shadow: inset 2px 0 0 var(--brand);
   }
 
-  [data-highlighted-line] {
-    @apply bg-code-highlight;
+  [data-code-window] [data-highlighted-chars] {
+    @apply rounded-sm px-0.5;
+    background-color: color-mix(in oklab, var(--brand) 22%, transparent);
   }
 }
 
@@ -586,4 +579,15 @@
   .bp-btn {
     transition: none !important;
   }
+}
+
+/* Theme toggle: the new theme is revealed by a circle animated from the button (toggle-theme.tsx),
+   so the browser's default cross-fade of the whole page is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  z-index: 1;
 }

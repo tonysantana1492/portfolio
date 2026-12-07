@@ -12,7 +12,7 @@ export function SiteFooter({
   const github = profile.sections.socialLinks?.items.find((item) => item.title === "GitHub");
 
   return (
-    <footer className={cn(className, "max-w-screen overflow-x-clip px-2")}>
+    <footer className={cn(className, "max-w-screen overflow-x-clip px-4")}>
       <div className="screen-line-before mx-auto flex flex-col items-center gap-4 border-edge border-x bg-background px-4 pt-7 pb-5 text-center md:max-w-3xl">
         <p className="text-balance font-semibold text-[22px] leading-[30px] tracking-[-0.015em]">
           Have something to build? Let’s talk.

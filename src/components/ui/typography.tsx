@@ -45,6 +45,11 @@ function Code(props: {
 }) {
   const { inline, className, children, ...otherProps } = props;
 
+  // Fences highlighted by rehype-pretty-code are already drawn; the code window wraps them.
+  if ("data-language" in props) {
+    return <code data-slot="code-block" className={className} {...otherProps}>{children}</code>;
+  }
+
   const match = /language-(\w+)/.exec(className || "");
   const codeContent = children ? String(children).replace(/\n$/, "") : "";
 

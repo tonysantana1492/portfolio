@@ -1,19 +1,19 @@
-import { isValidElement } from "react";
-
 import { CodeTabs } from "./code-tabs";
 import { getIconForLanguageExtension, Icons } from "./icons";
 import type { MDXRemoteProps } from "next-mdx-remote/rsc";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeExternalLinks from "rehype-external-links";
+import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import { visit } from "unist-util-visit";
 import { CodeBlockCommand } from "@/components/shared/code-block-command";
 import { CodeCollapsibleWrapper } from "@/components/shared/code-collapsible-wrapper";
+import { languageName, SHELL_LANGUAGES } from "@/components/shared/code-languages";
+import { type CodeTab, CodeWindow } from "@/components/shared/code-window";
 import { ComponentPreview } from "@/components/shared/component-preview";
 import { ComponentSource } from "@/components/shared/component-source";
-import { CopyButton } from "@/components/shared/copy-button";
 import { FramedImage, YouTubeEmbed } from "@/components/shared/embed";
+import Mermaid from "@/components/shared/mermaid";
 import {
   Table,
   TableBody,
@@ -26,14 +26,26 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Code, Heading } from "@/components/ui/typography";
 import { UTM_PARAMS } from "@/config/site.config";
 import { rehypeAddQueryParams } from "@/lib/rehype-add-query-params";
+import { rehypeCodeGroup, rehypeCodeSource, rehypeCodeWindow } from "@/lib/rehype-code-window";
 import { rehypeNpmCommand } from "@/lib/rehype-npm-command";
 import { remarkCodeImport } from "@/lib/remark-code-import";
 import type { NpmCommands } from "@/lib/unist";
 import { cn } from "@/lib/utils";
 
-function isMermaidCode(children: React.ReactNode) {
-  if (!isValidElement<{ className?: string }>(children)) return false;
-  return /\blanguage-mermaid\b/.test(children.props.className ?? "");
+function languageIcon(language?: string) {
+  if (!language) return <Icons.FileIcon />;
+  if (SHELL_LANGUAGES.has(language)) return <Icons.TerminalSquareIcon />;
+  return getIconForLanguageExtension(language);
+}
+
+/** The window's tab for one fence: its file name when it has a `title`, else its language. */
+function codeTab(language: string | undefined, title: string | undefined, raw: string): CodeTab {
+  return {
+    label: title || languageName(language),
+    language: languageName(language),
+    icon: languageIcon(language),
+    raw,
+  };
 }
 
 export const components: MDXRemoteProps["components"] = {
@@ -50,27 +62,15 @@ export const components: MDXRemoteProps["components"] = {
   th: TableHead,
   td: TableCell,
   figure({ className, ...props }: React.ComponentProps<"figure">) {
-    const hasPrettyCode = "data-rehype-pretty-code-figure" in props;
-
-    return <figure className={cn(hasPrettyCode && "not-prose", className)} {...props} />;
-  },
-  figcaption: ({ children, ...props }: React.ComponentProps<"figcaption">) => {
-    const iconExtension =
-      "data-language" in props && typeof props["data-language"] === "string"
-        ? getIconForLanguageExtension(props["data-language"])
-        : null;
-
-    return (
-      <figcaption {...props}>
-        {iconExtension}
-        {children}
-      </figcaption>
-    );
+    const isCode = "data-rehype-pretty-code-figure" in props;
+    return <figure className={cn(isCode && "not-prose m-0", className)} {...props} />;
   },
   pre({
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     __withMeta__,
     __rawString__,
+    __title__,
+    __grouped__,
+    __mermaid__,
 
     __pnpm__,
     __yarn__,
@@ -81,15 +81,13 @@ export const components: MDXRemoteProps["components"] = {
   }: React.ComponentProps<"pre"> & {
     __withMeta__?: boolean;
     __rawString__?: string;
+    __title__?: string;
+    __grouped__?: boolean;
+    __mermaid__?: string;
   } & NpmCommands) {
-    const isNpmCommand = __pnpm__ && __yarn__ && __npm__ && __bun__;
+    if (__mermaid__) return <Mermaid chart={__mermaid__} className="w-full" />;
 
-    // Mermaid fences render as diagrams; they need neither the code block's box nor a copy button.
-    if (isMermaidCode(props.children)) {
-      return <>{props.children}</>;
-    }
-
-    if (isNpmCommand) {
+    if (__pnpm__ && __yarn__ && __npm__ && __bun__) {
       return (
         <CodeBlockCommand
           __pnpm__={__pnpm__}
@@ -100,18 +98,28 @@ export const components: MDXRemoteProps["components"] = {
       );
     }
 
-    return (
-      <>
-        <pre {...props} />
+    const language = (props as { "data-language"?: string })["data-language"];
+    // Only highlighted fences become windows; inside a <CodeGroup> the group draws the window.
+    if (language === undefined || __grouped__) return <pre {...props} />;
 
-        {__rawString__ && (
-          <CopyButton
-            className="absolute top-2 right-2"
-            value={__rawString__}
-            // event="copy_code_block"
-          />
-        )}
-      </>
+    return (
+      <CodeWindow tabs={[codeTab(language, __title__, __rawString__ ?? "")]}>
+        <pre {...props} />
+      </CodeWindow>
+    );
+  },
+  /** One snippet in several languages, shown as tabs of a single code window. */
+  CodeGroup: ({ tabs, children }: { tabs?: string; children: React.ReactNode }) => {
+    const parsed = JSON.parse(tabs ?? "[]") as { label: string; language: string; raw: string }[];
+    return (
+      <CodeWindow
+        tabs={parsed.map(({ label, language, raw }) => ({
+          ...codeTab(language, label, raw),
+          label,
+        }))}
+      >
+        {children}
+      </CodeWindow>
     );
   },
   code: Code,
@@ -160,42 +168,28 @@ const options: MDXRemoteProps["options"] = {
     rehypePlugins: [
       [rehypeExternalLinks, { target: "_blank", rel: "nofollow noopener noreferrer" }],
       rehypeSlug,
-      // rehypeComponent,
-      () => (tree) => {
-        visit(tree, (node) => {
-          if (node?.type === "element" && node?.tagName === "pre") {
-            const [codeEl] = node.children;
-            if (codeEl.tagName !== "code") {
-              return;
-            }
-
-            node.__rawString__ = codeEl.children?.[0].value;
-          }
-        });
-      },
-      () => (tree) => {
-        visit(tree, (node) => {
-          if (node?.type === "element" && node?.tagName === "figure") {
-            if (!("data-rehype-pretty-code-figure" in node.properties)) {
-              return;
-            }
-
-            const preElement = node.children.at(-1);
-            if (preElement.tagName !== "pre") {
-              return;
-            }
-
-            preElement.properties.__withMeta__ = node.children.at(0).tagName === "figcaption";
-            preElement.properties.__rawString__ = node.__rawString__;
-          }
-        });
-      },
+      rehypeCodeSource,
+      [
+        rehypePrettyCode,
+        {
+          theme: { dark: "catppuccin-mocha", light: "catppuccin-latte" },
+          keepBackground: false,
+          defaultLang: { block: "plaintext" },
+        },
+      ],
+      rehypeCodeWindow,
+      rehypeCodeGroup,
       rehypeNpmCommand,
       [rehypeAddQueryParams, UTM_PARAMS],
     ],
   },
 };
 
-export function MDX({ code }: { code: string }) {
+/**
+ * Compiles and highlights a post once per source: Shiki reads the clock while it highlights, which
+ * a prerender may not do uncached, and the result only changes when the post does.
+ */
+export async function MDX({ code }: { code: string }) {
+  "use cache";
   return <MDXRemote source={code} components={components} options={options} />;
 }
