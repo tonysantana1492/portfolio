@@ -32,7 +32,7 @@
     "gray-matter": "^4.0.3",
     "libphonenumber-js": "^1.12.15",
     "lucide-react": "^0.543.0",
-    "mermaid": "^11.12.1",
+    "mermaid": "^11.16.1",
     "motion": "^12.23.12",
     "next": "16.5.0",
     "next-mdx-remote": "^6.0.0",
