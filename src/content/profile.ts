@@ -1,5 +1,3 @@
-import { invoiceFinding } from "./pressjet";
-
 // biome-ignore lint/suspicious/noExplicitAny: <explanation >
 export interface Section<T = any> {
   id: string;
@@ -37,11 +35,7 @@ export type Project = {
   skills: string[];
   description?: string;
   logo?: string;
-  status?: "In development";
-  decision?: string;
-  details?: [string, string][];
-  evidence?: string;
-  resumeText?: string;
+  status?: "coming-soon";
   isExpanded?: boolean;
 };
 
@@ -151,7 +145,7 @@ export interface IProfile {
   gender: string;
   pronouns: string;
   bio: string;
-  introduction: string;
+  flipSentences: string[];
   twitterUsername: string;
   githubUserName: string;
   linkedinUserName?: string;
@@ -186,7 +180,7 @@ export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-18",
+  dateUpdated: "2026-12-07",
   dateDeleted: "",
   isActive: true,
 
@@ -197,27 +191,27 @@ export const PROFILE: IProfile = {
   username: "tonysantana1492",
   gender: "male",
   pronouns: "he/him",
-  bio: "Tony Santana is a Senior Software Engineer & Product Builder in Miami working on clinical AI, vehicle transport software and a native PDF engine in Rust.",
-  introduction:
-    "I build AI tools for clinical teams, software for vehicle carriers, and a Rust engine that turns data into PDFs.",
+  bio: "Tony Santana is a senior software engineer in Miami building AI tools for clinical teams, software for vehicle carriers and a PDF engine in Rust.",
+  flipSentences: [
+    "Senior Software Engineer",
+    "I build AI tools for clinicians",
+    "I built PressJet in Rust",
+  ],
   twitterUsername: "@tonysantana1492",
   githubUserName: "tonysantana1492",
   linkedinUserName: "tonysantana1492",
-  address: "Miami, FL",
+  address: "Miami, USA",
   phoneNumber: "KzEgNzg2IDczNSA3NzQ5", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
-  website: "https://www.tonysantana.dev",
+  website: "https://tonysantana.dev",
   otherWebsites: [],
   jobTitle: "Senior Software Engineer & Product Builder",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
     "senior software engineer",
-    "product engineering",
-    "applied AI",
-    "software architecture",
-    "performance engineering",
-    "cloud infrastructure",
+    "fullstack",
+    "project manager",
     "react",
     "next",
     "node",
@@ -279,14 +273,14 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I started out running networks in 2016 and moved into software engineering in 2018. I still think like the person who gets called when a system stops working.
+      content: `I started out running networks in **2016** and moved into software engineering in **2018**. Since then, I’ve worked on retail platforms, clinical software and tools for other developers.
 
-That shapes the products I build. A driver needs to release a vehicle with no signal. A clinician needs to review what an assistant wrote. A PDF service needs to finish a long invoice within a memory limit. I design the workflow, build the services behind it and test what happens when those constraints collide.`,
+At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. I’m also building Hauler Network so drivers can complete vehicle deliveries even when they lose cell service. My other project, PressJet, grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?`,
       items: [],
     },
     techStack: {
       id: "tech-stack",
-      name: "Engineering expertise",
+      name: "Tech Stack",
       icon: "ts",
       columns: 1,
       visible: true,
@@ -584,7 +578,7 @@ That shapes the products I build. A driver needs to release a vehicle with no si
     },
     projects: {
       id: "projects",
-      name: "Selected work",
+      name: "Projects",
       columns: 1,
       visible: true,
       separateLinks: false,
@@ -600,23 +594,17 @@ That shapes the products I build. A driver needs to release a vehicle with no si
           logo: "/images/projects/pressjet.svg",
           skills: ["Rust", "WebAssembly", "PDF", "PAdES", "MCP", "OpenAPI", "Docker", "Helm"],
           isExpanded: true,
-          resumeText:
-            "Built a native Rust engine that paginates JSON and print HTML without Chromium. Added WebAssembly support, digital signatures and layout diagnostics for AI agents.",
-          description:
-            "I built a PDF engine in Rust that lays out JSON and print HTML, paginates the result and writes the PDF without Chromium.",
-          decision:
-            "Both inputs compile to the same document model. I use a moving window for long tables so the engine can repeat headers and keep rows together without laying out the entire table at once.",
-          details: [
-            [
-              "Document integrity",
-              "PressJet supports PDF/A and tagged PDF/UA output and PAdES signatures from B-B through B-LTA. Conformance depends on the document and profile. Signature validation depends on the configured trust roots.",
-            ],
-            [
-              "Integration",
-              "The same engine runs behind a CLI, an HTTP service and WebAssembly in the browser. SDKs include TypeScript, Python, Go and PHP. MCP tools give agents a layout report with JSON Pointers so they can locate and correct a failing element.",
-            ],
-          ],
-          evidence: invoiceFinding,
+          description: `I built PressJet to generate invoices, contracts and reports without running a browser. The Rust engine turns JSON and print HTML into the same document model. In my December 18 benchmark, a 500-item invoice filled 17 pages. Across 21 warm HTTP requests on one logical CPU, median latency was 40.07 ms from JSON and 77.37 ms from HTML.
+
+- **Pagination.** A moving window lets the engine repeat headers and keep rows together without laying out the full table at once.
+- **Typography.** OpenType shaping, right-to-left text, language-specific hyphenation and custom fonts.
+- **Vector graphics.** Charts, SVGs and barcodes stay sharp when a reader zooms in or prints a page.
+- **Layout feedback.** Each finding gives an AI agent a JSON Pointer to the affected element and a suggested fix.
+- **Digital signatures.** PressJet supports PAdES B-B through B-LTA and validates signatures against configured trust roots.
+- **Signing workflows.** Up to 32 people can sign in sequence or in parallel. The sealed PDF records each acceptance.
+- **Document standards.** Output options include PDF/A for archiving, tagged PDF/UA for accessibility and Factur-X for invoicing.
+- **Integration.** The same engine runs in a CLI, an HTTP service, an MCP server and the browser through WebAssembly.
+- **Resource limits.** Workers run with memory limits and deadlines. Identical requests can share a single render.`,
         },
         {
           id: "hauler-network",
@@ -626,7 +614,7 @@ That shapes the products I build. A driver needs to release a vehicle with no si
           },
           link: "/blog/building-hauler-network",
           logo: "/images/projects/hauler-network.webp",
-          status: "In development",
+          status: "coming-soon",
           skills: [
             "TypeScript",
             "NestJS",
@@ -641,32 +629,35 @@ That shapes the products I build. A driver needs to release a vehicle with no si
             "AWS",
           ],
           isExpanded: true,
-          resumeText:
-            "Designed a vehicle marketplace and dispatch platform with NestJS, Expo and AWS. Implemented offline handovers, invoicing and an AI assistant that submits changes for review.",
-          description:
-            "I’m building a marketplace and dispatch system for vehicle carriers. It connects a customer’s request to a driver’s inspection, handover and invoice, even when coverage drops at the delivery site.",
-          decision:
-            "The app checks a signed, trip-specific release code and its expiry locally. It queues the handover with its original time and workspace. A cancellation made elsewhere is invisible until the phone reconnects.",
-          details: [
-            [
-              "Implemented",
-              "A NestJS API and MongoDB connect authenticated company workspaces, the marketplace, public web profiles and an Expo mobile app. Trips include inspections, invoices and Stripe payments. Terraform defines the AWS infrastructure.",
-            ],
-            [
-              "AI with review",
-              "Mr. K can propose a change to a trip. The user reviews it, the API checks it again before writing, and reversible actions support undo.",
-            ],
-            [
-              "Test accounts only",
-              "Native credit purchases through StoreKit and Google Play Billing are scoped to a pilot.",
-            ],
-            [
-              "Planned",
-              "Broader availability depends on reconciling refunds and delayed payments across stores.",
-            ],
+          description: `I’m building Hauler Network for the people who move cars. A customer requests a quote, a dispatcher assigns a truck and a driver records the inspection and handover. The driver can finish a delivery even when the parking lot has no cell coverage.
+
+- Carriers can show their equipment, service areas and completed trips on a public company page.
+- Customers can request transport and receive quotes by text without installing the app.
+- Dispatchers can split an order of up to 100 vehicles into rounds and assign a truck and driver to each one.
+- The mobile app checks a signed release code and its expiry offline, then syncs the handover when the phone reconnects.
+- Carriers can invoice customers and accept card payments at delivery.
+- Mr. K, the AI assistant, proposes trip changes for review. Users can undo reversible changes.
+- Stripe handles web billing. StoreKit and Google Play credit purchases are limited to a test-account pilot.`,
+        },
+        {
+          id: "tonysantana.dev",
+          title: "tonysantana.dev",
+          period: {
+            start: "01.2025",
+          },
+          link: "https://github.com/tonysantana1492/portfolio",
+          skills: [
+            "Public Source Code",
+            "Next.js 16",
+            "Tailwind CSS v4",
+            "Radix UI",
+            "Motion",
+            "shadcn/ui",
+            "Component Registry",
+            "Vercel",
           ],
-          evidence:
-            "At the time of my architecture write-up, the local suite covered 1,507 API tests, 1,767 mobile tests and 390 end-to-end checks.",
+          isExpanded: true,
+          description: `I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.`,
         },
       ],
     },
@@ -690,17 +681,15 @@ That shapes the products I build. A driver needs to release a vehicle with no si
               employmentPeriod: {
                 start: "09.2024",
               },
-              location: "Miami, FL",
+              location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Built a shared layer for OpenAI, Anthropic and AWS Bedrock with model selection, metering and credits.
-- Developed assistants with MCP tools, configurable skills and clinical documentation workflows that let staff review drafts before use.
-- Modernize web and mobile workflows, tune application performance and automate regression tests.`,
+              description: `- Built a shared AI platform for OpenAI, Anthropic and AWS Bedrock with model selection, usage metering and credits.
+- Developed an assistant that uses MCP tools and configurable skills to work with clinical data.
+- Built a workflow that lets clinical staff review and revise AI-generated appointment notes before use.
+- Developed scheduling, support and mobile features for providers, caregivers and administrators.
+- Built a website editor for agencies and worked on modernizing the web application.`,
               skills: [
-                "AWS Bedrock",
-                "Anthropic",
-                "OpenAI",
-                "MCP",
                 "Nuxt",
                 "VueJS",
                 "Vite",
@@ -735,8 +724,11 @@ That shapes the products I build. A driver needs to release a vehicle with no si
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Developed web applications for Falabella’s SCC platform with product and engineering teams.
-- Reduced deployment time by 70% by streamlining the CI/CD pipeline.`,
+              description: `- Developed and maintained web applications for Falabella’s SCC platform.
+- Worked with product and engineering teams to identify bottlenecks in existing workflows.
+- Translated business requirements into features across the React frontend and NestJS services.
+- Worked with the team to simplify release procedures.
+- Cut deployment time by 70% through CI/CD improvements.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -766,7 +758,7 @@ That shapes the products I build. A driver needs to release a vehicle with no si
         {
           id: "can",
           companyName: "Cuban Air Navigation Company",
-
+          website: "https://www.can.com",
           positions: [
             {
               id: "3",
@@ -778,8 +770,11 @@ That shapes the products I build. A driver needs to release a vehicle with no si
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Built an inventory system for more than 2,000 devices and 50 services.
-- Centralized logs from four production applications in Elasticsearch and Kibana and automated HR reporting.`,
+              description: `- Centralized logs from four production applications in Elasticsearch and Kibana.
+- Built a system to track company objectives and the tasks associated with each one.
+- Automated statistical reports for the human resources team.
+- Developed an inventory system for more than 2,000 devices and 50 IT services.
+- Refactored a legacy production application to improve response times and usability.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -814,7 +809,8 @@ That shapes the products I build. A driver needs to release a vehicle with no si
               },
               employmentType: "Full-time",
               icon: "business",
-              description: `- Virtualized servers with Proxmox and integrated a digital signature service with Active Directory.`,
+              description: `- Virtualized servers with Proxmox to reduce setup time and hardware costs.
+- Integrated a digital signature service with Active Directory so staff could sign documents electronically.`,
               skills: ["Proxmox", "Virtualization", "Active Directory", "Linux", "Networking"],
             },
           ],
@@ -851,9 +847,69 @@ That shapes the products I build. A driver needs to release a vehicle with no si
         },
       ],
     },
+    // certifications: {
+    //   id: "certifications",
+    //   name: "Certifications",
+    //   columns: 1,
+    //   visible: true,
+    //   separateLinks: false,
+    //   icon: "certificate",
+    //   items: [
+    //     {
+    //       title: "Certificate of Trademark Registration No. 543682",
+    //       issuer: "Intellectual Property Office of Viet Nam",
+    //       issuerLogoURL: "companies/ipvietnam.webp",
+    //       issueDate: "2025-05-08",
+    //       credentialID: "543682",
+    //       credentialURL:
+    //         "https://drive.google.com/file/d/1x7YzlK1kyz16h28ux9k3KAwnZFAabsvq/view?usp=sharing",
+    //     },
+    //     {
+    //       title: "Google Code-in 2016",
+    //       issuer: "Google",
+    //       issuerIconName: "google",
+    //       issueDate: "2017-01-16",
+    //       credentialID: "",
+    //       credentialURL:
+    //         "https://drive.google.com/file/d/162RXtAVIZEvfx6LvP3xeBj-cSI9ZpPUX/view?usp=sharing",
+    //     },
+    //   ],
+    // },
+    // awards: {
+    //   id: "awards",
+    //   name: "Awards & Honors",
+    //   columns: 1,
+    //   visible: true,
+    //   separateLinks: false,
+    //   icon: "award",
+    //   items: [
+    //     {
+    //       id: "a144bd19-3706-4e4c-ba22-0e0d8302642a",
+    //       prize: "1st Prize",
+    //       title: "Can Tho City Young Informatics Contest 2014",
+    //       date: "2014-05",
+    //       grade: "Grade 8",
+    //       description:
+    //         "- Field: Creative Software\n- Project: Website Hành Trình Khám Phá Miền Tây",
+    //       referenceLink:
+    //         "https://drive.google.com/file/d/16bia3XoeVbSlfvg4FzVapQf3LVI8wUA-/view?usp=sharing",
+    //     },
+    //     {
+    //       id: "d9dc1a25-7976-47f8-925e-051285822d54",
+    //       prize: "Consolation Prize",
+    //       title: "National Young Informatics Contest 2014",
+    //       date: "2014-09",
+    //       grade: "Grade 8",
+    //       description:
+    //         "- Organized in Hanoi\n- Field: Creative Software\n- Project: Website Hành Trình Khám Phá Miền Tây",
+    //       referenceLink:
+    //         "https://drive.google.com/file/d/16OOVuKBxFAnROU-pmhkDFkbljkmeO-kc/view?usp=sharing",
+    //     },
+    //   ],
+    // },
     socialLinks: {
       id: "social-links",
-      name: "Contact",
+      name: "Social Links",
       columns: 1,
       visible: true,
       separateLinks: true,

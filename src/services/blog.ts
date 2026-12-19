@@ -1,6 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
+import fs from "fs";
 import matter from "gray-matter";
+import path from "path";
 import type { Post, PostMetadata } from "@/types/post";
 
 function parseFrontmatter(fileContent: string) {
@@ -44,11 +44,6 @@ export function getAllPosts() {
 
     return new Date(b.metadata.createdAt).getTime() - new Date(a.metadata.createdAt).getTime();
   });
-}
-
-// Client lists never need the MDX source of every article.
-export function getPostIndex() {
-  return getAllPosts().map(({ slug, metadata }) => ({ slug, metadata }));
 }
 
 export function getPostBySlug(slug: string) {

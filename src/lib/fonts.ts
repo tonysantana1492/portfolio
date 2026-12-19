@@ -1,17 +1,15 @@
-import localFont from "next/font/local";
+import { IBM_Plex_Mono as FontMono, IBM_Plex_Sans as FontSans } from "next/font/google";
 
-export const fontSans = localFont({
-  src: "../assets/fonts/plex-sans.woff2",
-  weight: "100 700",
+export const fontSans = FontSans({
+  weight: ["400", "500", "600", "700"],
   display: "swap",
+  subsets: ["latin"],
   variable: "--font-ibm-plex-sans",
 });
-export const fontMono = localFont({
-  src: [
-    { path: "../assets/fonts/plex-mono.woff2", weight: "400" },
-    { path: "../assets/fonts/plex-mono-medium.woff2", weight: "500" },
-  ],
-  preload: false,
+
+export const fontMono = FontMono({
+  weight: ["400", "500", "600"],
   display: "swap",
+  subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
 });

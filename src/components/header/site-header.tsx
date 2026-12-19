@@ -3,23 +3,32 @@ import { CommandMenu } from "@/components/header/command-menu";
 import { DesktopNav } from "@/components/header/desktop-nav";
 import { MobileNav } from "@/components/header/mobile-nav";
 import { NavItemGitHub } from "@/components/header/nav-item-github";
+import { SiteHeaderWrapper } from "@/components/header/site-header-wrapper";
 import { MAIN_NAV } from "@/config/site.config";
 import type { IProfile } from "@/content/profile";
-import { getPostIndex } from "@/services/blog";
+import { cn } from "@/lib/utils";
+import { getAllPosts } from "@/services/blog";
 import { ToggleTheme } from "@/theme/toggle-theme";
 
 export function SiteHeader({ profile }: { profile: IProfile }) {
-  const posts = getPostIndex().map(({ slug, metadata: { title, category, tags } }) => ({
-    slug,
-    metadata: { title, category, tags },
-  }));
+  const posts = getAllPosts();
 
   // Create serializable nav items for client components (exclude icon property)
   const navItems = MAIN_NAV.map(({ title, href }) => ({ title, href }));
 
   return (
-    <header className="masthead">
-      <div className="wrap mast-inner" data-header-container>
+    <SiteHeaderWrapper
+      className={cn(
+        "sticky inset-0 top-0 z-50 max-w-screen overflow-x-clip bg-background/72 px-4 pt-2 backdrop-blur-md",
+        "data-[affix=true]:shadow-[0_0_16px_0_black]/8 dark:data-[affix=true]:shadow-[0_0_16px_0_black]/80",
+        "not-dark:data-[affix=true]:**:data-header-container:after:bg-border",
+        "transition-shadow duration-300"
+      )}
+    >
+      <div
+        className="screen-line-before screen-line-after mx-auto flex h-12 items-center gap-4 border-edge border-x px-2 after:z-1 after:transition-[background-color] md:max-w-3xl"
+        data-header-container
+      >
         <BrandContextMenu />
 
         <div className="flex-1" />
@@ -30,9 +39,9 @@ export function SiteHeader({ profile }: { profile: IProfile }) {
           <CommandMenu posts={posts} />
           <NavItemGitHub profile={profile} />
           <ToggleTheme />
-          <MobileNav className="md:hidden" items={navItems} />
+          <MobileNav className="sm:hidden" items={navItems} />
         </div>
       </div>
-    </header>
+    </SiteHeaderWrapper>
   );
 }

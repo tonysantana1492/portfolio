@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
@@ -47,7 +48,7 @@ export async function generateMetadata({
   const { title, description, image, createdAt, updatedAt } = post.metadata;
 
   const postUrl = getPostUrl(post);
-  const ogImage = image || PROFILE.ogImage;
+  const ogImage = image || `/og/simple?title=${encodeURIComponent(title)}`;
 
   return {
     title,
@@ -80,7 +81,7 @@ function getPageJsonLd(post: Post): WithContext<PageSchema> {
     "@type": "BlogPosting",
     headline: post.metadata.title,
     description: post.metadata.description,
-    image: new URL(post.metadata.image || PROFILE.ogImage, SITE_INFO.url).href,
+    image: post.metadata.image || `/og/simple?title=${encodeURIComponent(post.metadata.title)}`,
     url: `${SITE_INFO.url}${getPostUrl(post)}`,
     datePublished: new Date(post.metadata.createdAt).toISOString(),
     dateModified: new Date(post.metadata.updatedAt).toISOString(),
@@ -88,7 +89,7 @@ function getPageJsonLd(post: Post): WithContext<PageSchema> {
       "@type": "Person",
       name: PROFILE.displayName,
       identifier: PROFILE.username,
-      image: new URL(PROFILE.avatar, SITE_INFO.url).href,
+      image: PROFILE.avatar,
     },
   };
 }
@@ -122,15 +123,11 @@ export default async function Page({
       data-post-accent
       style={accent ? ({ "--post-accent": accent } as React.CSSProperties) : undefined}
     >
-      <script type="application/ld+json">
+      <Script type="application/ld+json">
         {JSON.stringify(getPageJsonLd(post)).replace(/</g, "\\u003c")}
-      </script>
+      </Script>
 
-      <PostKeyboardShortcuts
-        basePath="/blog"
-        previous={older && { slug: older.slug }}
-        next={newer && { slug: newer.slug }}
-      />
+      <PostKeyboardShortcuts basePath="/blog" previous={older} next={newer} />
       <ReadingProgress />
 
       <Row innerClassName="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
@@ -156,35 +153,46 @@ export default async function Page({
       </Row>
 
       <Row innerClassName="relative flex flex-col gap-4 overflow-hidden px-6 pt-9 pb-7">
-        <div className="flex flex-wrap items-center gap-2.5 font-mono text-muted-foreground text-xs tracking-[0.04em]">
-          <Link
-            className="underline underline-offset-4"
-            href={{ pathname: "/blog", query: { topic: post.metadata.category } }}
-          >
-            {post.metadata.category}
-          </Link>
-          {tags.map((tag, index) => (
-            <Fragment key={tag}>
-              {index > 0 && <span className="text-muted-foreground/50">/</span>}
-              <span>{tag}</span>
-            </Fragment>
-          ))}
-        </div>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute -top-7.5 -right-10 size-65 fill-foreground opacity-7"
+        >
+          <rect x="18" y="20" width="64" height="14" />
+          <path d="M43 34H57V84L50 77L43 84Z" />
+        </svg>
+
+        {(post.metadata.new || tags.length > 0) && (
+          <div className="bp-rise flex flex-wrap items-center gap-2.5 font-mono text-muted-foreground text-xs uppercase tracking-[0.06em]">
+            {post.metadata.new && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand/14 px-2.5 py-0.5 text-brand">
+                <span className="size-1.5 rounded-full bg-brand" />
+                New
+              </span>
+            )}
+            {tags.map((tag, index) => (
+              <Fragment key={tag}>
+                {index > 0 && <span className="text-muted-foreground/50">/</span>}
+                <span>{tag}</span>
+              </Fragment>
+            ))}
+          </div>
+        )}
 
         <h1
-          className="text-balance font-semibold text-[clamp(1.875rem,5vw,2.875rem)] leading-[1.12] tracking-[-0.03em] [overflow-wrap:anywhere]"
+          className="bp-rise text-balance font-semibold text-[46px] leading-[52px] tracking-[-0.03em]"
           style={{ animationDelay: "0.06s" }}
         >
           {title}
         </h1>
         <p
-          className="max-w-155 text-pretty text-lg text-muted-foreground leading-[29px]"
+          className="bp-rise max-w-155 text-pretty text-lg text-muted-foreground leading-[29px]"
           style={{ animationDelay: "0.12s" }}
         >
           {description}
         </p>
 
-        <div className="flex items-center gap-3 pt-1.5" style={{ animationDelay: "0.18s" }}>
+        <div className="bp-rise flex items-center gap-3 pt-1.5" style={{ animationDelay: "0.18s" }}>
           <Image
             src={PROFILE.avatar}
             alt=""
@@ -206,11 +214,10 @@ export default async function Page({
           <span className="relative block overflow-hidden rounded-2xl shadow-[0_0_0_1px_var(--color-border),0_30px_80px_-36px_var(--post-accent,var(--color-brand))]">
             <Image
               src={image}
-              alt=""
+              alt={title}
               width={1200}
               height={630}
-              preload
-              sizes="(max-width: 768px) 95vw, 736px"
+              priority
               className="block aspect-1200/630 w-full object-cover"
             />
           </span>
@@ -223,14 +230,6 @@ export default async function Page({
         </Row>
       )}
 
-      {slug === "benchmarking-pdf-renderers" && (
-        <Row innerClassName="px-6 py-4 text-muted-foreground text-sm">
-          This article documents an earlier run.{" "}
-          <Link className="text-brand underline underline-offset-4" href="/#pressjet">
-            See the December 18 invoice results and raw data.
-          </Link>
-        </Row>
-      )}
       {sections.length > 0 && (
         <Row
           as="nav"

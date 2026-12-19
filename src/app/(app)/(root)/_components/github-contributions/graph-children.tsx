@@ -21,6 +21,8 @@ export const GraphChildren = () => {
               <g>
                 <ContributionGraphBlock
                   activity={activity}
+                  className="bp-wave [transform-box:fill-box] [transform-origin:center]"
+                  style={{ animationDelay: `${(weekIndex * 0.05).toFixed(2)}s` }}
                   dayIndex={dayIndex}
                   weekIndex={weekIndex}
                 />
@@ -29,7 +31,7 @@ export const GraphChildren = () => {
 
             <TooltipContent className="font-sans" sideOffset={0}>
               <p>
-                {activity.count} contribution{activity.count !== 1 ? "s" : null} on{" "}
+                {activity.count} contribution{activity.count > 1 ? "s" : null} on{" "}
                 {dayjs(activity.date).format("DD.MM.YYYY")}
               </p>
             </TooltipContent>
@@ -38,12 +40,12 @@ export const GraphChildren = () => {
       </ContributionGraphCalendar>
       <ContributionGraphFooter className="px-2 font-mono text-xs">
         <ContributionGraphTotalCount>
-          {({ totalCount }) => (
+          {({ totalCount, year }) => (
             <div className="text-muted-foreground">
               <span className="font-semibold text-foreground">
                 {totalCount.toLocaleString("en")}
               </span>{" "}
-              contributions over the past year on{" "}
+              contributions in {year} on{" "}
               <a
                 className="text-foreground underline underline-offset-4"
                 href={`https://github.com/${PROFILE.githubUserName}`}

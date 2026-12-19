@@ -6,7 +6,6 @@ import { getGitHubContributions } from "@/content/github-contributions";
 export async function GitHubContributionGraph() {
   const contributions = calibrateLevels(await getGitHubContributions());
 
-  if (!contributions.length) return null;
   return (
     <ContributionGraph
       className="mx-auto py-1"

@@ -1,12 +1,25 @@
 import { useSearchQuery } from "./use-search-query";
-import type { PostSummary } from "@/types/post";
+import type { Post } from "@/types/post";
 
-export function useFilteredPosts(posts: PostSummary[], topic: string) {
+const normalize = (text: string) => text.toLowerCase().replaceAll(" ", "");
+
+const matchesQuery = (post: Post, normalizedQuery: string) => {
+  const normalizedTitle = normalize(post.metadata.title);
+  const normalizedDescription = normalize(post.metadata.description);
+
+  return (
+    normalizedTitle.includes(normalizedQuery) || normalizedDescription.includes(normalizedQuery)
+  );
+};
+
+const searchPosts = (posts: Post[], query: string | null) => {
+  if (!query) return posts;
+
+  const normalizedQuery = normalize(query);
+  return posts.filter((post) => matchesQuery(post, normalizedQuery));
+};
+
+export function useFilteredPosts(posts: Post[]) {
   const { query } = useSearchQuery();
-  const terms = query.toLowerCase().trim().split(/\s+/);
-  return posts.filter(({ metadata: m }) => {
-    if (topic && m.category !== topic) return false;
-    const text = [m.title, m.category, m.description, ...(m.tags ?? [])].join(" ").toLowerCase();
-    return terms.every((term) => text.includes(term));
-  });
+  return searchPosts(posts, query);
 }

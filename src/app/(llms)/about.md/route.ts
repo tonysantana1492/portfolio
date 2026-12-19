@@ -1,6 +1,6 @@
 import { PROFILE } from "@/content/profile";
 
-const content = `# ${PROFILE.displayName} — ${PROFILE.jobTitle}
+const content = `# About
 
 ${PROFILE.sections.about?.content ? PROFILE.sections.about.content.trim() : ""}
 

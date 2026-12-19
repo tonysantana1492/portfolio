@@ -8,7 +8,10 @@ export function FooterEmailButton({ email }: { email: string }) {
   const address = decodeEmail(email);
 
   return (
-    <a href={`mailto:${address}`} className="text-link">
+    <a
+      href={`mailto:${address}`}
+      className="bp-btn inline-flex h-10 items-center gap-2 rounded-full bg-brand px-4.5 font-semibold text-brand-foreground text-sm shadow-[0_10px_30px_-12px] shadow-brand"
+    >
       {address}
       <ArrowUpRightIcon className="size-4" />
     </a>

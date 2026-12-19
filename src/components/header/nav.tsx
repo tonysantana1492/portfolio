@@ -20,12 +20,7 @@ export function Nav({
         const active = activeId === href || (href !== "/" && activeId?.startsWith(href));
 
         return (
-          <NavItem
-            key={href}
-            href={href}
-            active={active}
-            aria-current={active ? "page" : undefined}
-          >
+          <NavItem key={href} href={href} active={active}>
             {title}
           </NavItem>
         );

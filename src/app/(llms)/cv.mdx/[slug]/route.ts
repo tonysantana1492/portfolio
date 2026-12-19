@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { getLLMText } from "@/lib/get-llm-text";
 import { getAllCVs } from "@/services/resume";
 
 export async function generateStaticParams() {
@@ -20,7 +21,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     notFound();
   }
 
-  return new Response(cv.content, {
+  return new Response(await getLLMText(cv), {
     headers: {
       "Content-Type": "text/markdown;charset=utf-8",
     },
