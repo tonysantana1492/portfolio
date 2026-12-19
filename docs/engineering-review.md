@@ -42,7 +42,7 @@ measurement context.
 
 ## Maintenance
 
-- Use Node.js 24 and pnpm 10. Keep `pnpm-lock.yaml` committed.
+- Use Node.js 24 and pnpm 10. Keep `pnpm-lock.yaml` committed. The dev/build scripts generate two responsive WebP sizes from the canonical portrait; generated images are not committed.
 - Keep content changes and regenerated README assets in the same pull request.
 - Review dependency advisories before changing overrides; keep patches compatible
   with the original major version. Do not suppress findings just to make the audit green.

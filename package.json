@@ -5,8 +5,8 @@
   "scripts": {
     "readme:sync": "node scripts/sync-readme.mjs",
     "readme:check": "node scripts/sync-readme.mjs --check",
-    "dev": "node scripts/copy-pressjet-wasm.mjs && next dev -p 3000",
-    "build": "node scripts/copy-pressjet-wasm.mjs && next build",
+    "dev": "node scripts/prepare-avatar.mjs && node scripts/copy-pressjet-wasm.mjs && next dev -p 3000",
+    "build": "node scripts/prepare-avatar.mjs && node scripts/copy-pressjet-wasm.mjs && next build",
     "build:debug": "next build --debug-prerender",
     "start": "next start",
     "lint": "biome check --diagnostic-level=error src scripts next.config.ts",

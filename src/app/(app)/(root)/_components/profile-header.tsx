@@ -1,7 +1,5 @@
 import "server-only";
 
-import Image from "next/image";
-
 import { DesktopContactCode, SpotlightBand } from "./hero-client";
 import { MailIcon } from "lucide-react";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
@@ -10,6 +8,7 @@ import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
 import { decodeEmail } from "@/lib/string";
 
 export function ProfileHeader({ profile }: { profile: IProfile }) {
+  const avatarSrcSet = `/images/generated/avatar-160.webp 160w, /images/generated/avatar-320.webp 320w, ${profile.avatar} 400w`;
   return (
     <Row innerClassName="flex max-sm:flex-col">
       <div className="shrink-0 self-center border-edge p-3.5 max-sm:flex max-sm:w-full max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
@@ -27,15 +26,24 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             />
             <circle cx="88" cy="2" r="3" className="fill-brand" />
           </svg>
-          <Image
+          <link
+            rel="preload"
+            as="image"
+            imageSrcSet={avatarSrcSet}
+            imageSizes="156px"
+            fetchPriority="high"
+          />
+          <img
             className="size-39 select-none rounded-full object-cover shadow-[0_0_0_1px_var(--color-border),0_20px_50px_-20px_var(--color-brand)]"
             alt={`${profile.displayName}'s avatar`}
-            src={profile.avatar}
+            src="/images/generated/avatar-160.webp"
+            srcSet={avatarSrcSet}
+            sizes="156px"
             width={156}
             height={156}
             fetchPriority="high"
             loading="eager"
-            unoptimized
+            decoding="async"
           />
         </div>
       </div>

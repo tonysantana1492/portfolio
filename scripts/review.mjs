@@ -58,6 +58,20 @@ try {
     if (!res.ok() && res.status() !== 304) failures.push(`${route} ${res.status()}`);
     if (candidate && i === 0 && activityRequests !== 0)
       failures.push("Optional activity requested before viewing the section");
+    if (candidate && i === 0) {
+      const avatar = await page.$eval('img[alt*="avatar"]', (img) => ({
+        src: img.currentSrc,
+        srcSet: img.srcset,
+        width: img.naturalWidth,
+      }));
+      if (
+        !avatar.src.includes("/images/generated/avatar-") ||
+        !avatar.srcSet.includes("320w") ||
+        avatar.width === 0
+      )
+        failures.push("Responsive portrait source");
+      console.log("PORTRAIT", JSON.stringify(avatar));
+    }
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.addScriptTag({ path: resolve(modules, "axe-core/axe.min.js") });
     for (const theme of ["dark", "light"]) {
@@ -372,8 +386,11 @@ for (const [mode, run] of [
     "largest-contentful-paint-element",
     "label-content-name-mismatch",
     "bootup-time",
+    "lcp-breakdown-insight",
+    "lcp-discovery-insight",
+    "render-blocking-insight",
   ])
-    console.log("DETAIL", key, JSON.stringify(audits[key]?.details?.items)?.slice(0, 500));
+    console.log("DETAIL", key, JSON.stringify(audits[key]?.details?.items)?.slice(0, 1600));
   console.log(
     "RESOURCES",
     mode,
