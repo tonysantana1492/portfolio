@@ -1,6 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="103" height="34" viewBox="0 0 103 34">
-<title>LinkedIn</title>
-<rect x=".5" y=".5" width="102" height="33" rx="16.5" fill="#075fa5" stroke="#ffffff" stroke-opacity=".3"/>
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin" aria-hidden="true" x="13" y="9"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-<text x="62" y="21.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#ffffff">LinkedIn</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="26" viewBox="0 0 201 26">
+<title>LinkedIn tonysantana1492</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="201" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="201" height="26" fill="#505050"/>
+<rect x="68" width="133" height="26" fill="#0a66c2"/>
+<rect width="201" height="26" fill="url(#shine)"/>
+</g>
+
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+<text x="34" y="18" fill="#fff">LinkedIn</text>
+<text x="134.5" y="18" fill="#fff">tonysantana1492</text>
+</g>
 </svg>

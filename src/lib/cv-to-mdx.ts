@@ -6,6 +6,7 @@ import type {
   SocialLink,
   TechStack,
 } from "@/content/profile";
+import { resumeProjects } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 import { formatPhoneNumber } from "@/lib/string";
 
@@ -57,10 +58,6 @@ function groupTechByCategory(items: TechStack[]) {
   return map;
 }
 
-function inlineLinks(techs: TechStack[]) {
-  return techs.map((t) => (t.href ? `[${esc(t.title)}](${t.href})` : esc(t.title))).join(", ");
-}
-
 const mdxLink = (title: string, href?: string) => (href ? `[${esc(title)}](${href})` : esc(title));
 
 export function cvToMdx(profile: IProfile) {
@@ -92,13 +89,7 @@ export function cvToMdx(profile: IProfile) {
   lines.push("</Center>");
   lines.push("");
 
-  // ===== Summary / About =====
-  if (profile.sections.about?.content?.trim()) {
-    lines.push(`## ${esc(profile.sections.about.name || "About")}`);
-    lines.push("");
-    lines.push(`_${esc(profile.sections.about.content.trim())}_`);
-    lines.push("");
-  }
+  lines.push("## Summary", "", esc(profile.resume.summary), "");
 
   // ===== Tech Stack =====
   const techSec = profile.sections?.techStack;
@@ -115,7 +106,7 @@ export function cvToMdx(profile: IProfile) {
       catParts.push(`${esc(cat)}: ${techs.map((tech) => `**${tech.title}**`).join(", ")}`);
     }
 
-    lines.push(catParts.join(" • "));
+    lines.push(catParts.join("\n\n"), "");
   }
 
   // ===== Experience (Company -> Positions) =====
@@ -153,28 +144,18 @@ export function cvToMdx(profile: IProfile) {
     }
   }
 
-  // ===== Projects =====
-  // const projSec = profile.sections?.projects;
-  // if (projSec?.visible && projSec.items?.length) {
-  //   lines.push(`## ${esc(projSec.name || "Projects")}`);
-  //   lines.push("");
-  //   for (const p of projSec.items as Project[]) {
-  //     const title = mdxLink(p.title, p.link);
-  //     const when = fmtRange(p.period?.start, p.period?.end);
-  //     lines.push(`### ${title}`);
-  //     if (when) lines.push(`<Right>${esc(when)}</Right>`);
-  //     if (p.skills?.length)
-  //       lines.push(`*Tech:* ${p.skills.map(esc).join(", ")}`);
-  //     if (p.description?.trim()) {
-  //       // keeps line breaks and bullets from the original description
-  //       const descLines = p.description
-  //         .split(/\r?\n/)
-  //         .map((l) => (l.trim().startsWith("-") ? l : esc(l)));
-  //       lines.push(...descLines);
-  //     }
-  //     lines.push("");
-  //   }
-  // }
+  const projects = resumeProjects(profile);
+  if (projects.length) {
+    lines.push("## Selected Projects", "");
+    for (const project of projects) {
+      lines.push(
+        `### ${mdxLink(project.title, project.link)}`,
+        "",
+        esc(project.resumeDescription),
+        ""
+      );
+    }
+  }
 
   // ===== Education =====
   const eduSec = profile.sections?.educations;
@@ -186,7 +167,7 @@ export function cvToMdx(profile: IProfile) {
         const when = fmtRange(pos.employmentPeriod?.start, pos.employmentPeriod?.end);
         lines.push(`### ${esc(pos.title || ed.companyName)}`);
         if (when) lines.push(`<Right>${esc(when)}</Right>`);
-        lines.push(`*${esc(pos.location)}*`);
+        lines.push(`*${esc(ed.companyName)}, ${esc(pos.location)}*`);
         const bullets = toBullets(pos.description);
         if (bullets.length) {
           lines.push(...bullets);
@@ -199,6 +180,15 @@ export function cvToMdx(profile: IProfile) {
     }
   }
 
+  lines.push("## Languages", "", profile.resume.languages.join(", "), "");
+  if (profile.resume.credentials.length) {
+    lines.push(
+      "## Certifications",
+      "",
+      ...profile.resume.credentials.map((item) => `- ${mdxLink(item.name, item.url)}`),
+      ""
+    );
+  }
   // ===== Certifications =====
   const certSec = profile.sections?.certifications;
   if (certSec?.visible && certSec.items?.length) {

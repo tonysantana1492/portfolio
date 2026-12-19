@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { getLLMText } from "@/lib/get-llm-text";
+import { PROFILE } from "@/content/profile";
+import { cvToMdx } from "@/lib/cv-to-mdx";
 import { getAllCVs } from "@/services/resume";
 
 export async function generateStaticParams() {
@@ -21,7 +22,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     notFound();
   }
 
-  return new Response(await getLLMText(cv), {
+  const markdown = cvToMdx(PROFILE).replace(/<\/?(?:Center|Right)>/g, "");
+  return new Response(markdown, {
     headers: {
       "Content-Type": "text/markdown;charset=utf-8",
     },

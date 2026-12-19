@@ -25,6 +25,7 @@ export type SocialLink = {
 };
 
 export type Project = {
+  resumeDescription?: string;
   id: string;
   title: string;
   period: {
@@ -207,10 +208,17 @@ export const ENGINEERING_FOCUS = [
   },
 ] as const;
 
+export function resumeProjects(profile: IProfile) {
+  const projects = profile.sections.projects;
+  if (!projects?.visible) return [];
+  return projects.items.filter(
+    (project) => project.status !== "coming-soon" && project.resumeDescription?.trim()
+  );
+}
+
 export const PROFILE: IProfile = {
   resume: {
-    summary:
-      "Senior software engineer with experience in clinical software, retail platforms and developer tools. At OfficePuzzle, I build AI tools that help clinicians draft and review appointment notes. I also develop PressJet, a Rust and WebAssembly engine that generates PDFs without a browser, and Hauler Network, an app that lets drivers document deliveries offline.",
+    summary: `Senior software engineer with experience in clinical software, retail platforms and developer tools. At OfficePuzzle, I build AI tools that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by ${CAREER_IMPACT.deployment.value} through CI/CD improvements.`,
     languages: ["English", "Spanish (native)"],
     credentials: [{ name: "Scrum Foundation Professional Certificate" }],
   },
@@ -228,7 +236,7 @@ export const PROFILE: IProfile = {
   username: "tonysantana1492",
   gender: "male",
   pronouns: "he/him",
-  bio: "Tony Santana is a senior software engineer in Miami building AI tools for clinical teams, software for vehicle carriers and a PDF engine in Rust.",
+  bio: "Tony Santana is a senior software engineer in Miami building AI tools for clinical teams and a PDF engine in Rust.",
   flipSentences: [
     "Senior Software Engineer",
     "I build AI tools for clinicians",
@@ -312,7 +320,7 @@ export const PROFILE: IProfile = {
       separateLinks: false,
       content: `I started out running networks in **2016** and moved into software engineering in **2018**. Since then, I’ve worked on retail platforms, clinical software and tools for other developers.
 
-At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. I’m also building Hauler Network so drivers can complete vehicle deliveries even when they lose cell service. My other project, PressJet, grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?`,
+At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. PressJet grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?`,
       items: [],
     },
     techStack: {
@@ -330,15 +338,27 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Languages"],
         },
         {
+          key: "javascript",
+          title: "JavaScript",
+          href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+          categories: ["Languages"],
+        },
+        {
           key: "rust",
           title: "Rust",
           href: "https://www.rust-lang.org/",
           categories: ["Languages"],
         },
         {
-          key: "webassembly",
-          title: "WebAssembly",
-          href: "https://webassembly.org/",
+          key: "sql",
+          title: "SQL",
+          href: "https://www.postgresql.org/docs/current/sql.html",
+          categories: ["Languages"],
+        },
+        {
+          key: "python",
+          title: "Python",
+          href: "https://www.python.org/",
           categories: ["Languages"],
         },
         {
@@ -366,6 +386,24 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Frontend"],
         },
         {
+          key: "astro",
+          title: "Astro",
+          href: "https://astro.build/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "tailwind-css",
+          title: "Tailwind CSS",
+          href: "https://tailwindcss.com/",
+          categories: ["Frontend"],
+        },
+        {
+          key: "redux",
+          title: "Redux",
+          href: "https://redux.js.org/",
+          categories: ["Frontend"],
+        },
+        {
           key: "react-native",
           title: "React Native",
           href: "https://reactnative.dev/",
@@ -390,15 +428,45 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Backend"],
         },
         {
+          key: "express",
+          title: "Express",
+          href: "https://expressjs.com",
+          categories: ["Backend"],
+        },
+        {
+          key: "graphql",
+          title: "GraphQL",
+          href: "https://graphql.org/",
+          categories: ["Backend"],
+        },
+        {
+          key: "kafka",
+          title: "Apache Kafka",
+          href: "https://kafka.apache.org",
+          categories: ["Backend"],
+        },
+        {
           key: "stripe",
           title: "Stripe",
           href: "https://stripe.com/",
           categories: ["Backend"],
         },
         {
+          key: "webassembly",
+          title: "WebAssembly",
+          href: "https://webassembly.org/",
+          categories: ["Backend"],
+        },
+        {
           key: "postgresql",
           title: "PostgreSQL",
           href: "https://www.postgresql.org/",
+          categories: ["Data"],
+        },
+        {
+          key: "mysql",
+          title: "MySQL",
+          href: "https://www.mysql.com/",
           categories: ["Data"],
         },
         {
@@ -414,9 +482,27 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Data"],
         },
         {
+          key: "elasticsearch",
+          title: "Elasticsearch",
+          href: "https://www.elastic.co/elasticsearch",
+          categories: ["Data"],
+        },
+        {
+          key: "kibana",
+          title: "Kibana",
+          href: "https://www.elastic.co/kibana",
+          categories: ["Data"],
+        },
+        {
           key: "aws",
           title: "AWS",
           href: "https://aws.amazon.com/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "gcp",
+          title: "GCP",
+          href: "https://cloud.google.com",
           categories: ["Cloud & DevOps"],
         },
         {
@@ -426,9 +512,27 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Cloud & DevOps"],
         },
         {
+          key: "kubernetes",
+          title: "Kubernetes",
+          href: "https://kubernetes.io/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
           key: "github-actions",
           title: "GitHub Actions",
           href: "https://github.com/features/actions",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "linux",
+          title: "Linux",
+          href: "https://www.kernel.org/",
+          categories: ["Cloud & DevOps"],
+        },
+        {
+          key: "git",
+          title: "Git",
+          href: "https://git-scm.com/",
           categories: ["Cloud & DevOps"],
         },
         {
@@ -461,6 +565,26 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           href: "https://modelcontextprotocol.io/",
           categories: ["AI"],
         },
+        {
+          key: "gemini",
+          title: "Gemini",
+          href: "https://ai.google.dev/",
+          categories: ["AI"],
+        },
+        { key: "jest", title: "Jest", href: "https://jestjs.io", categories: ["Testing"] },
+        { key: "vitest", title: "Vitest", href: "https://vitest.dev", categories: ["Testing"] },
+        {
+          key: "cypress",
+          title: "Cypress",
+          href: "https://www.cypress.io",
+          categories: ["Testing"],
+        },
+        {
+          key: "playwright",
+          title: "Playwright",
+          href: "https://playwright.dev",
+          categories: ["Testing"],
+        },
       ],
     },
     projects: {
@@ -474,6 +598,8 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
         {
           id: "pressjet",
           title: "PressJet",
+          resumeDescription:
+            "I built a PDF engine in Rust that renders JSON and HTML without Chromium. The portfolio uses its WebAssembly build to generate the downloadable résumé. It supports tagged PDFs and PAdES digital signatures.",
           period: {
             start: "11.2026",
           },
@@ -516,15 +642,10 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
             "AWS",
           ],
           isExpanded: true,
-          description: `I’m building Hauler Network for the people who move cars. A customer requests a quote, a dispatcher assigns a truck and a driver records the inspection and handover. The driver can finish a delivery even when the parking lot has no cell coverage.
+          description: `Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
 
-- Carriers can show their equipment, service areas and completed trips on a public company page.
-- Customers can request transport and receive quotes by text without installing the app.
-- Dispatchers can split an order of up to 100 vehicles into rounds and assign a truck and driver to each one.
-- The mobile app checks a signed release code and its expiry offline, then syncs the handover when the phone reconnects.
-- Carriers can invoice customers and accept card payments at delivery.
-- Mr. K, the AI assistant, proposes trip changes for review. Users can undo reversible changes.
-- Stripe handles web billing. StoreKit and Google Play credit purchases are limited to a test-account pilot.`,
+- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
+- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.`,
         },
         {
           id: "tonysantana.dev",

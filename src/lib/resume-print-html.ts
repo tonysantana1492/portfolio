@@ -1,4 +1,4 @@
-import type { IProfile } from "@/content/profile";
+import { type IProfile, resumeProjects } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -50,7 +50,7 @@ ul { list-style: none; }
 li { display: flex; margin-top: 3pt; padding-left: 8pt; gap: 6pt; }
 li p { flex: 1; }
 .tools { margin: 6pt 0 0 19pt; font-size: 10pt; }
-.skill { margin-top: 4pt; }
+.skill { margin-top: 3pt; font-size: 10.5pt; }
 `;
 
 function link(href: string, text: string) {
@@ -95,6 +95,10 @@ ${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${ski
         .join(", ")}</p></article>`
     )
   );
+  const projects = resumeProjects(profile).map(
+    (project) =>
+      `<article><h3>${escapeHtml(project.title)} · ${link(project.link, project.link.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</h3><p>${escapeHtml(project.resumeDescription)}</p></article>`
+  );
   const groups = new Map<string, string[]>();
   for (const item of sections.techStack?.items ?? []) {
     const category = item.categories[0] ?? "Other";
@@ -118,6 +122,7 @@ ${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${ski
 <section><h2>Summary</h2><p>${escapeHtml(profile.resume.summary)}</p></section>
 <section><h2>Education</h2>${education.join("")}</section>
 <section><h2>Experience</h2>${jobs.join("")}</section>
+${projects.length ? `<section><h2>Selected Projects</h2>${projects.join("")}</section>` : ""}
 <section><h2>Skills</h2>${skills.join("")}</section>
 <section><h2>Languages</h2><p>${profile.resume.languages.map(escapeHtml).join(" · ")}</p></section>
 <section><h2>Certifications</h2>${list(profile.resume.credentials.map(({ name, url }) => escapeHtml(name) + (url ? " " + link(url, url) : "")))}</section>

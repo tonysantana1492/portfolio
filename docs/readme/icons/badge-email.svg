@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="275" height="26" viewBox="0 0 275 26">
+<title>Email tonysantana1492@gmail.com</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="275" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="275" height="26" fill="#505050"/>
+<rect x="71" width="204" height="26" fill="#d14836"/>
+<rect width="275" height="26" fill="url(#shine)"/>
+</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true" x="7" y="5"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+<text x="45.5" y="18" fill="#fff">Email</text>
+<text x="173" y="18" fill="#fff">tonysantana1492@gmail.com</text>
+</g>
+</svg>

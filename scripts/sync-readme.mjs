@@ -23,7 +23,7 @@ import {
   Github,
   Globe,
   Layers,
-  Linkedin,
+  Mail,
 } from "lucide-react";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -86,38 +86,77 @@ function period(value) {
 }
 
 // Standalone badges use only local SVG artwork, including in GitHub's image proxy.
-function badge(key, label, href, icon, color = "#163955", hint = label) {
-  const slug = key.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-  const path = `${iconDir}/badge-${slug}.svg`;
-  const width =
-    48 +
+function badge(key, label, href, icon, color, hint = label, value = "") {
+  const path = `${iconDir}/badge-${key.toLowerCase().replace(/[^a-z0-9-]+/g, "-")}.svg`;
+  const measure = (text) =>
     Math.ceil(
-      [...label].reduce((sum, c) => sum + (/[ilI .]/.test(c) ? 4 : /[mwMW&]/.test(c) ? 11 : 7.8), 0)
+      [...text].reduce(
+        (sum, c) =>
+          sum + (/[ilI .]/.test(c) ? 3.6 : /[mwMW@]/.test(c) ? 10.5 : /[A-Z]/.test(c) ? 8.6 : 7.1),
+        0
+      )
     );
-  const symbol = renderToStaticMarkup(
-    createElement(icon, {
-      x: 13,
-      y: 9,
-      size: 16,
-      color: "#ffffff",
-      strokeWidth: 1.9,
-    })
-  );
+  const left = measure(label) + (icon ? 37 : 16);
+  const width = left + (value ? measure(value) + 26 : 0);
+  const symbol = icon
+    ? renderToStaticMarkup(
+        createElement(icon, {
+          x: 7,
+          y: 5,
+          size: 16,
+          color: key === "website" ? "#38c9ff" : "#fff",
+          strokeWidth: 2.2,
+        })
+      )
+    : "";
+  const text = (x, content) => `<text x="${x}" y="18" fill="#fff">${html(content)}</text>`;
   output.set(
     path,
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="34" viewBox="0 0 ${width} 34">
-<title>${html(label)}</title>
-<rect x=".5" y=".5" width="${width - 1}" height="33" rx="16.5" fill="${color}" stroke="#ffffff" stroke-opacity=".3"/>
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="26" viewBox="0 0 ${width} 26">
+<title>${html(value ? label + " " + value : label)}</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="${width}" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="${width}" height="26" fill="${value ? "#505050" : color}"/>
+${value ? `<rect x="${left}" width="${width - left}" height="26" fill="${color}"/>` : ""}
+<rect width="${width}" height="26" fill="url(#shine)"/>
+</g>
 ${symbol}
-<text x="${(width + 21) / 2}" y="21.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#ffffff">${html(label)}</text>
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+${text((left + (icon ? 20 : 0)) / 2, label)}
+${value ? text((left + width) / 2, value) : ""}
+</g>
 </svg>\n`
   );
-  return `<a href="${html(url(href))}" title="${html(hint)}">${image(path, label, width)}</a>`;
+  const target = key === "email" ? "mailto:" + value : url(href);
+  return `<a href="${html(target)}" title="${html(hint)}">${image(path, value ? label + " " + value : label, width)}</a>`;
 }
 
+const email = atob(PROFILE.email);
+const contactBadges = [
+  badge("website", "Website", site, Globe, "#6366f1", "Website", new URL(site).hostname),
+  ...["LinkedIn", "GitHub"].flatMap((label) => {
+    const social = PROFILE.sections.socialLinks.items.find((item) => item.title === label);
+    if (!social) return [];
+    const handle = new URL(social.href).pathname.split("/").filter(Boolean).at(-1);
+    return [
+      badge(
+        "social-" + label,
+        label,
+        social.href,
+        label === "GitHub" ? Github : null,
+        label === "GitHub" ? "#181717" : "#0a66c2",
+        label,
+        handle
+      ),
+    ];
+  }),
+  badge("email", "Email", "", Mail, "#d14836", "Email", email),
+];
+
 const socialStyles = {
-  LinkedIn: [Linkedin, "#075fa5"],
-  GitHub: [Github, "#242932"],
   X: [ArrowUpRight, "#17191d"],
   DEV: [CodeXml, "#293446"],
 };
@@ -142,11 +181,7 @@ const lines = [
   "",
   `${PROFILE.address} | In technology since ${CAREER_START_YEAR}`,
   "",
-  [
-    badge("portfolio", "Portfolio", site, Globe, "#036693"),
-    badge("blog", "Blog", "/blog", BookOpen),
-    badge("resume", "Résumé", "/resume/tony-santana", FileText),
-  ].join(" "),
+  contactBadges.join(" "),
   "",
   ENGINEERING_FOCUS.map((area) => {
     if (!posts.some((post) => post.slug === area.article))
@@ -262,12 +297,16 @@ lines.push(
   "",
   '<div align="center">',
   "",
-  sections.socialLinks.items
-    .map((social) => {
-      const [icon, color] = socialStyles[social.title] ?? [ArrowUpRight, "#163955"];
-      return badge("social-" + social.title, social.title, social.href, icon, color);
-    })
-    .join(" "),
+  [
+    badge("blog", "Blog", "/blog", BookOpen, "#163955"),
+    badge("resume", "Résumé", "/resume/tony-santana", FileText, "#163955"),
+    ...sections.socialLinks.items
+      .filter((social) => !["LinkedIn", "GitHub"].includes(social.title))
+      .map((social) => {
+        const [icon, color] = socialStyles[social.title] ?? [ArrowUpRight, "#163955"];
+        return badge("social-" + social.title, social.title, social.href, icon, color);
+      }),
+  ].join(" "),
   "",
   "</div>",
   "",

@@ -10,9 +10,9 @@
 
 Miami, USA | In technology since 2016
 
-<a href="https://tonysantana.dev/" title="Portfolio"><img src="docs/readme/icons/badge-portfolio.svg" alt="Portfolio" width="111" /></a> <a href="https://tonysantana.dev/blog" title="Blog"><img src="docs/readme/icons/badge-blog.svg" alt="Blog" width="76" /></a> <a href="https://tonysantana.dev/resume/tony-santana" title="Résumé"><img src="docs/readme/icons/badge-resume.svg" alt="Résumé" width="98" /></a>
+<a href="https://tonysantana.dev/" title="Website"><img src="docs/readme/icons/badge-website.svg" alt="Website tonysantana.dev" width="216" /></a> <a href="https://linkedin.com/in/tonysantana1492" title="LinkedIn"><img src="docs/readme/icons/badge-social-linkedin.svg" alt="LinkedIn tonysantana1492" width="201" /></a> <a href="https://github.com/tonysantana1492" title="GitHub"><img src="docs/readme/icons/badge-social-github.svg" alt="GitHub tonysantana1492" width="213" /></a> <a href="mailto:tonysantana1492@gmail.com" title="Email"><img src="docs/readme/icons/badge-email.svg" alt="Email tonysantana1492@gmail.com" width="275" /></a>
 
-<a href="https://tonysantana.dev/blog/ai-assistant-propose-review-undo" title="Assistants that use business data, propose changes for review and meter usage."><img src="docs/readme/icons/badge-ai.svg" alt="AI in products" width="142" /></a> <a href="https://tonysantana.dev/blog/pressjet-windowed-pagination" title="PDF pagination, resource limits and digital signatures in Rust and WebAssembly."><img src="docs/readme/icons/badge-documents.svg" alt="Systems &amp; performance" width="214" /></a> <a href="https://tonysantana.dev/blog/offline-vehicle-release" title="Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure."><img src="docs/readme/icons/badge-platforms.svg" alt="Product engineering" width="185" /></a>
+<a href="https://tonysantana.dev/blog/ai-assistant-propose-review-undo" title="Assistants that use business data, propose changes for review and meter usage."><img src="docs/readme/icons/badge-ai.svg" alt="AI in products" width="124" /></a> <a href="https://tonysantana.dev/blog/pressjet-windowed-pagination" title="PDF pagination, resource limits and digital signatures in Rust and WebAssembly."><img src="docs/readme/icons/badge-documents.svg" alt="Systems &amp; performance" width="188" /></a> <a href="https://tonysantana.dev/blog/offline-vehicle-release" title="Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure."><img src="docs/readme/icons/badge-platforms.svg" alt="Product engineering" width="163" /></a>
 
 </div>
 
@@ -20,7 +20,7 @@ Miami, USA | In technology since 2016
 
 I started out running networks in **2016** and moved into software engineering in **2018**. Since then, I’ve worked on retail platforms, clinical software and tools for other developers.
 
-At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. I’m also building Hauler Network so drivers can complete vehicle deliveries even when they lose cell service. My other project, PressJet, grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?
+At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. PressJet grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?
 
 **70%** less deployment time at Falabella &nbsp; | &nbsp; **2,000+** devices covered by IT inventory
 
@@ -65,15 +65,10 @@ I built PressJet to turn JSON or print HTML into PDFs without running Chromium. 
 
 *08.2026 – Present · Coming soon*
 
-I’m building Hauler Network for the people who move cars. A customer requests a quote, a dispatcher assigns a truck and a driver records the inspection and handover. The driver can finish a delivery even when the parking lot has no cell coverage.
+Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
 
-- Carriers can show their equipment, service areas and completed trips on a public company page.
-- Customers can request transport and receive quotes by text without installing the app.
-- Dispatchers can split an order of up to 100 vehicles into rounds and assign a truck and driver to each one.
-- The mobile app checks a signed release code and its expiry offline, then syncs the handover when the phone reconnects.
-- Carriers can invoice customers and accept card payments at delivery.
-- Mr. K, the AI assistant, proposes trip changes for review. Users can undo reversible changes.
-- Stripe handles web billing. StoreKit and Google Play credit purchases are limited to a test-account pilot.
+- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
+- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.
 
 `TypeScript` `NestJS` `MongoDB` `Expo` `React Native` `Astro` `OpenAI` `AWS Bedrock` `LangGraph` `Stripe` `AWS`
 
@@ -191,13 +186,14 @@ I needed contracts rendered fast, on modest servers, and signed so a verifier co
 
 | Area | Technologies |
 | --- | --- |
-| Languages | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
-| Frontend | <img src="docs/readme/icons/react.svg" alt="" width="18" /> [React](https://react.dev/) · <img src="docs/readme/icons/next-js.svg" alt="" width="18" /> [Next.js](https://nextjs.org/) · <img src="docs/readme/icons/vue-js.svg" alt="" width="18" /> [Vue.js](https://vuejs.org/) · <img src="docs/readme/icons/nuxt.svg" alt="" width="18" /> [Nuxt](https://nuxt.com/) |
+| Languages | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · [SQL](https://www.postgresql.org/docs/current/sql.html) · <img src="docs/readme/icons/python.svg" alt="" width="18" /> [Python](https://www.python.org/) |
+| Frontend | <img src="docs/readme/icons/react.svg" alt="" width="18" /> [React](https://react.dev/) · <img src="docs/readme/icons/next-js.svg" alt="" width="18" /> [Next.js](https://nextjs.org/) · <img src="docs/readme/icons/vue-js.svg" alt="" width="18" /> [Vue.js](https://vuejs.org/) · <img src="docs/readme/icons/nuxt.svg" alt="" width="18" /> [Nuxt](https://nuxt.com/) · <img src="docs/readme/icons/astro.svg" alt="" width="18" /> [Astro](https://astro.build/) · <img src="docs/readme/icons/tailwind-css.svg" alt="" width="18" /> [Tailwind CSS](https://tailwindcss.com/) · <img src="docs/readme/icons/redux.svg" alt="" width="18" /> [Redux](https://redux.js.org/) |
 | Mobile | <img src="docs/readme/icons/react-native.svg" alt="" width="18" /> [React Native](https://reactnative.dev/) · <img src="docs/readme/icons/expo.svg" alt="" width="18" /> [Expo](https://expo.dev/) |
-| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) |
-| Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) |
-| Cloud & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) |
-| AI | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) |
+| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · [Express](https://expressjs.com/) · <img src="docs/readme/icons/graphql.svg" alt="" width="18" /> [GraphQL](https://graphql.org/) · [Apache Kafka](https://kafka.apache.org/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
+| Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mysql.svg" alt="" width="18" /> [MySQL](https://www.mysql.com/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) · [Elasticsearch](https://www.elastic.co/elasticsearch) · [Kibana](https://www.elastic.co/kibana) |
+| Cloud & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · [GCP](https://cloud.google.com/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/kubernetes.svg" alt="" width="18" /> [Kubernetes](https://kubernetes.io/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) · <img src="docs/readme/icons/linux.svg" alt="" width="18" /> [Linux](https://www.kernel.org/) · <img src="docs/readme/icons/git.svg" alt="" width="18" /> [Git](https://git-scm.com/) |
+| AI | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) · <img src="docs/readme/icons/gemini.svg" alt="" width="18" /> [Gemini](https://ai.google.dev/) |
+| Testing | [Jest](https://jestjs.io/) · [Vitest](https://vitest.dev/) · [Cypress](https://www.cypress.io/) · [Playwright](https://playwright.dev/) |
 
 </details>
 
@@ -205,7 +201,7 @@ I needed contracts rendered fast, on modest servers, and signed so a verifier co
 
 <div align="center">
 
-<a href="https://linkedin.com/in/tonysantana1492" title="LinkedIn"><img src="docs/readme/icons/badge-social-linkedin.svg" alt="LinkedIn" width="103" /></a> <a href="https://github.com/tonysantana1492" title="GitHub"><img src="docs/readme/icons/badge-social-github.svg" alt="GitHub" width="91" /></a> <a href="https://x.com/tonysantana1492" title="X"><img src="docs/readme/icons/badge-social-x.svg" alt="X" width="56" /></a> <a href="https://dev.to/tonysantana1492" title="DEV"><img src="docs/readme/icons/badge-social-dev.svg" alt="DEV" width="72" /></a>
+<a href="https://tonysantana.dev/blog" title="Blog"><img src="docs/readme/icons/badge-blog.svg" alt="Blog" width="64" /></a> <a href="https://tonysantana.dev/resume/tony-santana" title="Résumé"><img src="docs/readme/icons/badge-resume.svg" alt="Résumé" width="85" /></a> <a href="https://x.com/tonysantana1492" title="X"><img src="docs/readme/icons/badge-social-x.svg" alt="X" width="46" /></a> <a href="https://dev.to/tonysantana1492" title="DEV"><img src="docs/readme/icons/badge-social-dev.svg" alt="DEV" width="63" /></a>
 
 </div>
 
