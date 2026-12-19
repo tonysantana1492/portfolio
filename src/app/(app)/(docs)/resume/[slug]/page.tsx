@@ -17,10 +17,10 @@ import { BandSeparator, Eyebrow, Row, SectionHeader } from "@/components/shared/
 import { SITE_INFO } from "@/config/site.config";
 import {
   CAREER_IMPACT,
-  CAREER_START_YEAR,
   PROFILE,
   resumeProjects,
   resumeSummary,
+  softwareYears,
 } from "@/content/profile";
 import { type Cv, getAllCVs, getCvBySlug } from "@/services/resume";
 
@@ -117,14 +117,14 @@ export default async function Page({
     {
       value: (
         <>
-          {Number(profile.dateUpdated.slice(0, 4)) - CAREER_START_YEAR}
+          {softwareYears(profile)}
           <span className="text-brand">+</span>
         </>
       ),
-      label: "years in technology",
+      label: "years in software engineering",
     },
     CAREER_IMPACT.deployment,
-    CAREER_IMPACT.inventory,
+    CAREER_IMPACT.providers,
     { value: "B.Eng.", label: "telecommunications" },
   ];
 
@@ -221,7 +221,7 @@ export default async function Page({
                   {project.title} ↗
                 </Link>
               </h3>
-              <p>{project.resumeDescription}</p>
+              <p>{project.resumeHighlights?.join(" ")}</p>
             </Row>
           ))}
           <BandSeparator />

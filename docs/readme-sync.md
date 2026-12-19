@@ -5,7 +5,7 @@ The repository overview is generated from the same sources used by the public we
 - `src/content/profile.ts`: biography, career impact, engineering focus, projects, experience, résumé skills, education and contact links.
 - `src/content/pressjet.ts`: PressJet summary and measurements.
 - `src/content/tech-icons.ts`: the vector paths used by the résumé's technology tiles. Generated SVGs preserve the source artwork and colors. Monochrome marks use a neutral color so they remain visible on both GitHub themes.
-- `src/services/blog.ts` and `src/content/blog/*.mdx`: article titles, descriptions, covers and order.
+- `src/services/blog.ts` and `src/content/blog/*.mdx`: article titles, descriptions and covers. The homepage and README share the featured order in `FEATURED_ARTICLES` in `profile.ts`.
 - `public/images/`: the same portrait, project marks, company logos and article covers used on the site.
 
 Use Node.js 24 and pnpm. After editing content, run:
@@ -25,6 +25,6 @@ Navigation, engineering topics and social links use linked SVG badges in the sam
 
 ## Résumé downloads
 
-Edit `src/content/profile.ts` for portfolio and résumé data. The summary comes from `sections.about.content`, with Markdown emphasis removed for plain text. The résumé selects projects with a `resumeDescription` and excludes projects marked `coming-soon`. Credentials live under `resume.credentials`. There is no separate résumé document to maintain.
+Edit `src/content/profile.ts` for portfolio and résumé data. The summary comes from `sections.about.content`, with Markdown emphasis removed for plain text. The résumé selects projects with nonempty `resumeHighlights` and excludes projects marked `coming-soon`. Credentials live under `resume.credentials`. There is no separate résumé document to maintain.
 
 Both download buttons render the print template with PressJet in a browser worker. If the worker fails, the server renders the same template and returns a fresh PDF with caching disabled. The server may reuse the compiled engine and font data. Do not commit generated PDFs. Run the normal dev or build script to copy the WebAssembly engine before testing downloads.

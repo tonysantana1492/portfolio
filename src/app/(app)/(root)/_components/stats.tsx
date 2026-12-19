@@ -1,24 +1,24 @@
 import { Row } from "@/components/shared/blueprint";
-import { CAREER_IMPACT, CAREER_START_YEAR, type IProfile } from "@/content/profile";
+import { CAREER_IMPACT, type IProfile, softwareYears } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { getAllPosts } from "@/services/blog";
 
 export function Stats({ profile }: { profile: IProfile }) {
   // Counted from the profile's last update so the page stays static.
-  const years = Number(profile.dateUpdated.slice(0, 4)) - CAREER_START_YEAR;
+  const years = softwareYears(profile);
   const articles = getAllPosts().length;
 
   return (
     <Row innerClassName="grid grid-cols-4 max-sm:grid-cols-2">
-      <Stat delay="0.05s" label="years in technology">
+      <Stat delay="0.05s" label="years in software engineering">
         {years}
         <span className="text-brand">+</span>
       </Stat>
       <Stat delay="0.12s" label={CAREER_IMPACT.deployment.label}>
         {CAREER_IMPACT.deployment.value}
       </Stat>
-      <Stat delay="0.19s" label={CAREER_IMPACT.inventory.label}>
-        {CAREER_IMPACT.inventory.value}
+      <Stat delay="0.19s" label={CAREER_IMPACT.providers.label}>
+        {CAREER_IMPACT.providers.value}
       </Stat>
       <Stat delay="0.26s" label="articles published" last>
         {articles}

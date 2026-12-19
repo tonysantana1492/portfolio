@@ -81,7 +81,7 @@ export function buildResumeHtml(profile: IProfile) {
 <div class="row"><h3>${escapeHtml(company.companyName)}</h3><p class="date">${period(dates.start, dates.end)}</p></div>
 <p><strong>${escapeHtml(position.title)}</strong></p>
 ${list(bullets(position.description).map(escapeHtml))}
-${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${skills}</p>` : ""}
+${skills ? `<p class="tools"><strong>Tools:</strong> ${skills}</p>` : ""}
 </article>`;
     })
   );
@@ -97,7 +97,7 @@ ${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${ski
   );
   const projects = resumeProjects(profile).map(
     (project) =>
-      `<article><h3>${escapeHtml(project.title)} · ${link(project.link, project.link.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</h3><p>${escapeHtml(project.resumeDescription)}</p></article>`
+      `<article><h3>${escapeHtml(project.title)} · ${link(project.link, project.link.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</h3>${list((project.resumeHighlights ?? []).map(escapeHtml))}</article>`
   );
   const groups = new Map<string, string[]>();
   for (const item of sections.techStack?.items ?? []) {
@@ -120,10 +120,10 @@ ${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${ski
 <p>${escapeHtml(email)} · ${link(profile.website, profile.website.replace(/^https?:\/\//, ""))}</p>
 </header>
 <section><h2>Summary</h2><p>${escapeHtml(resumeSummary(profile))}</p></section>
-<section><h2>Education</h2>${education.join("")}</section>
 <section><h2>Experience</h2>${jobs.join("")}</section>
 ${projects.length ? `<section><h2>Selected Projects</h2>${projects.join("")}</section>` : ""}
 <section><h2>Skills</h2>${skills.join("")}</section>
-<section><h2>Certifications</h2>${list(profile.resume.credentials.map(({ name, url }) => escapeHtml(name) + (url ? " " + link(url, url) : "")))}</section>
+<section><h2>Education</h2>${education.join("")}</section>
+${profile.resume.credentials.length ? `<section><h2>Certifications</h2>${list(profile.resume.credentials.map(({ name, url }) => escapeHtml(name) + (url ? " " + link(url, url) : "")))}</section>` : ""}
 </body></html>`;
 }
