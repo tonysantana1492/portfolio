@@ -46,3 +46,6 @@ next-env.d.ts
 
 # copied from @pressjet/wasm by scripts/copy-pressjet-wasm.mjs
 /public/pressjet
+
+# Responsive portrait derivatives (generated at dev/build time)
+/public/images/generated/

@@ -70,7 +70,7 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  --muted-foreground: oklch(0.49 0.016 285.938);
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
@@ -99,7 +99,7 @@
   --selection: oklch(0.141 0.005 285.823);
   --selection-foreground: oklch(0.985 0 0);
   --info: oklch(0.67 0.17 244.98);
-  --brand: #0284c7;
+  --brand: #0369a1;
   --brand-foreground: #ffffff;
   --surface: oklch(0.985 0 0);
   --dots: color-mix(in oklab, var(--foreground) 12%, transparent);
@@ -123,7 +123,7 @@
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.552 0.016 285.938);
+  --ring: oklch(0.49 0.016 285.938);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -136,12 +136,12 @@
   --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.552 0.016 285.938);
+  --sidebar-ring: oklch(0.49 0.016 285.938);
 
   --edge: color-mix(in oklab, var(--border) 64%, var(--background));
   --code: oklch(0.21 0.006 285.885);
   --code-foreground: oklch(0.985 0 0);
-  --code-number: oklch(0.552 0.016 285.938);
+  --code-number: oklch(0.49 0.016 285.938);
   --code-highlight: oklch(0.274 0.006 286.033);
   --selection: oklch(0.985 0 0);
   --selection-foreground: oklch(0.141 0.005 285.823);
@@ -595,4 +595,27 @@
 }
 ::view-transition-new(root) {
   z-index: 1;
+}
+
+:where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+:where([id], a, button, summary, [tabindex]) {
+  scroll-margin-block-start: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
 }

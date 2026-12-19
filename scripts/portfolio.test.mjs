@@ -1,0 +1,102 @@
+import { normalizeContributions } from "../src/content/activity-data.ts";
+import {
+  groupSkills,
+  OPEN_SOURCE_PACKAGES,
+  PROFILE,
+  resumeProjects,
+  resumeSummary,
+} from "../src/content/profile.ts";
+import { series, studies } from "../src/content/studies.ts";
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+
+test("The public résumé selects only reviewed projects", () => {
+  assert.equal(PROFILE.jobTitle, "Senior Software Engineer & Product Builder");
+  assert.deepEqual(
+    resumeProjects(PROFILE).map((p) => p.id),
+    ["pressjet", "sonner-ssr"]
+  );
+  assert.doesNotMatch(resumeSummary(PROFILE), /Hauler|English|FCE|Spanish/i);
+  assert.ok(PROFILE.sections.projects.items.every((p) => p.status));
+});
+
+test("Every study and series points to an existing article", () => {
+  for (const slugs of Object.values(series)) {
+    assert.equal(new Set(slugs).size, slugs.length);
+    for (const slug of slugs) assert.ok(existsSync(`src/content/blog/${slug}.mdx`), slug);
+  }
+  for (const slug of Object.keys(studies))
+    assert.ok(Object.values(series).flat().includes(slug), slug);
+});
+
+test("Published covers and article cross-links resolve locally", () => {
+  const dir = "src/content/blog/";
+  for (const filename of readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
+    const source = readFileSync(dir + filename, "utf8");
+    const cover = source.match(/^image: (\/\S+)$/m)?.[1];
+    if (cover) assert.ok(existsSync(`public${cover}`), cover);
+    for (const [, slug] of source.matchAll(/\]\(\/blog\/([a-z0-9-]+)[)#]/g))
+      assert.ok(existsSync(`${dir + slug}.mdx`), `${filename} → ${slug}`);
+  }
+});
+
+test("Skill groups preserve each skill once and link to published examples", () => {
+  const groups = groupSkills(PROFILE);
+  assert.equal(groups[0].key, "AI");
+  const expected = PROFILE.sections.techStack.items.map(({ key }) => key).sort();
+  const actual = groups.flatMap(({ items }) => items.map(({ key }) => key)).sort();
+  assert.deepEqual(actual, expected);
+  assert.equal(new Set(actual).size, actual.length);
+  for (const { article, items } of groups) {
+    assert.ok(existsSync(`src/content/blog/${article}.mdx`), article);
+    for (const item of items) assert.equal(new URL(item.href).protocol, "https:");
+  }
+});
+
+test("Career highlights appear in the shared summary without unpublished projects", () => {
+  const summary = resumeSummary(PROFILE);
+  assert.match(summary, /OfficePuzzle/);
+  assert.match(summary, /PressJet/);
+  assert.match(summary, /2018/);
+  assert.doesNotMatch(summary, /Hauler Network|FCE English/);
+});
+
+test("Published projects appear before prototypes and Sonner SSR uses the canonical package snapshot", () => {
+  const projects = PROFILE.sections.projects.items;
+  const firstPrototype = projects.findIndex((project) => project.status === "In development");
+  assert.ok(firstPrototype >= 0);
+  assert.ok(projects.slice(firstPrototype).every((project) => project.status === "In development"));
+  const sonner = projects.find(({ id }) => id === "sonner-ssr");
+  const pkg = OPEN_SOURCE_PACKAGES.find(({ name }) => name === sonner.id);
+  assert.equal(pkg.version, "2.0.0");
+  assert.equal(sonner.link, pkg.repository);
+  assert.ok(sonner.description.includes(pkg.version));
+  assert.ok(sonner.resources.some(({ href }) => href === pkg.npm));
+  assert.ok(sonner.resources.some(({ href }) => href === pkg.demo));
+  assert.ok(existsSync("public" + sonner.logo));
+});
+
+test("Public contribution data is deduplicated, sorted and validated without invented counts", () => {
+  const days = normalizeContributions([
+    { date: "2026-12-03", count: 9 },
+    { date: "2026-12-01", count: 0 },
+    { date: "2026-12-02", count: 3 },
+    { date: "2026-12-02", count: 5 },
+    { date: "2026-02-30", count: 4 },
+    { date: "2026-12-04", count: -1 },
+    { date: "2026-12-05", count: "2" },
+    null,
+  ]);
+  assert.deepEqual(
+    days.map(({ date, count }) => [date, count]),
+    [
+      ["2026-12-01", 0],
+      ["2026-12-02", 5],
+      ["2026-12-03", 9],
+    ]
+  );
+  assert.equal(days[0].level, 0);
+  assert.ok(days.slice(1).every(({ level }) => level >= 1 && level <= 4));
+  assert.deepEqual(normalizeContributions({}), []);
+});

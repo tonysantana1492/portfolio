@@ -1,17 +1,12 @@
 "use client";
-
-import { useState } from "react";
-
-import { useMotionValueEvent, useScroll } from "motion/react";
-
+import { useEffect, useState } from "react";
 export function SiteHeaderWrapper(props: React.ComponentProps<"header">) {
-  const { scrollY } = useScroll();
-
   const [affix, setAffix] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latestValue) => {
-    setAffix(latestValue >= 8);
-  });
-
+  useEffect(() => {
+    const update = () => setAffix(window.scrollY >= 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return <header data-affix={affix} {...props} />;
 }

@@ -34,6 +34,7 @@ export function About({ profile, index = "01" }: { profile: IProfile; index?: st
             const Icon = FOCUS_ICONS[key];
             return (
               <Link
+                prefetch={false}
                 href={`/blog/${article}`}
                 key={key}
                 className="no-underline! flex flex-col gap-2 rounded-xl bg-surface p-3.5 shadow-[inset_0_0_0_1px] shadow-edge"
@@ -52,6 +53,11 @@ export function About({ profile, index = "01" }: { profile: IProfile; index?: st
         </div>
 
         <PressJetCard />
+        <p className="text-xs leading-5">
+          The invoice figures are medians across 21 warm requests. The lease is a separate HTML
+          test. <a href="/blog/building-a-native-pdf-engine">See the lease results</a> ·{" "}
+          <a href="https://github.com/tonysantana1492/pressjet/tree/main/bench">Benchmark suite</a>
+        </p>
       </Row>
     </>
   );
@@ -72,14 +78,14 @@ function PressJetCard() {
       <span className="flex flex-wrap items-center gap-3.5">
         <Image src="/images/projects/pressjet.svg" alt="" width={44} height={44} unoptimized />
         <span className="flex min-w-50 flex-1 flex-col leading-[1.3]">
-          <span className="font-mono text-[#ff8a6a] text-[11px] uppercase tracking-widest">
+          <span className="font-mono text-[#a93616] text-[11px] uppercase tracking-widest dark:text-[#ff8a6a]">
             {PRESSJET.label}
           </span>
           <span className="bp-card-title font-semibold text-[22px] tracking-[-0.015em]">
             PressJet
           </span>
         </span>
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[#ff8a6a] text-[13px]">
+        <span className="inline-flex items-center gap-1.5 font-semibold text-[#a93616] text-[13px] dark:text-[#ff8a6a]">
           pressjet.dev
           <ArrowUpRightIcon className="bp-arrow size-3.5" />
         </span>

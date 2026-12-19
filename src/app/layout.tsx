@@ -16,11 +16,12 @@ const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_INFO.url}/#org`,
+      "@type": "Person",
+      "@id": `${SITE_INFO.url}/#person`,
       name: SITE_INFO.name,
       url: SITE_INFO.url,
-      logo: `${SITE_INFO.url}${SITE_INFO.icons?.[0]?.src || "/images/logo.svg"}`,
+      jobTitle: PROFILE.jobTitle,
+      image: new URL(PROFILE.avatar, SITE_INFO.url).href,
       sameAs: (PROFILE.sections.socialLinks?.items || []).map((s) => s.href),
     },
     {
@@ -28,19 +29,7 @@ const STRUCTURED_DATA = {
       "@id": `${SITE_INFO.url}/#website`,
       url: SITE_INFO.url,
       name: SITE_INFO.name,
-      publisher: { "@id": `${SITE_INFO.url}/#org` },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: `${SITE_INFO.url}/search?q={search_term_string}`,
-        "query-input": "required name=search_term_string",
-      },
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_INFO.url}/#homepage`,
-      url: SITE_INFO.url,
-      name: SITE_INFO.name,
-      isPartOf: { "@id": `${SITE_INFO.url}/#website` },
+      publisher: { "@id": `${SITE_INFO.url}/#person` },
     },
   ],
 };
@@ -112,7 +101,6 @@ export default async function RootLayout({ children }: React.PropsWithChildren) 
   return (
     <html lang="en" suppressHydrationWarning>
       <meta name="apple-mobile-web-app-title" content={SITE_INFO.name} />
-      <meta name="description" content={SITE_INFO.description} />
 
       <link rel="manifest" href="/manifest.webmanifest" />
 

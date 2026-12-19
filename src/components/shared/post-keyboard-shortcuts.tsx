@@ -4,22 +4,20 @@ import { useEffect } from "react";
 
 import { useRouter } from "next/navigation";
 
-import type { Post } from "@/types/post";
-
 export function PostKeyboardShortcuts({
   basePath,
   previous,
   next,
 }: {
   basePath: string;
-  previous: Post | null;
-  next: Post | null;
+  previous?: string;
+  next?: string;
 }) {
   const router = useRouter();
 
-  const navigate = (post: Post | null) => {
+  const navigate = (post?: string) => {
     if (post) {
-      router.push(`${basePath}/${post.slug}`);
+      router.push(`${basePath}/${post}`);
     }
   };
 
@@ -31,6 +29,16 @@ export function PostKeyboardShortcuts({
     document.addEventListener(
       "keydown",
       (e: KeyboardEvent) => {
+        if (
+          e.defaultPrevented ||
+          e.metaKey ||
+          e.altKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          (e.target instanceof Element &&
+            e.target.closest('[tabindex="0"],dialog,[role="dialog"],[role="menu"]'))
+        )
+          return;
         if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
           if (
             (e.target instanceof HTMLElement && e.target.isContentEditable) ||

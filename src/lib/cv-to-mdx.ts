@@ -1,12 +1,5 @@
-import type {
-  Award,
-  Certification,
-  Experience,
-  IProfile,
-  SocialLink,
-  TechStack,
-} from "@/content/profile";
-import { resumeProjects, resumeSummary } from "@/content/profile";
+import type { Award, Certification, Experience, IProfile, SocialLink } from "@/content/profile";
+import { groupSkills, resumeProjects, resumeSummary } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 import { formatPhoneNumber } from "@/lib/string";
 
@@ -45,18 +38,6 @@ const fmtRange = (start?: string, end?: string) => {
   if (a && !b) return `${a} – Present`;
   return b || "";
 };
-
-function groupTechByCategory(items: TechStack[]) {
-  const map = new Map<string, TechStack[]>();
-  for (const t of items) {
-    for (const c of t.categories ?? ["Other"]) {
-      const arr = map.get(c) ?? [];
-      arr.push(t);
-      map.set(c, arr);
-    }
-  }
-  return map;
-}
 
 const mdxLink = (title: string, href?: string) => (href ? `[${esc(title)}](${href})` : esc(title));
 
@@ -144,17 +125,9 @@ export function cvToMdx(profile: IProfile) {
   if (techSec?.visible && techSec.items?.length) {
     lines.push(`## ${esc(techSec.name || "Tech Stack")}`);
     lines.push("");
-    const grouped = groupTechByCategory(techSec.items);
-    const cats = Array.from(grouped.keys()).sort((a, b) => a.localeCompare(b));
-
-    const catParts: string[] = [];
-
-    for (const cat of cats) {
-      const techs = grouped.get(cat) ?? [];
-      catParts.push(
-        `${esc(cat === "Languages" ? "Programming languages" : cat)}: ${techs.map((tech) => `**${tech.title}**`).join(", ")}`
-      );
-    }
+    const catParts = groupSkills(profile).map(
+      ({ label, items }) => `${esc(label)}: ${items.map((tech) => `**${tech.title}**`).join(", ")}`
+    );
 
     lines.push(catParts.join("\n\n"), "");
   }

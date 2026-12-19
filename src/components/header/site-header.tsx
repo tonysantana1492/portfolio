@@ -11,7 +11,13 @@ import { getAllPosts } from "@/services/blog";
 import { ToggleTheme } from "@/theme/toggle-theme";
 
 export function SiteHeader({ profile }: { profile: IProfile }) {
-  const posts = getAllPosts();
+  const posts = getAllPosts()
+    .filter(({ metadata }) => metadata.category !== "components")
+    .map(({ metadata, slug }) => ({
+      slug,
+      title: metadata.title,
+      tags: metadata.tags ?? [],
+    }));
 
   // Create serializable nav items for client components (exclude icon property)
   const navItems = MAIN_NAV.map(({ title, href }) => ({ title, href }));

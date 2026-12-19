@@ -1,19 +1,17 @@
 import "server-only";
 
-import Image from "next/image";
-
-import { GetInTouchButton, SpotlightBand } from "./hero-client";
+import { DesktopContactCode, SpotlightBand } from "./hero-client";
+import { MailIcon } from "lucide-react";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
 import { Row } from "@/components/shared/blueprint";
-import { VCardQR } from "@/components/shared/v-card-qrcode";
 import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
+import { decodeEmail } from "@/lib/string";
 
 export function ProfileHeader({ profile }: { profile: IProfile }) {
-  const sentences = [...profile.flipSentences, profile.flipSentences[0]];
-
+  const avatarSrcSet = `/images/generated/avatar-160.webp 160w, /images/generated/avatar-320.webp 320w, ${profile.avatar} 400w`;
   return (
     <Row innerClassName="flex max-sm:flex-col">
-      <div className="bp-rise shrink-0 border-edge p-3.5 max-sm:flex max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
+      <div className="shrink-0 self-center border-edge p-3.5 max-sm:flex max-sm:w-full max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
         <div className="relative flex size-44 items-center justify-center">
           <svg viewBox="0 0 176 176" className="absolute inset-0 size-44" aria-hidden="true">
             <circle
@@ -28,27 +26,35 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             />
             <circle cx="88" cy="2" r="3" className="fill-brand" />
           </svg>
-          <Image
+          <link
+            rel="preload"
+            as="image"
+            imageSrcSet={avatarSrcSet}
+            imageSizes="156px"
+            fetchPriority="high"
+          />
+          <img
             className="size-39 select-none rounded-full object-cover shadow-[0_0_0_1px_var(--color-border),0_20px_50px_-20px_var(--color-brand)]"
             alt={`${profile.displayName}'s avatar`}
-            src={profile.avatar}
+            src="/images/generated/avatar-160.webp"
+            srcSet={avatarSrcSet}
+            sizes="156px"
             width={156}
             height={156}
             fetchPriority="high"
-            priority
+            loading="eager"
+            decoding="async"
           />
         </div>
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <SpotlightBand className="flex min-h-26 grow justify-between gap-3 px-4 py-3">
+        <SpotlightBand className="flex min-h-26 grow justify-between gap-3 px-4 py-3 max-sm:min-h-17">
           <div className="flex flex-col justify-between font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
             <span>{profile.address} · 25.76° N, 80.19° W</span>
             <span>Working in technology since {CAREER_START_YEAR}</span>
           </div>
-          <div className="bp-float shrink-0 self-end max-sm:hidden">
-            <VCardQR size={64} />
-          </div>
+          <DesktopContactCode />
         </SpotlightBand>
 
         <div className="border-edge border-t">
@@ -68,19 +74,41 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
           </div>
 
           <div className="flex items-center gap-2 border-edge border-t px-4 py-2 font-mono text-muted-foreground text-sm">
-            <span className="text-brand">&gt;</span>
-            <span className="block h-[1.5em] overflow-hidden leading-[1.5em]">
-              <span className="bp-ticker flex flex-col">
-                {sentences.map((sentence, index) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: the first sentence repeats at the end for a seamless loop.
-                  <span key={index}>{sentence}</span>
-                ))}
-              </span>
+            <span aria-hidden className="text-brand">
+              &gt;
             </span>
-            <span aria-hidden className="bp-caret h-4 w-2 bg-brand" />
+            <span className="text-balance font-medium text-foreground">{profile.jobTitle}</span>
           </div>
+          <p className="px-4 pb-3 text-muted-foreground text-sm leading-6">
+            I build clinical AI tools and{" "}
+            <a
+              className="font-medium text-brand underline underline-offset-4"
+              href="/blog/building-a-native-pdf-engine"
+            >
+              PressJet
+            </a>
+            , a PDF engine in Rust.{" "}
+            <a
+              href="#projects"
+              className="whitespace-nowrap text-brand underline underline-offset-4"
+            >
+              Explore projects ↓
+            </a>
+          </p>
         </div>
       </div>
     </Row>
+  );
+}
+
+function GetInTouchButton({ email }: { email: string }) {
+  return (
+    <a
+      href={`mailto:${decodeEmail(email)}`}
+      className="bp-btn inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 font-medium text-foreground text-sm shadow-[inset_0_0_0_1px] shadow-border"
+    >
+      <MailIcon className="size-4" />
+      Get in touch
+    </a>
   );
 }

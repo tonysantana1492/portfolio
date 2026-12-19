@@ -37,6 +37,7 @@ export function NavItem({
 }) {
   return (
     <Link
+      prefetch={false}
       className={cn(
         "rounded-full px-2.5 py-1.5 font-medium text-muted-foreground text-sm transition-colors duration-300 hover:text-foreground",
         active && "bg-accent text-foreground"

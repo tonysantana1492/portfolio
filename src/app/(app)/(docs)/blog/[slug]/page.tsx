@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 
+import { Study } from "./_components/study";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import { getTableOfContents } from "fumadocs-core/content/toc";
@@ -17,8 +18,10 @@ import { BandSeparator, Eyebrow, Row } from "@/components/shared/blueprint";
 import { MDX } from "@/components/shared/mdx";
 import { PostKeyboardShortcuts } from "@/components/shared/post-keyboard-shortcuts";
 import { ReadingProgress } from "@/components/shared/reading-progress";
+import { ShareMenu } from "@/components/shared/share-menu";
 import { SITE_INFO } from "@/config/site.config";
 import { PROFILE } from "@/content/profile";
+import { series } from "@/content/studies";
 import { getImageAccent } from "@/lib/image-accent";
 import { cn } from "@/lib/utils";
 import { findNeighbour, getAllPosts, getPostBySlug } from "@/services/blog";
@@ -81,7 +84,10 @@ function getPageJsonLd(post: Post): WithContext<PageSchema> {
     "@type": "BlogPosting",
     headline: post.metadata.title,
     description: post.metadata.description,
-    image: post.metadata.image || `/og/simple?title=${encodeURIComponent(post.metadata.title)}`,
+    image: new URL(
+      post.metadata.image || `/og/simple?title=${encodeURIComponent(post.metadata.title)}`,
+      SITE_INFO.url
+    ).href,
     url: `${SITE_INFO.url}${getPostUrl(post)}`,
     datePublished: new Date(post.metadata.createdAt).toISOString(),
     dateModified: new Date(post.metadata.updatedAt).toISOString(),
@@ -89,7 +95,7 @@ function getPageJsonLd(post: Post): WithContext<PageSchema> {
       "@type": "Person",
       name: PROFILE.displayName,
       identifier: PROFILE.username,
-      image: PROFILE.avatar,
+      image: new URL(PROFILE.avatar, SITE_INFO.url).href,
     },
   };
 }
@@ -116,6 +122,12 @@ export default async function Page({
   );
   const { previous: older, next: newer } = findNeighbour(byDate, slug);
   const { title, description, image, imageCaption, tags = [], createdAt } = post.metadata;
+  const collection = Object.entries(series).find(([, slugs]) => slugs.includes(slug));
+  const related = collection
+    ? collection[1].filter((id) => id !== slug).map((id) => byDate.find((p) => p.slug === id))
+    : byDate
+        .filter((p) => p.slug !== slug && p.metadata.tags?.some((tag) => tags.includes(tag)))
+        .slice(-3);
   const accent = image ? await getImageAccent(image) : null;
 
   return (
@@ -127,7 +139,7 @@ export default async function Page({
         {JSON.stringify(getPageJsonLd(post)).replace(/</g, "\\u003c")}
       </Script>
 
-      <PostKeyboardShortcuts basePath="/blog" previous={older} next={newer} />
+      <PostKeyboardShortcuts basePath="/blog" previous={older?.slug} next={newer?.slug} />
       <ReadingProgress />
 
       <Row innerClassName="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
@@ -190,6 +202,11 @@ export default async function Page({
           style={{ animationDelay: "0.12s" }}
         >
           {description}
+          {post.content.includes("Hauler Network") && (
+            <span className="mt-3 block font-medium text-foreground text-sm">
+              Hauler Network is in development. This article describes prototype work.
+            </span>
+          )}
         </p>
 
         <div className="bp-rise flex items-center gap-3 pt-1.5" style={{ animationDelay: "0.18s" }}>
@@ -253,12 +270,31 @@ export default async function Page({
       )}
 
       <Row as="article" innerClassName="px-6 pt-8 pb-10">
+        <Study slug={slug} />
         <div className="post-article prose prose-zinc dark:prose-invert max-w-none">
           <MDX code={post.content} />
         </div>
       </Row>
 
+      {related.length > 0 && !post.content.includes("## More in this series") && (
+        <Row innerClassName="px-6 py-5">
+          <Eyebrow>{collection ? `Series · ${collection[0]}` : "Related articles"}</Eyebrow>
+          {related.map(
+            (item) =>
+              item && (
+                <a
+                  className="block py-2 text-sm hover:underline"
+                  key={item.slug}
+                  href={getPostUrl(item)}
+                >
+                  {item.metadata.title} →
+                </a>
+              )
+          )}
+        </Row>
+      )}
       <Row innerClassName="flex flex-wrap items-center gap-4 bg-surface px-6 py-5">
+        <ShareMenu url={SITE_INFO.url + getPostUrl(post)} />
         <Logo className="size-12" aria-hidden />
         <span className="flex min-w-55 flex-1 flex-col leading-[1.4]">
           <span className="font-semibold">Written by {PROFILE.displayName}</span>

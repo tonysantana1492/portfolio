@@ -41,7 +41,7 @@ export function ShareMenu({ url }: { url: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="secondary" size="icon:sm">
+        <Button aria-label="Share this page" variant="secondary" size="icon:sm">
           <ShareIcon />
         </Button>
       </DropdownMenuTrigger>

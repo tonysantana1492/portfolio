@@ -5,6 +5,21 @@ minimumReleaseAgeExclude:
 onlyBuiltDependencies:
   - "@tailwindcss/oxide"
   - "@vercel/speed-insights"
-  - puppeteer
   - sharp
   - "unrs-resolver"
+# Keep patches aligned with their original major versions.
+overrides:
+  "picomatch@4": "^4.0.4"
+  "path-to-regexp@8": "^8.4.0"
+  "lodash-es@4": "^4.18.0"
+  "lodash@4": "^4.18.0"
+  "js-yaml@3": "^3.15.2"
+  "image-size@2": "^2.0.3"
+  "source-map-js@1": "^1.2.2"
+  "dompurify@3": "^3.5.0"
+  "zod@4": "^4.6.6"
+  "yaml@2": "^2.8.3"
+  "baseline-browser-mapping@2": "^2.11.0"
+  "uuid@11": "^11.1.1"
+  # KaTeX is pre-1.0; verify math and Mermaid rendering across the patched minor.
+  "katex@>=0.11.0 <0.18.2": "^0.18.2"

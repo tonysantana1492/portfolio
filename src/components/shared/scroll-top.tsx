@@ -1,28 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ArrowUpIcon } from "lucide-react";
-import { useMotionValueEvent, useScroll } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function ScrollTop({ className, ...props }: React.ComponentProps<"button">) {
-  const { scrollY } = useScroll();
-
   const [visible, setVisible] = useState(false);
   const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down");
 
-  useMotionValueEvent(scrollY, "change", (latestValue) => {
-    setVisible(latestValue >= 400);
-
-    const prev = scrollY.getPrevious() ?? 0;
-    const diff = latestValue - prev;
-    setScrollDirection(diff > 0 ? "down" : "up");
-  });
-
+  useEffect(() => {
+    let previous = window.scrollY;
+    setVisible(previous >= 400);
+    const update = () => {
+      const y = window.scrollY;
+      setVisible(y >= 400);
+      if (y >= 400) setScrollDirection(y > previous ? "down" : "up");
+      previous = y;
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
     <Button
+      inert={!visible}
       data-visible={visible}
       data-scroll-direction={scrollDirection}
       className={cn(
@@ -33,7 +35,14 @@ export function ScrollTop({ className, ...props }: React.ComponentProps<"button"
       )}
       variant="secondary"
       size="icon"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        })
+      }
       {...props}
     >
       <ArrowUpIcon className="size-5" />

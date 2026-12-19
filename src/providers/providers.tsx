@@ -2,9 +2,7 @@ import "server-only";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { LazyMotion, domMax as loadFeatures } from "motion/react";
 import { ThemeProvider } from "next-themes";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { PWAPrompts } from "@/components/shared/pwa-prompts";
 import { Toaster } from "@/components/ui/sonner";
 import { AppProgressProvider } from "@/providers/app-progress.provider";
@@ -24,11 +22,7 @@ export const Providers = ({ children }: Props) => {
         disableTransitionOnChange
         enableColorScheme
       >
-        <ThemeColorProvider>
-          <LazyMotion features={loadFeatures} strict>
-            <NuqsAdapter>{children}</NuqsAdapter>
-          </LazyMotion>
-        </ThemeColorProvider>
+        <ThemeColorProvider>{children}</ThemeColorProvider>
         <Toaster
           richColors
           visibleToasts={4}
@@ -41,8 +35,12 @@ export const Providers = ({ children }: Props) => {
             },
           }}
         />
-        <SpeedInsights sampleRate={0.5} />
-        <Analytics />
+        {process.env.VERCEL && (
+          <>
+            <SpeedInsights sampleRate={0.5} />
+            <Analytics />
+          </>
+        )}
         <PWAPrompts />
       </ThemeProvider>
     </AppProgressProvider>

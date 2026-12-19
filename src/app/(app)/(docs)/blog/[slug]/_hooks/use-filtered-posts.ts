@@ -8,7 +8,9 @@ const matchesQuery = (post: Post, normalizedQuery: string) => {
   const normalizedDescription = normalize(post.metadata.description);
 
   return (
-    normalizedTitle.includes(normalizedQuery) || normalizedDescription.includes(normalizedQuery)
+    post.metadata.tags?.some((tag) => normalize(tag).includes(normalizedQuery)) ||
+    normalizedTitle.includes(normalizedQuery) ||
+    normalizedDescription.includes(normalizedQuery)
   );
 };
 

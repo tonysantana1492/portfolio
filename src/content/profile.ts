@@ -26,6 +26,7 @@ export type SocialLink = {
 
 export type Project = {
   resumeHighlights?: string[];
+  resources?: { label: string; href: string }[];
   id: string;
   title: string;
   period: {
@@ -36,7 +37,7 @@ export type Project = {
   skills: string[];
   description?: string;
   logo?: string;
-  status?: "coming-soon";
+  status?: "In development" | "Released" | "Live";
   isExpanded?: boolean;
 };
 
@@ -208,6 +209,35 @@ export const CAREER_IMPACT = {
   },
 } as const;
 
+/** Dated source snapshots; live package activity is optional and never substitutes estimates. */
+export const OPEN_SOURCE_PACKAGES = [
+  {
+    name: "sonner-ssr",
+    title: "Sonner SSR",
+    description:
+      "Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter.",
+    version: "2.0.0",
+    date: "2026-12-19",
+    license: "MIT",
+    repository: "https://github.com/tonysantana1492/sonner-ssr",
+    npm: "https://www.npmjs.com/package/sonner-ssr",
+    demo: "https://tonysantana1492.github.io/sonner-ssr/#playground",
+  },
+  {
+    name: "tsscmp-js",
+    title: "tsscmp-js",
+    description:
+      "I packaged double-HMAC string comparison for JavaScript applications. The repository documents the API.",
+    version: "1.0.2",
+    date: "2024-03-23",
+    license: "MIT",
+    repository: "https://github.com/tonysantana1492/tsscmp-js",
+    npm: "https://www.npmjs.com/package/tsscmp-js",
+  },
+] as const;
+
+const SONNER_SSR = OPEN_SOURCE_PACKAGES[0];
+
 export const ENGINEERING_FOCUS = [
   {
     key: "ai",
@@ -229,6 +259,37 @@ export const ENGINEERING_FOCUS = [
   },
 ] as const;
 
+export const SKILL_GROUPS = [
+  { key: "AI", label: "AI & agent systems", article: "switching-ai-providers" },
+  {
+    key: "Languages",
+    label: "Programming languages & runtimes",
+    article: "building-a-native-pdf-engine",
+  },
+  { key: "Architecture", label: "Software architecture", article: "building-hauler-network" },
+  { key: "Backend", label: "Backend", article: "identifier-first-authentication" },
+  { key: "Data", label: "Data", article: "one-credit-ledger-three-payment-providers" },
+  { key: "Cloud & DevOps", label: "Infrastructure & DevOps", article: "monorepo-in-docker" },
+  { key: "Frontend", label: "Frontend", article: "lets0-next-to-tanstack" },
+  { key: "Mobile", label: "Mobile", article: "offline-vehicle-release" },
+  { key: "Testing", label: "Testing & quality", article: "benchmarking-pdf-renderers" },
+] as const;
+
+export function groupSkills(profile: IProfile) {
+  const items = profile.sections.techStack?.items ?? [];
+  return SKILL_GROUPS.map((group) => ({
+    ...group,
+    items: items.filter((item) => {
+      const category = ["graphql", "kafka"].includes(item.key)
+        ? "Architecture"
+        : item.key === "webassembly"
+          ? "Languages"
+          : item.categories[0];
+      return category === group.key;
+    }),
+  })).filter((group) => group.items.length);
+}
+
 export function resumeSummary(profile: IProfile) {
   return (profile.sections.about?.content ?? "").replaceAll("**", "").replace(/\s+/g, " ").trim();
 }
@@ -237,7 +298,7 @@ export function resumeProjects(profile: IProfile) {
   const projects = profile.sections.projects;
   if (!projects?.visible) return [];
   return projects.items.filter(
-    (project) => project.status !== "coming-soon" && project.resumeHighlights?.length
+    (project) => project.status !== "In development" && project.resumeHighlights?.length
   );
 }
 
@@ -274,7 +335,7 @@ export const PROFILE: IProfile = {
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
   website: "https://tonysantana.dev",
   otherWebsites: [],
-  jobTitle: "Senior Software Engineer | Applied AI & Developer Tools",
+  jobTitle: "Senior Software Engineer & Product Builder",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
@@ -342,9 +403,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I’m a **senior software engineer** building clinical software and developer tools.
+      content: `I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}**. I also created **PressJet**, the Rust engine behind my downloadable résumé.`,
+At OfficePuzzle, I designed the shared AI platform architecture and brought it into clinical workflows. At Falabella, I helped reduce deployment time by **${CAREER_IMPACT.deployment.value}**. I also built **PressJet**, the native Rust PDF engine behind this résumé, and **Sonner SSR**, a library for Next.js. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.`,
       items: [],
     },
     techStack: {
@@ -622,6 +683,12 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
         {
           id: "pressjet",
           title: "PressJet",
+          status: "Released",
+          resources: [
+            { label: "Engineering case study →", href: "/blog/building-a-native-pdf-engine" },
+            { label: "Try the editor ↗", href: "https://pressjet.dev/playground/" },
+            { label: "Source & license ↗", href: "https://github.com/tonysantana1492/pressjet" },
+          ],
           resumeHighlights: [
             "Built a Rust engine that turns JSON or HTML into paginated PDFs without Chromium.",
             "Integrated the WebAssembly build into this portfolio, with the same renderer on the server.",
@@ -641,6 +708,53 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
 - **Document workflows.** The engine supports tagged PDFs, PAdES signatures and layout reports that point to the element a developer needs to fix.`,
         },
         {
+          id: SONNER_SSR.name,
+          title: SONNER_SSR.title,
+          status: "Released",
+          period: { start: "02.2025" },
+          link: SONNER_SSR.repository,
+          logo: "/images/projects/sonner-ssr.svg",
+          skills: ["TypeScript", "React", "Next.js", "Server Actions", "Web Crypto", "npm"],
+          resources: [
+            { label: "npm package ↗", href: SONNER_SSR.npm },
+            { label: "Interactive playground ↗", href: SONNER_SSR.demo },
+            {
+              label: "Design & evidence ↗",
+              href: SONNER_SSR.repository + "/blob/main/docs/design.md",
+            },
+          ],
+          resumeHighlights: [
+            "Published v2.0.0 of a TypeScript library for signed flash notifications across Next.js Server Action redirects, with a replaceable client adapter.",
+          ],
+          isExpanded: true,
+          description: `${SONNER_SSR.description} Version ${SONNER_SSR.version} separates server-side transport from the renderer.
+
+- **Security.** Signs short-lived display messages and optionally scopes them to trusted server-side session identifiers. Cookies are not encrypted; only non-sensitive text should be sent.
+- **Architecture.** Separates transport, client and Sonner adapter entry points. Supports the App Router and custom notification UIs.
+- **Developer experience.** Published package, migration guide, documented benchmarks and interactive playground.`,
+        },
+        {
+          id: "tonysantana.dev",
+          title: "tonysantana.dev",
+          status: "Live",
+          period: {
+            start: "01.2025",
+          },
+          link: "https://github.com/tonysantana1492/portfolio",
+          skills: [
+            "Public Source Code",
+            "Next.js 16",
+            "Tailwind CSS v4",
+            "Radix UI",
+            "Motion",
+            "shadcn/ui",
+            "Component Registry",
+            "Vercel",
+          ],
+          isExpanded: true,
+          description: `I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.`,
+        },
+        {
           id: "hauler-network",
           title: "Hauler Network",
           period: {
@@ -648,7 +762,10 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
           },
           link: "/blog/building-hauler-network",
           logo: "/images/projects/hauler-network.webp",
-          status: "coming-soon",
+          status: "In development",
+          resources: [
+            { label: "Offline handover prototype →", href: "/blog/offline-vehicle-release" },
+          ],
           skills: [
             "TypeScript",
             "NestJS",
@@ -667,26 +784,6 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
 
 - I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
 - I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.`,
-        },
-        {
-          id: "tonysantana.dev",
-          title: "tonysantana.dev",
-          period: {
-            start: "01.2025",
-          },
-          link: "https://github.com/tonysantana1492/portfolio",
-          skills: [
-            "Public Source Code",
-            "Next.js 16",
-            "Tailwind CSS v4",
-            "Radix UI",
-            "Motion",
-            "shadcn/ui",
-            "Component Registry",
-            "Vercel",
-          ],
-          isExpanded: true,
-          description: `I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.`,
         },
       ],
     },
@@ -713,10 +810,11 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Built the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing model selection, usage tracking and credits.
-- Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
-- Connected the assistant to clinical data through MCP tools and configurable skills.
-- Worked across web and mobile scheduling features for providers, caregivers and administrators.`,
+              description: `- Designed the shared AI platform architecture for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing provider integration, model selection, usage metering and credit tracking.
+- Designed and implemented the Appointment Note Generator workflow, connecting appointment validation, configurable prompts and clinician review before insertion into the clinical record.
+- Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
+- Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
+- Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.`,
               skills: ["TypeScript", "Nuxt", "Vue.js", "MongoDB", "AWS Bedrock", "MCP", "Docker"],
               isExpanded: true,
             },
@@ -740,7 +838,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               employmentType: "Full-time",
               icon: "code",
               description: `- Improved the CI/CD pipeline with the engineering team, cutting deployment time by ${CAREER_IMPACT.deployment.value}.
-- Worked with product and engineering to identify bottlenecks in Falabella’s SCC platform and implement changes across React and NestJS.`,
+- Partnered with product and engineering teams to prioritize SCC platform performance improvements across the React UI and NestJS services.`,
               skills: [
                 "TypeScript",
                 "React",
@@ -794,7 +892,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               employmentType: "Full-time",
               icon: "business",
               description: `- Virtualized servers with Proxmox to reduce setup time and hardware costs.
-- Integrated a digital signature service with Active Directory so staff could sign documents electronically.`,
+- Connected document signing to Active Directory so staff could sign with their existing identities.`,
               skills: ["Proxmox", "Virtualization", "Active Directory", "Linux", "Networking"],
             },
           ],

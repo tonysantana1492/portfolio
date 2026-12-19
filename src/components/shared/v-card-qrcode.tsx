@@ -30,7 +30,7 @@ export function VCardQR({ size = 220, className }: VCardQRProps) {
 
   const vcfDataHref = useMemo(
     () => `data:text/vcard;charset=utf-8,${encodeURIComponent(vcardString)}`,
-    [vcardString],
+    [vcardString]
   );
 
   // biome-ignore lint/suspicious/noExplicitAny: <explanation >
@@ -48,6 +48,7 @@ export function VCardQR({ size = 220, className }: VCardQRProps) {
       <button
         type="button"
         onClick={() => setIsQRDialogOpen(true)}
+        aria-label="Open contact QR code"
         className="cursor-pointer transition-transform hover:scale-105"
       >
         <div className={className}>

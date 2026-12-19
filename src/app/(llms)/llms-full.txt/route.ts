@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { SITE_INFO } from "@/config/site.config";
-import { PROFILE } from "@/content/profile";
+import { groupSkills, PROFILE } from "@/content/profile";
 import { getLLMText } from "@/lib/get-llm-text";
 import { getAllPosts } from "@/services/blog";
 
@@ -24,7 +24,12 @@ ${PROFILE.sections.socialLinks?.items.map((item) => `- [${item.title}](${item.hr
 
 ### Tech Stack
 
-${PROFILE.sections.techStack?.items.map((item) => `- [${item.title}](${item.href})`).join("\n")}\n`;
+${groupSkills(PROFILE)
+  .map(
+    ({ label, items }) =>
+      `#### ${label}\n\n${items.map((item) => `- [${item.title}](${item.href})`).join("\n")}`
+  )
+  .join("\n\n")}\n`;
 
 const experienceText = `## Experience
 
@@ -50,23 +55,16 @@ ${PROFILE.sections.projects?.items
   .map((item) => {
     const skills = `\n\nSkills: ${item.skills.join(", ")}`;
     const description = item.description ? `\n\n${item.description.trim()}` : "";
-    return `### ${item.title}\n\nProject URL: ${item.link}${skills}${description}`;
+    const resources = item.resources?.length
+      ? "\n\n" +
+        item.resources
+          .map(({ label, href }) => `- [${label}](${new URL(href, PROFILE.website).href})`)
+          .join("\n")
+      : "";
+    return `### ${item.title}\n\nStatus: ${item.status} · Project URL: ${new URL(item.link, PROFILE.website).href}${skills}${description}${resources}`;
   })
   .join("\n\n")}
 `;
-
-const awardsText = `## Awards
-
-${PROFILE.sections.awards?.items
-  .map((item) => `### ${item.prize} | ${item.title}\n\n${item.description}`)
-  .join("\n\n")}
-`;
-
-const certificationsText = `## Certifications
-
-${PROFILE.sections.certifications?.items
-  .map((item) => `- [${item.title}](${item.credentialURL})`)
-  .join("\n")}`;
 
 async function getBlogContent() {
   const text = await Promise.all(
@@ -74,7 +72,7 @@ async function getBlogContent() {
       async (item) =>
         `---\ntitle: "${item.metadata.title}"\ndescription: "${
           item.metadata.description
-        }"\nlast_updated: "${dayjs(item.metadata.updatedAt).format(
+        }"\nlast_updated: "${dayjs(item.metadata.updatedAt || item.metadata.createdAt).format(
           "MMMM D, YYYY"
         )}"\nsource: "${SITE_INFO.url}/blog/${item.slug}"\n---\n\n${await getLLMText(item)}`
     )
@@ -83,21 +81,12 @@ async function getBlogContent() {
 }
 
 async function getContent() {
-  return `<SYSTEM>This document contains comprehensive information about ${
-    PROFILE.displayName
-  }'s professional profile, portfolio, and blog content. It includes personal details, work experience, projects, achievements, certifications, and all published blog posts. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${
-    PROFILE.displayName
-  }'s background, skills, and expertise as a Design Engineer.</SYSTEM>
-
-# ${PROFILE.website}
-
-> A minimal portfolio, component registry, and blog to showcase my work.
+  return `# ${PROFILE.displayName} · ${PROFILE.jobTitle}
 
 ${aboutText}
 ${experienceText}
 ${projectsText}
-${awardsText}
-${certificationsText}
+
 
 ## Blog
 

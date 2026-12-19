@@ -7,6 +7,8 @@ import {
   CAREER_START_YEAR,
   ENGINEERING_FOCUS,
   FEATURED_ARTICLES,
+  groupSkills,
+  OPEN_SOURCE_PACKAGES,
   PROFILE,
 } from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
@@ -211,17 +213,12 @@ for (const project of sections.projects.items) {
     "",
     linkedImage(asset(project.logo ?? "/images/logo.svg"), project.title, project.link, 44),
     "",
-    `*${period(project.period)}${project.status === "coming-soon" ? " · Coming soon" : ""}*`,
+    `*${period(project.period)}${project.status ? " · " + project.status : ""}*`,
     "",
     project.description ?? "",
     "",
     ...(project.id === "pressjet"
       ? [
-          link(
-            "Read the case study and reproduce the benchmark",
-            "/blog/building-a-native-pdf-engine"
-          ),
-          "",
           "<details><summary>PressJet benchmarks and capabilities</summary>",
           "",
           PRESSJET.description,
@@ -234,11 +231,26 @@ for (const project of sections.projects.items) {
           "",
         ]
       : []),
+    ...(project.resources?.length
+      ? [
+          project.resources
+            .map(({ label, href }) => link(label.replace(/ [↗→]$/, ""), href))
+            .join(" · "),
+          "",
+        ]
+      : []),
     project.skills.map((skill) => "`" + skill + "`").join(" "),
     ""
   );
 }
 
+lines.push("## Open source", "");
+for (const pkg of OPEN_SOURCE_PACKAGES) {
+  lines.push(
+    `- **${link(pkg.title, pkg.repository)}** · ${link("npm", pkg.npm)} · ${pkg.license} · v${pkg.version} (${pkg.date}): ${pkg.description}`
+  );
+}
+lines.push("", "");
 lines.push("## Experience", "");
 for (const company of sections.experiences.items) {
   lines.push(`### ${company.companyName}`, "");
@@ -288,20 +300,39 @@ for (const school of sections.educations.items) {
   lines.push("");
 }
 lines.push("<details>", "<summary>Technical skills from the résumé</summary>", "");
-const groups = new Map();
-for (const tech of sections.techStack.items) {
-  const category = tech.categories[0] ?? "Other";
-  if (!groups.has(category)) groups.set(category, []);
-  groups.get(category).push(tech);
-}
 lines.push("| Area | Technologies |", "| --- | --- |");
-for (const [category, technologies] of groups) {
+for (const { label: category, items: technologies } of groupSkills(PROFILE)) {
   lines.push(
     `| ${category} | ${technologies.map((tech) => techIcon(tech) + link(tech.title, tech.href)).join(" · ")} |`
   );
 }
 
-lines.push("", "</details>", "");
+lines.push("", "</details>", "", "## Development", "");
+lines.push(
+  "<details>",
+  "<summary>Local setup and quality checks</summary>",
+  "",
+  "Prerequisites: Node.js 24 and pnpm 10. No private credentials are needed to build the portfolio or generate the résumé.",
+  "",
+  "```sh",
+  "pnpm install --frozen-lockfile",
+  "pnpm dev",
+  "```",
+  "",
+  "Open [localhost:3000](http://localhost:3000).",
+  "",
+  "```sh",
+  "pnpm check          # Lint, TypeScript, tests and README synchronization",
+  "pnpm build          # Production build",
+  "pnpm start          # Serve the production build",
+  "```",
+  "",
+  "- [Content and résumé maintenance](docs/readme-sync.md)",
+  "- [Engineering checks and architecture](docs/engineering-review.md)",
+  "",
+  "</details>",
+  ""
+);
 
 lines.push(
   "---",

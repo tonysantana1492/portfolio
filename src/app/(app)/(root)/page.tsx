@@ -34,8 +34,11 @@ function getPageJsonLd(): WithContext<ProfilePage> {
     mainEntity: {
       "@type": "Person",
       name: PROFILE.displayName,
+      "@id": `${SITE_INFO.url}/#person`,
+      jobTitle: PROFILE.jobTitle,
+      url: SITE_INFO.url,
       identifier: PROFILE.username,
-      image: PROFILE.avatar,
+      image: new URL(PROFILE.avatar, SITE_INFO.url).href,
     },
   };
 }
@@ -46,6 +49,16 @@ export default function Page() {
     <>
       <Script type="application/ld+json">
         {JSON.stringify(getPageJsonLd()).replace(/</g, "\\u003c")}
+      </Script>
+      <Script id="pressjet-schema" type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "PressJet",
+          applicationCategory: "DeveloperApplication",
+          url: "https://pressjet.dev/",
+          author: { "@id": `${SITE_INFO.url}/#person` },
+        })}
       </Script>
       <ProfileHeader profile={profile} />
       <Stats profile={profile} />

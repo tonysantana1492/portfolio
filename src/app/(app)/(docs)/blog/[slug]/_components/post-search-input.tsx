@@ -25,7 +25,6 @@ export function PostSearchInput() {
         trackEvent({
           name: "blog_search",
           properties: {
-            query: query,
             query_length: query.length,
           },
         });
@@ -42,7 +41,8 @@ export function PostSearchInput() {
       </InputGroupAddon>
 
       <InputGroupInput
-        placeholder="Search Blog"
+        aria-label="Search articles by title, description or tag"
+        placeholder="Search articles and tags"
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);
