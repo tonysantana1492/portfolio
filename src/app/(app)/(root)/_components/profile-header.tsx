@@ -11,7 +11,7 @@ import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
 export function ProfileHeader({ profile }: { profile: IProfile }) {
   return (
     <Row innerClassName="flex max-sm:flex-col">
-      <div className="bp-rise shrink-0 border-edge p-3.5 max-sm:flex max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
+      <div className="shrink-0 self-center border-edge p-3.5 max-sm:flex max-sm:w-full max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
         <div className="relative flex size-44 items-center justify-center">
           <svg viewBox="0 0 176 176" className="absolute inset-0 size-44" aria-hidden="true">
             <circle
@@ -39,7 +39,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <SpotlightBand className="flex min-h-26 grow justify-between gap-3 px-4 py-3">
+        <SpotlightBand className="flex min-h-26 grow justify-between gap-3 px-4 py-3 max-sm:min-h-17">
           <div className="flex flex-col justify-between font-mono text-[11px] text-muted-foreground uppercase tracking-[0.08em]">
             <span>{profile.address} · 25.76° N, 80.19° W</span>
             <span>Working in technology since {CAREER_START_YEAR}</span>
@@ -69,7 +69,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             <span aria-hidden className="text-brand">
               &gt;
             </span>
-            <span className="font-medium text-foreground">{profile.jobTitle}</span>
+            <span className="text-balance font-medium text-foreground">{profile.jobTitle}</span>
           </div>
           <p className="px-4 pb-3 text-muted-foreground text-sm leading-6">
             I build clinical AI tools and{" "}
@@ -80,7 +80,10 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
               PressJet
             </a>
             , a PDF engine in Rust.{" "}
-            <a href="#projects" className="whitespace-nowrap text-brand hover:underline">
+            <a
+              href="#projects"
+              className="whitespace-nowrap text-brand underline underline-offset-4"
+            >
               Explore projects ↓
             </a>
           </p>

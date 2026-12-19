@@ -1,13 +1,15 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { resolve } from "node:path";
-import puppeteer from "puppeteer-core";
 import sharp from "sharp";
 
 const modules = process.argv[2] || "node_modules";
+const puppeteer = createRequire(resolve(modules, "review.cjs"))("puppeteer-core");
 const root = "http://localhost:3000";
 const routes = ["/", "/resume/tony-santana", "/blog", "/blog/building-a-native-pdf-engine"];
 const failures = [];
+const candidate = process.env.REVIEW_VERSION === "candidate";
 const evidence = [];
 mkdirSync("review", { recursive: true });
 const browser = await puppeteer.launch({
@@ -28,9 +30,13 @@ try {
     await page.addScriptTag({ path: resolve(modules, "axe-core/axe.min.js") });
     for (const theme of ["dark", "light"]) {
       await page.evaluate((t) => {
-        document.documentElement.classList.remove("light", "dark");
-        document.documentElement.classList.add(t);
+        if (!document.documentElement.classList.contains(t)) {
+          Array.from(document.querySelectorAll("header button"))
+            .find((button) => button.textContent.includes("Toggle Theme"))
+            .click();
+        }
       }, theme);
+      await page.waitForFunction((t) => document.documentElement.classList.contains(t), {}, theme);
       for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
         await page.setViewport({ width, height: width < 768 ? 844 : 1000 });
         await page.evaluate(async () => {
@@ -80,6 +86,8 @@ try {
             v.nodes.map((n) => [n.html.slice(0, 100), n.failureSummary?.slice(0, 180)]),
           ])
         );
+        if (candidate && issues.length)
+          failures.push([route, theme, width, issues.map((v) => v[0])]);
         evidence.push({ route, theme, width, issues });
         console.log(
           "AXE",
@@ -93,6 +101,18 @@ try {
     await page.keyboard.press("Tab");
     if (!(await page.evaluate(() => document.activeElement !== document.body)))
       failures.push(`focus ${route}`);
+    if (candidate && i === 2) {
+      await page.click("fieldset button:nth-of-type(2)");
+      await page.waitForFunction(
+        () => document.querySelector("fieldset [aria-live]")?.textContent === "7 posts"
+      );
+      await page.type("input[placeholder='Search articles and tags']", "WebAssembly", {
+        delay: 100,
+      });
+      await page.waitForFunction(
+        () => document.querySelector("fieldset [aria-live]")?.textContent === "1 post"
+      );
+    }
     if (i === 0) {
       const links = await page.$$eval("a[href]", (els) => [
         ...new Set(els.filter((a) => a.origin === location.origin).map((a) => a.pathname)),
@@ -101,6 +121,36 @@ try {
         const response = await fetch(root + path);
         if (response.status >= 400) failures.push(path);
         await response.body?.cancel();
+      }
+      if (candidate) {
+        await page.keyboard.press("/");
+        await page.waitForSelector("[cmdk-input]", { visible: true });
+        await page.keyboard.press("Escape");
+        await page.waitForSelector("[cmdk-input]", { hidden: true });
+        const session = await page.createCDPSession();
+        await session.send("Browser.setDownloadBehavior", {
+          behavior: "allow",
+          downloadPath: resolve("review"),
+        });
+        let fallback = false;
+        page.on("request", (request) => {
+          if (request.url().includes("/api/export/pdf")) fallback = true;
+        });
+        await page.evaluate(() =>
+          Array.from(document.querySelectorAll("button"))
+            .find((button) => button.textContent.includes("Download Resume"))
+            .click()
+        );
+        const path = "review/Tony Santana.pdf";
+        for (let tick = 0; tick < 100 && !existsSync(path); tick++)
+          await new Promise((done) => setTimeout(done, 200));
+        if (fallback || !existsSync(path)) failures.push("PressJet browser export");
+        else {
+          const output = execFileSync("pdftotext", ["-raw", path, "-"], { encoding: "utf8" });
+          if (!output.includes("PressJet") || /Hauler Network|FCE English/.test(output))
+            failures.push("browser résumé content");
+          console.log("PRESSJET browser PDF", output.split("\f").length - 1, "pages");
+        }
       }
     }
   }

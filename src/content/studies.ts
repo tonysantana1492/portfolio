@@ -36,7 +36,7 @@ export const studies: Record<string, Study> = {
   "building-a-native-pdf-engine": {
     name: "PressJet · document infrastructure",
     problem:
-      "Would a legal team get the same clause on page 31 after moving a lease off Chromium? My first attempt added eight pages.",
+      "Would each clause stay on the same page after moving a lease off Chromium? My first attempt added eight pages.",
     steps: ["JSON or print HTML", "Measure boxes & text", "Choose page breaks", "Write PDF bytes"],
     choice:
       "I kept one layout engine in Rust so I could compile it for the server and for browser previews with WebAssembly. That costs a first-load download and limits CSS support. For arbitrary websites I’d still print with a browser.",

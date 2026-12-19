@@ -2,7 +2,7 @@ import "server-only";
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { LazyMotion, domMax as loadFeatures } from "motion/react";
+import { LazyMotion, domAnimation as loadFeatures } from "motion/react";
 import { ThemeProvider } from "next-themes";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { PWAPrompts } from "@/components/shared/pwa-prompts";

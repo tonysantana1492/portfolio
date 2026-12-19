@@ -23,6 +23,7 @@ export function ScrollTop({ className, ...props }: React.ComponentProps<"button"
 
   return (
     <Button
+      inert={!visible}
       data-visible={visible}
       data-scroll-direction={scrollDirection}
       className={cn(
@@ -33,7 +34,14 @@ export function ScrollTop({ className, ...props }: React.ComponentProps<"button"
       )}
       variant="secondary"
       size="icon"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "instant"
+            : "smooth",
+        })
+      }
       {...props}
     >
       <ArrowUpIcon className="size-5" />

@@ -84,7 +84,10 @@ function getPageJsonLd(post: Post): WithContext<PageSchema> {
     "@type": "BlogPosting",
     headline: post.metadata.title,
     description: post.metadata.description,
-    image: post.metadata.image || `/og/simple?title=${encodeURIComponent(post.metadata.title)}`,
+    image: new URL(
+      post.metadata.image || `/og/simple?title=${encodeURIComponent(post.metadata.title)}`,
+      SITE_INFO.url
+    ).href,
     url: `${SITE_INFO.url}${getPostUrl(post)}`,
     datePublished: new Date(post.metadata.createdAt).toISOString(),
     dateModified: new Date(post.metadata.updatedAt).toISOString(),
@@ -92,7 +95,7 @@ function getPageJsonLd(post: Post): WithContext<PageSchema> {
       "@type": "Person",
       name: PROFILE.displayName,
       identifier: PROFILE.username,
-      image: PROFILE.avatar,
+      image: new URL(PROFILE.avatar, SITE_INFO.url).href,
     },
   };
 }
@@ -136,7 +139,7 @@ export default async function Page({
         {JSON.stringify(getPageJsonLd(post)).replace(/</g, "\\u003c")}
       </Script>
 
-      <PostKeyboardShortcuts basePath="/blog" previous={older} next={newer} />
+      <PostKeyboardShortcuts basePath="/blog" previous={older?.slug} next={newer?.slug} />
       <ReadingProgress />
 
       <Row innerClassName="flex flex-wrap items-center justify-between gap-2 px-3 py-2">
@@ -199,6 +202,11 @@ export default async function Page({
           style={{ animationDelay: "0.12s" }}
         >
           {description}
+          {post.content.includes("Hauler Network") && (
+            <span className="mt-3 block font-medium text-foreground text-sm">
+              Hauler Network is in development. This article describes prototype work.
+            </span>
+          )}
         </p>
 
         <div className="bp-rise flex items-center gap-3 pt-1.5" style={{ animationDelay: "0.18s" }}>

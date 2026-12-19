@@ -15,7 +15,9 @@ export function Overview({ profile }: { profile: IProfile }) {
 
   return (
     <Row innerClassName="grid grid-cols-1 sm:grid-cols-2">
-      <h2 className="sr-only">Overview</h2>
+      <h2 id="social-links" className="sr-only">
+        Overview
+      </h2>
 
       <JobItem
         key={lastCompany.companyName}

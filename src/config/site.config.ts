@@ -157,12 +157,14 @@ const sections = Object.entries(PROFILE.sections).map(([_key, section]) => secti
 
 const PORTFOLIO_LINKS_FROM_SECTIONS: CommandLinkItem[] = sections.map((section) => ({
   title: section.name,
-  href: `/#${section.id}`,
+  href:
+    section.id === "tech-stack" ? `/resume/${PROFILE.resume.slug}#tech-stack` : `/#${section.id}`,
   icon: getIcon(section.icon),
 }));
 
 export const PORTFOLIO_LINKS: CommandLinkItem[] = [
   ...PORTFOLIO_LINKS_FROM_SECTIONS,
+  { title: "Open source", href: "/#open-source" },
   {
     title: "Download vCard",
     href: "/vcard",
