@@ -4,7 +4,7 @@ function Table({ className, ...props }: React.ComponentProps<"table">) {
   return (
     <div
       data-slot="table-container"
-      className="not-prose my-6 w-full overflow-y-auto rounded-lg border"
+      role="region" aria-label="Scrollable data table" tabIndex={0} className="not-prose my-6 w-full overflow-y-auto rounded-lg border"
     >
       <table
         data-slot="table"

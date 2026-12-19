@@ -5,7 +5,7 @@ import Script from "next/script";
 
 import dayjs from "dayjs";
 import { ArrowLeftIcon } from "lucide-react";
-import type { BlogPosting as PageSchema, WithContext } from "schema-dts";
+import type { ProfilePage as PageSchema, WithContext } from "schema-dts";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
 import { ResumeContacts } from "@/app/(app)/(docs)/resume/[slug]/_components/resume-contacts";
 import { Educations } from "@/app/(app)/(root)/_components/educations";
@@ -80,18 +80,18 @@ export async function generateMetadata({
 function getPageJsonLd(cv: Cv): WithContext<PageSchema> {
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
+    "@type": "ProfilePage",
     headline: cv.metadata.title,
     description: cv.metadata.description,
     image: cv.metadata.image || `/og/simple?title=${encodeURIComponent(cv.metadata.title)}`,
     url: `${SITE_INFO.url}${getCvUrl(cv)}`,
     datePublished: dayjs(cv.metadata.createdAt).toISOString(),
     dateModified: dayjs(cv.metadata.updatedAt).toISOString(),
-    author: {
+    mainEntity: {
       "@type": "Person",
       name: PROFILE.displayName,
       identifier: PROFILE.username,
-      image: PROFILE.avatar,
+      image: new URL(PROFILE.avatar, SITE_INFO.url).href,
     },
   };
 }

@@ -41,8 +41,12 @@ export const Providers = ({ children }: Props) => {
             },
           }}
         />
-        <SpeedInsights sampleRate={0.5} />
-        <Analytics />
+        {process.env.VERCEL && (
+          <>
+            <SpeedInsights sampleRate={0.5} />
+            <Analytics />
+          </>
+        )}
         <PWAPrompts />
       </ThemeProvider>
     </AppProgressProvider>

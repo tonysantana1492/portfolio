@@ -11,14 +11,15 @@ import { getAllPosts } from "@/services/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Notes from building PressJet, Hauler Network and AI features in real products.",
+  description:
+    "Field notes on PDF engines, AI systems and building mobile software that works offline.",
   alternates: {
     canonical: `${SITE_INFO.url}/blog`,
   },
 };
 
 export default function Page() {
-  const allPosts = getAllPosts();
+  const allPosts = getAllPosts().map(({ slug, metadata }) => ({ slug, metadata, content: "" }));
 
   return (
     <>

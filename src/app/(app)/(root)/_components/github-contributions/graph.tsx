@@ -1,22 +1,19 @@
+import { DeferredCalendar } from "./deferred";
 import { LoaderIcon } from "lucide-react";
-import { GraphChildren } from "@/app/(app)/(root)/_components/github-contributions/graph-children";
-import { type Activity, ContributionGraph } from "@/components/shared/contribution-graph";
+import type { Activity } from "@/components/shared/contribution-graph";
 import { getGitHubContributions } from "@/content/github-contributions";
 
 export async function GitHubContributionGraph() {
-  const contributions = calibrateLevels(await getGitHubContributions());
+  const data = await getGitHubContributions().catch(() => []);
+  if (!data.length)
+    return (
+      <a className="block p-4 underline" href="https://github.com/tonysantana1492">
+        View activity on GitHub ↗
+      </a>
+    );
+  const contributions = calibrateLevels(data);
 
-  return (
-    <ContributionGraph
-      className="mx-auto py-1"
-      data={contributions}
-      blockSize={10}
-      blockMargin={3}
-      blockRadius={3}
-    >
-      <GraphChildren />
-    </ContributionGraph>
-  );
+  return <DeferredCalendar data={contributions} />;
 }
 
 export function GitHubContributionFallback() {

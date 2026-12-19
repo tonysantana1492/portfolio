@@ -9,8 +9,6 @@ import { VCardQR } from "@/components/shared/v-card-qrcode";
 import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
 
 export function ProfileHeader({ profile }: { profile: IProfile }) {
-  const sentences = [...profile.flipSentences, profile.flipSentences[0]];
-
   return (
     <Row innerClassName="flex max-sm:flex-col">
       <div className="bp-rise shrink-0 border-edge p-3.5 max-sm:flex max-sm:justify-center max-sm:border-b max-sm:py-6 sm:border-r">
@@ -68,17 +66,24 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
           </div>
 
           <div className="flex items-center gap-2 border-edge border-t px-4 py-2 font-mono text-muted-foreground text-sm">
-            <span className="text-brand">&gt;</span>
-            <span className="block h-[1.5em] overflow-hidden leading-[1.5em]">
-              <span className="bp-ticker flex flex-col">
-                {sentences.map((sentence, index) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: the first sentence repeats at the end for a seamless loop.
-                  <span key={index}>{sentence}</span>
-                ))}
-              </span>
+            <span aria-hidden className="text-brand">
+              &gt;
             </span>
-            <span aria-hidden className="bp-caret h-4 w-2 bg-brand" />
+            <span className="font-medium text-foreground">{profile.jobTitle}</span>
           </div>
+          <p className="px-4 pb-3 text-muted-foreground text-sm leading-6">
+            I build clinical AI tools and{" "}
+            <a
+              className="font-medium text-brand underline underline-offset-4"
+              href="/blog/building-a-native-pdf-engine"
+            >
+              PressJet
+            </a>
+            , a PDF engine in Rust.{" "}
+            <a href="#projects" className="whitespace-nowrap text-brand hover:underline">
+              Explore projects ↓
+            </a>
+          </p>
         </div>
       </div>
     </Row>

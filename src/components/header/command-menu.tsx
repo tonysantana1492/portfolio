@@ -105,6 +105,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
           "max-sm:w-8 max-sm:justify-center max-sm:px-0",
           "shadow-[inset_0_0_0_1px] shadow-edge"
         )}
+        aria-label="Search site"
         onClick={() => setOpen(true)}
       >
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" aria-hidden="true">

@@ -211,7 +211,7 @@ for (const project of sections.projects.items) {
     "",
     linkedImage(asset(project.logo ?? "/images/logo.svg"), project.title, project.link, 44),
     "",
-    `*${period(project.period)}${project.status === "coming-soon" ? " · Coming soon" : ""}*`,
+    `*${period(project.period)}${project.status ? " · " + project.status : ""}*`,
     "",
     project.description ?? "",
     "",

@@ -30,10 +30,10 @@ export function ProjectItem({ project, index }: { project: Project; index: numbe
             <span className="flex flex-wrap items-center gap-3">
               <ProjectLogo project={project} />
               <span className="bp-card-title font-semibold text-xl leading-7">{project.title}</span>
-              {project.status === "coming-soon" && (
+              {project.status && (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_oklab,#fb923c_14%,var(--color-background))] px-2.5 py-0.5 font-medium font-mono text-[#ea580c] text-[11px] uppercase tracking-[0.06em] dark:text-[#fdba74]">
                   <span className="size-1.5 rounded-full bg-[#fb923c]" />
-                  Coming soon
+                  {project.status}
                 </span>
               )}
             </span>
@@ -70,6 +70,19 @@ export function ProjectItem({ project, index }: { project: Project; index: numbe
           )}
         </span>
       </a>
+      {["pressjet", "hauler-network"].includes(project.id) && (
+        <div className="mx-auto flex flex-wrap gap-x-5 border-edge border-x px-4 pb-3 font-mono text-brand text-xs sm:pl-20 md:max-w-3xl [&_a:hover]:underline [&_a]:py-2">
+          {project.id === "pressjet" ? (
+            <>
+              <a href="/blog/building-a-native-pdf-engine">Engineering case study →</a>
+              <a href="https://pressjet.dev/playground/">Try the editor ↗</a>
+              <a href="https://github.com/tonysantana1492/pressjet">Source &amp; license ↗</a>
+            </>
+          ) : (
+            <a href="/blog/offline-vehicle-release">Offline handover prototype →</a>
+          )}
+        </div>
+      )}
     </div>
   );
 }

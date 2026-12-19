@@ -3,6 +3,18 @@ import type { IProfile, TechStack as TechStackItem } from "@/content/profile";
 import { TECH_ICONS } from "@/content/tech-icons";
 import { cn } from "@/lib/utils";
 
+const applications: Record<string, [string, string]> = {
+  Languages: ["Languages & runtimes", "building-a-native-pdf-engine"],
+  Frontend: ["Frontend", "lets0-next-to-tanstack"],
+  Backend: ["Backend", "identifier-first-authentication"],
+  Data: ["Data", "one-credit-ledger-three-payment-providers"],
+  Mobile: ["Mobile", "offline-vehicle-release"],
+  "Cloud & DevOps": ["Infrastructure & DevOps", "monorepo-in-docker"],
+  AI: ["AI & agent systems", "switching-ai-providers"],
+  Testing: ["Core engineering", "benchmarking-pdf-renderers"],
+  Architecture: ["Software architecture", "building-hauler-network"],
+};
+
 /** `compact` is the résumé version: no marquee, no counts, smaller tiles. */
 export function TeckStack({
   profile,
@@ -18,7 +30,11 @@ export function TeckStack({
 
   const groups = new Map<string, TechStackItem[]>();
   for (const item of items) {
-    const group = item.categories[0] ?? "Other";
+    const group = ["graphql", "kafka"].includes(item.key)
+      ? "Architecture"
+      : item.key === "webassembly"
+        ? "Languages"
+        : (item.categories[0] ?? "Other");
     groups.set(group, [...(groups.get(group) ?? []), item]);
   }
 
@@ -39,7 +55,6 @@ export function TeckStack({
           <div className="bp-marquee flex w-max gap-7 pl-7" aria-hidden>
             {[...items, ...items].map((tech, index) => (
               <span
-                // biome-ignore lint/suspicious/noArrayIndexKey: the list is repeated once for a seamless loop.
                 key={`${tech.key}-${index}`}
                 className="inline-flex items-center gap-2 whitespace-nowrap font-medium text-foreground/85 text-sm"
               >
@@ -60,8 +75,16 @@ export function TeckStack({
             )}
           >
             <span className="font-medium font-mono text-foreground/90 text-xs uppercase tracking-[0.08em]">
-              {group}
+              {applications[group]?.[0] ?? group}
             </span>
+            {applications[group] && (
+              <a
+                href={`/blog/${applications[group][1]}`}
+                className="py-1 text-brand text-xs underline underline-offset-4"
+              >
+                Read example →
+              </a>
+            )}
             {!compact && (
               <span className="font-mono text-[11px] text-muted-foreground">
                 {groupItems.length} {groupItems.length === 1 ? "tool" : "tools"}

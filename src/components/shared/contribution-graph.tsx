@@ -348,7 +348,13 @@ export const ContributionGraphCalendar = ({
   const monthLabels = useMemo(() => getMonthLabels(weeks, labels.months), [weeks, labels.months]);
 
   return (
-    <div className={cn("max-w-full overflow-x-auto overflow-y-hidden", className)} {...props}>
+    <section
+      aria-label="GitHub contributions by date"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: overflow scrolls with arrow keys.
+      tabIndex={0}
+      className={cn("max-w-full overflow-x-auto overflow-y-hidden", className)}
+      {...props}
+    >
       <svg
         className="block overflow-visible"
         height={height}
@@ -383,7 +389,7 @@ export const ContributionGraphCalendar = ({
           })
         )}
       </svg>
-    </div>
+    </section>
   );
 };
 

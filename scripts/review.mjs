@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import puppeteer from "puppeteer-core";
+import sharp from "sharp";
 
 const modules = process.argv[2] || "node_modules";
 const root = "http://localhost:3000";
@@ -22,7 +23,7 @@ try {
   for (const [i, route] of routes.entries()) {
     await page.setViewport({ width: 1440, height: 1000 });
     const res = await page.goto(root + route, { waitUntil: "networkidle2" });
-    if (!res.ok()) failures.push(route + " " + res.status());
+    if (!res.ok() && res.status() !== 304) failures.push(`${route} ${res.status()}`);
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.addScriptTag({ path: resolve(modules, "axe-core/axe.min.js") });
     for (const theme of ["dark", "light"]) {
@@ -44,6 +45,24 @@ try {
           quality: 84,
           fullPage: true,
         });
+        if (
+          (i === 0 && theme === "light") ||
+          (i === 3 && theme === "dark") ||
+          (i === 2 && theme === "light" && width === 390)
+        ) {
+          const shot = await sharp(`review/${i}-${theme}-${width}.jpg`)
+            .extract({
+              left: 0,
+              top: i === 3 ? 660 : 0,
+              width,
+              height: width === 390 ? 1250 : 1150,
+            })
+            .resize(width === 390 ? 310 : 780)
+            .jpeg({ quality: 60 })
+            .toBuffer();
+          for (const chunk of shot.toString("base64").match(/.{1,640}/g))
+            console.log(`PREVIEW${i}${width}`, chunk);
+        }
         const issues = await page.evaluate(async () =>
           (
             await window.axe.run({
@@ -58,7 +77,7 @@ try {
             v.nodes.length,
             v.nodes[0].target,
             v.nodes[0].failureSummary,
-            v.nodes.map(n=>[n.html.slice(0,100),n.failureSummary?.slice(0,180)]),
+            v.nodes.map((n) => [n.html.slice(0, 100), n.failureSummary?.slice(0, 180)]),
           ])
         );
         evidence.push({ route, theme, width, issues });
@@ -73,7 +92,7 @@ try {
     }
     await page.keyboard.press("Tab");
     if (!(await page.evaluate(() => document.activeElement !== document.body)))
-      failures.push("focus " + route);
+      failures.push(`focus ${route}`);
     if (i === 0) {
       const links = await page.$$eval("a[href]", (els) => [
         ...new Set(els.filter((a) => a.origin === location.origin).map((a) => a.pathname)),
@@ -89,7 +108,7 @@ try {
   await browser.close();
 }
 writeFileSync("review/axe.json", JSON.stringify(evidence, null, 2));
-const pdf = await fetch(root + "/api/export/pdf?slug=tony-santana");
+const pdf = await fetch(`${root}/api/export/pdf?slug=tony-santana`);
 if (pdf.ok) {
   writeFileSync("review/resume.pdf", new Uint8Array(await pdf.arrayBuffer()));
   const text = execFileSync("pdftotext", ["-raw", "review/resume.pdf", "-"], { encoding: "utf8" });
@@ -99,20 +118,20 @@ if (pdf.ok) {
     )
   )
     failures.push("PDF reading order");
-} else failures.push("PDF " + pdf.status);
+} else failures.push(`PDF ${pdf.status}`);
 console.log("CHECKS", JSON.stringify(failures).slice(0, 900));
 for (const mode of ["mobile", "desktop"]) {
-  const path = "review/" + mode + ".json";
+  const path = `review/${mode}.json`;
   execFileSync(
     process.execPath,
     [
       resolve(modules, "lighthouse/cli/index.js"),
-      root + "/",
+      `${root}/`,
       "--quiet",
       "--chrome-flags=--headless --no-sandbox",
       "--only-categories=performance,accessibility,best-practices,seo",
       "--output=json",
-      "--output-path=" + path,
+      `--output-path=${path}`,
       ...(mode === "desktop" ? ["--preset=desktop"] : []),
     ],
     { stdio: "inherit" }
@@ -128,6 +147,13 @@ for (const mode of ["mobile", "desktop"]) {
     "total-byte-weight",
   ])
     metrics[k] = audits[k].numericValue;
+  for (const key of [
+    "errors-in-console",
+    "largest-contentful-paint-element",
+    "label-content-name-mismatch",
+    "bootup-time",
+  ])
+    console.log("DETAIL", key, JSON.stringify(audits[key]?.details?.items)?.slice(0, 500));
   console.log("LIGHTHOUSE", mode, JSON.stringify(metrics));
   console.log(
     "FAILED AUDITS",

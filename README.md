@@ -6,7 +6,7 @@
 
 # Tony Santana
 
-**Senior Software Engineer | Applied AI & Developer Tools**
+**Senior Software Engineer & Product Builder**
 
 Miami, USA | In technology since 2016
 
@@ -18,7 +18,7 @@ Miami, USA | In technology since 2016
 
 ## Summary
 
-I’m a **senior software engineer** building clinical software and developer tools.
+I started out running servers in 2016. In 2018 I moved into software engineering. Today I build **AI tools for clinicians** and **infrastructure for developers**.
 
 At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **70%**. I also created **PressJet**, the Rust engine behind my downloadable résumé.
 
@@ -30,7 +30,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
 
 <a href="https://pressjet.dev/"><img src="public/images/projects/pressjet.svg" alt="PressJet" width="44" /></a>
 
-*11.2026 – Present*
+*11.2026 – Present · Released*
 
 I built PressJet to generate invoices, leases and reports without Chromium. Download my résumé to try it. The same Rust engine runs in the browser through WebAssembly and on the server.
 
@@ -59,7 +59,7 @@ I built PressJet to turn JSON or print HTML into PDFs without running Chromium. 
 
 <a href="https://tonysantana.dev/blog/building-hauler-network"><img src="public/images/projects/hauler-network.webp" alt="Hauler Network" width="44" /></a>
 
-*08.2026 – Present · Coming soon*
+*08.2026 – Present · In development*
 
 Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
 
@@ -72,7 +72,7 @@ Hauler Network is under development. I’m designing a workflow for vehicle carr
 
 <a href="https://github.com/tonysantana1492/portfolio"><img src="public/images/logo.svg" alt="tonysantana.dev" width="44" /></a>
 
-*01.2025 – Present*
+*01.2025 – Present · Live*
 
 I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.
 
@@ -89,7 +89,7 @@ I use this site to share engineering decisions, publish reusable components and 
 - Built the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, centralizing model selection, usage tracking and credits.
 - Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
 - Connected the assistant to clinical data through MCP tools and configurable skills.
-- Worked across web and mobile scheduling features for providers, caregivers and administrators.
+- Built scheduling features across web and mobile for providers, caregivers and administrators.
 
 ### Falabella
 
@@ -98,7 +98,7 @@ I use this site to share engineering decisions, publish reusable components and 
 **Senior Software Engineer** · 11.2023 – 08.2024
 
 - Improved the CI/CD pipeline with the engineering team, cutting deployment time by 70%.
-- Worked with product and engineering to identify bottlenecks in Falabella’s SCC platform and implement changes across React and NestJS.
+- Traced bottlenecks in the SCC platform with product and engineering teams, then changed both the React UI and NestJS services.
 
 ### Cuban Air Navigation Company
 
@@ -111,7 +111,7 @@ I use this site to share engineering decisions, publish reusable components and 
 **Network Administrator** · 09.2016 – 04.2018
 
 - Virtualized servers with Proxmox to reduce setup time and hardware costs.
-- Integrated a digital signature service with Active Directory so staff could sign documents electronically.
+- Connected document signing to Active Directory so staff could sign with their existing identities.
 
 
 ## Writing

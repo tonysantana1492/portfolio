@@ -41,6 +41,7 @@ jobs:
       - name: Browser, PDF and Lighthouse checks
         run: |
           mkdir review
+          curl -LsS --max-time 10 -o /dev/null -w "Experiment HTTP %{http_code}\n" https://living-miami.vercel.app/ || true
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           cp "$RUNNER_TEMP/review.mjs" scripts/review.mjs
           npm install --prefix "$RUNNER_TEMP/audit" --no-audit --no-fund --ignore-scripts lighthouse@12.8.2 axe-core@4.11.0

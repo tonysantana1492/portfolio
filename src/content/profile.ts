@@ -36,7 +36,7 @@ export type Project = {
   skills: string[];
   description?: string;
   logo?: string;
-  status?: "coming-soon";
+  status?: "In development" | "Released" | "Live";
   isExpanded?: boolean;
 };
 
@@ -237,7 +237,7 @@ export function resumeProjects(profile: IProfile) {
   const projects = profile.sections.projects;
   if (!projects?.visible) return [];
   return projects.items.filter(
-    (project) => project.status !== "coming-soon" && project.resumeHighlights?.length
+    (project) => project.status !== "In development" && project.resumeHighlights?.length
   );
 }
 
@@ -274,7 +274,7 @@ export const PROFILE: IProfile = {
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
   website: "https://tonysantana.dev",
   otherWebsites: [],
-  jobTitle: "Senior Software Engineer | Applied AI & Developer Tools",
+  jobTitle: "Senior Software Engineer & Product Builder",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
@@ -342,7 +342,7 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I’m a **senior software engineer** building clinical software and developer tools.
+      content: `I started out running servers in 2016. In 2018 I moved into software engineering. Today I build **AI tools for clinicians** and **infrastructure for developers**.
 
 At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}**. I also created **PressJet**, the Rust engine behind my downloadable résumé.`,
       items: [],
@@ -622,6 +622,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
         {
           id: "pressjet",
           title: "PressJet",
+          status: "Released",
           resumeHighlights: [
             "Built a Rust engine that turns JSON or HTML into paginated PDFs without Chromium.",
             "Integrated the WebAssembly build into this portfolio, with the same renderer on the server.",
@@ -648,7 +649,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
           },
           link: "/blog/building-hauler-network",
           logo: "/images/projects/hauler-network.webp",
-          status: "coming-soon",
+          status: "In development",
           skills: [
             "TypeScript",
             "NestJS",
@@ -671,6 +672,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
         {
           id: "tonysantana.dev",
           title: "tonysantana.dev",
+          status: "Live",
           period: {
             start: "01.2025",
           },
@@ -716,7 +718,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               description: `- Built the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing model selection, usage tracking and credits.
 - Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
 - Connected the assistant to clinical data through MCP tools and configurable skills.
-- Worked across web and mobile scheduling features for providers, caregivers and administrators.`,
+- Built scheduling features across web and mobile for providers, caregivers and administrators.`,
               skills: ["TypeScript", "Nuxt", "Vue.js", "MongoDB", "AWS Bedrock", "MCP", "Docker"],
               isExpanded: true,
             },
@@ -740,7 +742,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               employmentType: "Full-time",
               icon: "code",
               description: `- Improved the CI/CD pipeline with the engineering team, cutting deployment time by ${CAREER_IMPACT.deployment.value}.
-- Worked with product and engineering to identify bottlenecks in Falabella’s SCC platform and implement changes across React and NestJS.`,
+- Traced bottlenecks in the SCC platform with product and engineering teams, then changed both the React UI and NestJS services.`,
               skills: [
                 "TypeScript",
                 "React",
@@ -794,7 +796,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               employmentType: "Full-time",
               icon: "business",
               description: `- Virtualized servers with Proxmox to reduce setup time and hardware costs.
-- Integrated a digital signature service with Active Directory so staff could sign documents electronically.`,
+- Connected document signing to Active Directory so staff could sign with their existing identities.`,
               skills: ["Proxmox", "Virtualization", "Active Directory", "Linux", "Networking"],
             },
           ],
