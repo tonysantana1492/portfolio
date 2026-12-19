@@ -6,7 +6,13 @@ ${PROFILE.sections.projects?.items
   .map((item) => {
     const skills = `\n\nSkills: ${item.skills.join(", ")}`;
     const description = item.description ? `\n\n${item.description.trim()}` : "";
-    return `## ${item.title}\n\nStatus: ${item.status} · Project URL: ${new URL(item.link, PROFILE.website).href}${skills}${description}`;
+    const resources = item.resources?.length
+      ? "\n\n" +
+        item.resources
+          .map(({ label, href }) => `- [${label}](${new URL(href, PROFILE.website).href})`)
+          .join("\n")
+      : "";
+    return `## ${item.title}\n\nStatus: ${item.status} · Project URL: ${new URL(item.link, PROFILE.website).href}${skills}${description}${resources}`;
   })
   .join("\n\n")}
 `;

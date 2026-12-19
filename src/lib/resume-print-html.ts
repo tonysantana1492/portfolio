@@ -111,7 +111,7 @@ ${skills ? `<p class="tools"><strong>Tools:</strong> ${skills}</p>` : ""}
 <h1>${escapeHtml(profile.displayName)}</h1>
 <p class="role">${escapeHtml(profile.jobTitle)}</p>
 <p>${contacts.join(" · ")}</p>
-<p>${escapeHtml(email)} · ${link(profile.website, profile.website.replace(/^https?:\/\//, ""))}</p>
+<p>${escapeHtml(email)} · ${link(profile.website, profile.website.replace(/^https?:\/\//, ""))} · ${escapeHtml(profile.address)}</p>
 </header>
 <section><h2>Summary</h2><p>${escapeHtml(resumeSummary(profile))}</p></section>
 <section><h2>Experience</h2>${jobs.join("")}</section>

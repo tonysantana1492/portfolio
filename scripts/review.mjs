@@ -18,6 +18,10 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
+  let activityRequests = 0;
+  page.on("request", (request) => {
+    if (request.url() === root + "/api/activity") activityRequests++;
+  });
   page.on("pageerror", (e) => {
     if (failures.length < 5) console.log("PAGE ERROR", (e.stack ?? e.message).slice(0, 900));
     failures.push(e.message);
@@ -52,6 +56,8 @@ try {
       throw error;
     }
     if (!res.ok() && res.status() !== 304) failures.push(`${route} ${res.status()}`);
+    if (candidate && i === 0 && activityRequests !== 0)
+      failures.push("Optional activity requested before viewing the section");
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.addScriptTag({ path: resolve(modules, "axe-core/axe.min.js") });
     for (const theme of ["dark", "light"]) {
@@ -188,7 +194,11 @@ try {
         if (fallback || !existsSync(path)) failures.push("PressJet browser export");
         else {
           const output = execFileSync("pdftotext", ["-raw", path, "-"], { encoding: "utf8" });
-          if (!output.includes("PressJet") || /Hauler Network|FCE English/.test(output))
+          if (
+            !output.includes("PressJet") ||
+            !output.includes("Sonner SSR") ||
+            /Hauler Network|FCE English/.test(output)
+          )
             failures.push("browser résumé content");
           console.log("PRESSJET browser PDF", output.split("\f").length - 1, "pages");
         }
@@ -222,14 +232,50 @@ try {
           else
             console.log("PRESSJET data saver text matched", readFileSync(smallPdf).length, "bytes");
         }
+        // Live, nonessential activity should load on scroll, not compete with the hero.
+        await page.$eval("#open-source", (section) => section.scrollIntoView());
+        await page.waitForFunction(
+          () =>
+            performance
+              .getEntriesByType("resource")
+              .some((entry) => entry.name.endsWith("/api/activity")),
+          { timeout: 15000 }
+        );
+        console.log("DEFERRED activity requested after scrolling", activityRequests);
+        await page.evaluate(() => window.scrollTo(0, 0));
       }
     }
+  }
+  if (candidate) {
+    // Exercise an actual published Mermaid flowchart after the dependency upgrade.
+    await page.setViewport({ width: 390, height: 844 });
+    await page.goto(root + "/blog/switching-ai-providers", { waitUntil: "load", timeout: 60000 });
+    await page.waitForSelector('figure [aria-label="Diagram"] svg', { timeout: 30000 });
+    await page.screenshot({ path: "review/mermaid-mobile.jpg", quality: 84, fullPage: true });
+    await page.setViewport({ width: 1440, height: 1000 });
+    await page.waitForSelector('figure [aria-label="Diagram"] svg', { timeout: 30000 });
+    console.log("MERMAID published diagram rendered on mobile and desktop");
   }
 } finally {
   await browser.close();
 }
 writeFileSync("review/axe.json", JSON.stringify(evidence, null, 2));
 if (candidate) {
+  const activity = await fetch(root + "/api/activity", { signal: AbortSignal.timeout(15000) });
+  const data = await activity.json();
+  if (
+    !activity.ok ||
+    !activity.headers.get("cache-control")?.includes("s-maxage") ||
+    !Array.isArray(data.contributions) ||
+    !Array.isArray(data.packages?.["sonner-ssr"])
+  )
+    failures.push("Public activity response");
+  const rootRequire = createRequire(resolve("package.json"));
+  const katex = createRequire(rootRequire.resolve("rehype-katex"))("katex");
+  const math = katex.renderToString("x^2 + y^2", { throwOnError: true });
+  if (!math.includes('class="katex"') || !math.includes("<math"))
+    failures.push("KaTeX smoke check");
+  else console.log("KATEX math output preserved");
   for (const [url, expectedStatus] of [
     ["/api/export/pdf", 400],
     ["/api/export/pdf?slug=unknown", 404],
@@ -245,6 +291,8 @@ if (candidate) {
     ["/llms.txt", "markdown", "/resume/tony-santana.mdx"],
     ["/resume/tony-santana.mdx", "markdown", "AI & agent systems"],
     ["/about.md", "markdown", "AI & agent systems"],
+    ["/projects.md", "markdown", "Sonner SSR"],
+    ["/resume/tony-santana.mdx", "markdown", "Sonner SSR"],
   ]) {
     const response = await fetch(root + url);
     if (

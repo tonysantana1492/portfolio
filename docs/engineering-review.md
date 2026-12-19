@@ -24,11 +24,15 @@ not arbitrary user-provided HTML, and does not cache generated documents.
 | `pnpm build` | Verify the production build and static rendering |
 | `pnpm audit --prod` | Inspect known production dependency advisories |
 
+The **Dependency security** workflow reports all production advisories and blocks high or critical findings.
+
 The **Portfolio review** workflow builds the PR candidate and its base independently.
 It checks four representative routes in both themes at seven viewport sizes; runs
 axe at mobile and desktop widths; exercises article search, theme switching, keyboard
 navigation and résumé downloads; compares extracted browser and server PDF text; and
-records Lighthouse reports, screenshots, advisories and PDFs as workflow artifacts.
+records Lighthouse reports, screenshots, advisories and PDFs as workflow artifacts. The candidate also exercises deferred public activity and real Mermaid and KaTeX rendering.
+
+Live public GitHub and npm data is fetched only as the visitor approaches the open-source section; the initial page retains checked-in project and package descriptions. The same-origin endpoint uses an allowlisted package catalog, timeouts and shared caching. When external services fail, the source links and dated snapshots remain useful.
 
 Automated checks are not a substitute for manual accessibility work, security review,
 target-device performance testing or a specific employer's ATS. Lighthouse scores

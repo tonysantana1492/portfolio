@@ -20,7 +20,7 @@ Miami, USA | In technology since 2016
 
 I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-I designed and built the shared AI platform at OfficePuzzle, helped reduce deployment time by **70%** at Falabella, and created **PressJet**, a native Rust PDF engine that powers this portfolio’s résumé export. My earlier work in infrastructure informs how I approach reliability, performance and architecture.
+At OfficePuzzle, I designed the shared AI platform architecture and brought it into clinical workflows. At Falabella, I helped reduce deployment time by **70%**. I also built **PressJet**, the native Rust PDF engine behind this résumé, and **Sonner SSR**, a library for Next.js. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.
 
 **70%** less deployment time at Falabella &nbsp; | &nbsp; **3** AI providers integrated at OfficePuzzle
 
@@ -38,8 +38,6 @@ I built PressJet to generate invoices, leases and reports without Chromium. Down
 - **Performance.** On a 47-page synthetic HTML lease, PressJet used 22.4 MiB versus 569.2 MiB for Gotenberg (median peak memory across seven runs per engine). Both outputs matched in page count and normalized text.
 - **Document workflows.** The engine supports tagged PDFs, PAdES signatures and layout reports that point to the element a developer needs to fix.
 
-[Read the case study and reproduce the benchmark](https://tonysantana.dev/blog/building-a-native-pdf-engine)
-
 <details><summary>PressJet benchmarks and capabilities</summary>
 
 I built PressJet to turn JSON or print HTML into PDFs without running Chromium. The same Rust engine powers a web service and the résumé download on this site. When you download my résumé, WebAssembly lays out the pages and writes the PDF in your browser.
@@ -53,7 +51,35 @@ I built PressJet to turn JSON or print HTML into PDFs without running Chromium. 
 
 </details>
 
+[Engineering case study](https://tonysantana.dev/blog/building-a-native-pdf-engine) · [Try the editor](https://pressjet.dev/playground/) · [Source & license](https://github.com/tonysantana1492/pressjet)
+
 `Rust` `WebAssembly` `PDF` `PAdES` `MCP` `OpenAPI` `Docker` `Helm`
+
+### [Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)
+
+<a href="https://github.com/tonysantana1492/sonner-ssr"><img src="public/images/projects/sonner-ssr.svg" alt="Sonner SSR" width="44" /></a>
+
+*02.2025 – Present · Released*
+
+Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter. Version 2.0.0 separates server-side transport from the renderer.
+
+- **Security.** Signs short-lived display messages and optionally scopes them to trusted server-side session identifiers. Cookies are not encrypted; only non-sensitive text should be sent.
+- **Architecture.** Separates transport, client and Sonner adapter entry points. Supports the App Router and custom notification UIs.
+- **Developer experience.** Published package, migration guide, documented benchmarks and interactive playground.
+
+[npm package](https://www.npmjs.com/package/sonner-ssr) · [Interactive playground](https://tonysantana1492.github.io/sonner-ssr/#playground) · [Design & evidence](https://github.com/tonysantana1492/sonner-ssr/blob/main/docs/design.md)
+
+`TypeScript` `React` `Next.js` `Server Actions` `Web Crypto` `npm`
+
+### [tonysantana.dev](https://github.com/tonysantana1492/portfolio)
+
+<a href="https://github.com/tonysantana1492/portfolio"><img src="public/images/logo.svg" alt="tonysantana.dev" width="44" /></a>
+
+*01.2025 – Present · Live*
+
+I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.
+
+`Public Source Code` `Next.js 16` `Tailwind CSS v4` `Radix UI` `Motion` `shadcn/ui` `Component Registry` `Vercel`
 
 ### [Hauler Network](https://tonysantana.dev/blog/building-hauler-network)
 
@@ -66,17 +92,15 @@ Hauler Network is under development. I’m designing a workflow for vehicle carr
 - I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
 - I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.
 
+[Offline handover prototype](https://tonysantana.dev/blog/offline-vehicle-release)
+
 `TypeScript` `NestJS` `MongoDB` `Expo` `React Native` `Astro` `OpenAI` `AWS Bedrock` `LangGraph` `Stripe` `AWS`
 
-### [tonysantana.dev](https://github.com/tonysantana1492/portfolio)
+## Open source
 
-<a href="https://github.com/tonysantana1492/portfolio"><img src="public/images/logo.svg" alt="tonysantana.dev" width="44" /></a>
+- **[Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)** · [npm](https://www.npmjs.com/package/sonner-ssr) · MIT · v2.0.0 (2026-12-19): Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter.
+- **[tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)** · [npm](https://www.npmjs.com/package/tsscmp-js) · MIT · v1.0.2 (2024-03-23): I packaged double-HMAC string comparison for JavaScript applications. The repository documents the API.
 
-*01.2025 – Present · Live*
-
-I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.
-
-`Public Source Code` `Next.js 16` `Tailwind CSS v4` `Radix UI` `Motion` `shadcn/ui` `Component Registry` `Vercel`
 
 ## Experience
 
@@ -86,11 +110,11 @@ I use this site to share engineering decisions, publish reusable components and 
 
 **Senior Software Engineer** · 09.2024 – Present
 
-- Designed and built the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, with a provider abstraction, model selection, usage metering and credit tracking.
-- Built the Appointment Note Generator with appointment data validation, configurable prompts and clinician review before adding a draft to the clinical record.
+- Designed the shared AI platform architecture for OpenAI, Anthropic, and AWS Bedrock, centralizing provider integration, model selection, usage metering and credit tracking.
+- Designed and implemented the Appointment Note Generator workflow, connecting appointment validation, configurable prompts and clinician review before insertion into the clinical record.
 - Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
-- Evaluated note generation across models using repeatable scenarios to guide model selection and workflow improvements.
-- Developed scheduling features across web and mobile and contributed to modernizing clinical template workflows.
+- Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
+- Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.
 
 ### Falabella
 

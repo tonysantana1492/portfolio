@@ -28,12 +28,12 @@ import {
   PORTFOLIO_LINKS,
   SOCIAL_LINK_ITEMS,
 } from "@/config/site.config";
-import type { Post } from "@/types/post";
+import type { SearchPost } from "@/types/post";
 export default function SearchDialog({
   posts,
   setOpen,
 }: {
-  posts: Post[];
+  posts: SearchPost[];
   setOpen: (open: boolean) => void;
 }) {
   const router = useRouter();
@@ -61,9 +61,7 @@ export default function SearchDialog({
 
   const { blogLinks } = useMemo(
     () => ({
-      blogLinks: posts
-        .filter((post) => post.metadata?.category !== "components")
-        .map(postToCommandLinkItem),
+      blogLinks: posts.map(postToCommandLinkItem),
     }),
     [posts]
   );
@@ -237,12 +235,10 @@ function CommandMenuFooter() {
   );
 }
 
-function postToCommandLinkItem(post: Post): CommandLinkItem {
-  const isComponent = post.metadata?.category === "components";
-
+function postToCommandLinkItem(post: SearchPost): CommandLinkItem {
   return {
-    title: post.metadata.title,
-    href: isComponent ? `/components/${post.slug}` : `/blog/${post.slug}`,
-    keywords: post.metadata.tags,
+    title: post.title,
+    href: `/blog/${post.slug}`,
+    keywords: post.tags,
   };
 }

@@ -45,3 +45,6 @@ export type Post = {
   /** MDX content body without frontmatter. */
   content: string;
 };
+
+/** Send only the search index, not full post metadata or article bodies, to the header. */
+export type SearchPost = { slug: string; title: string; tags: string[] };

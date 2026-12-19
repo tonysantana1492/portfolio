@@ -26,6 +26,7 @@ export type SocialLink = {
 
 export type Project = {
   resumeHighlights?: string[];
+  resources?: { label: string; href: string }[];
   id: string;
   title: string;
   period: {
@@ -208,6 +209,35 @@ export const CAREER_IMPACT = {
   },
 } as const;
 
+/** Dated source snapshots; live package activity is optional and never substitutes estimates. */
+export const OPEN_SOURCE_PACKAGES = [
+  {
+    name: "sonner-ssr",
+    title: "Sonner SSR",
+    description:
+      "Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter.",
+    version: "2.0.0",
+    date: "2026-12-19",
+    license: "MIT",
+    repository: "https://github.com/tonysantana1492/sonner-ssr",
+    npm: "https://www.npmjs.com/package/sonner-ssr",
+    demo: "https://tonysantana1492.github.io/sonner-ssr/#playground",
+  },
+  {
+    name: "tsscmp-js",
+    title: "tsscmp-js",
+    description:
+      "I packaged double-HMAC string comparison for JavaScript applications. The repository documents the API.",
+    version: "1.0.2",
+    date: "2024-03-23",
+    license: "MIT",
+    repository: "https://github.com/tonysantana1492/tsscmp-js",
+    npm: "https://www.npmjs.com/package/tsscmp-js",
+  },
+] as const;
+
+const SONNER_SSR = OPEN_SOURCE_PACKAGES[0];
+
 export const ENGINEERING_FOCUS = [
   {
     key: "ai",
@@ -375,7 +405,7 @@ export const PROFILE: IProfile = {
       separateLinks: false,
       content: `I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-I designed and built the shared AI platform at OfficePuzzle, helped reduce deployment time by **${CAREER_IMPACT.deployment.value}** at Falabella, and created **PressJet**, a native Rust PDF engine that powers this portfolio’s résumé export. My earlier work in infrastructure informs how I approach reliability, performance and architecture.`,
+At OfficePuzzle, I designed the shared AI platform architecture and brought it into clinical workflows. At Falabella, I helped reduce deployment time by **${CAREER_IMPACT.deployment.value}**. I also built **PressJet**, the native Rust PDF engine behind this résumé, and **Sonner SSR**, a library for Next.js. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.`,
       items: [],
     },
     techStack: {
@@ -654,6 +684,11 @@ I designed and built the shared AI platform at OfficePuzzle, helped reduce deplo
           id: "pressjet",
           title: "PressJet",
           status: "Released",
+          resources: [
+            { label: "Engineering case study →", href: "/blog/building-a-native-pdf-engine" },
+            { label: "Try the editor ↗", href: "https://pressjet.dev/playground/" },
+            { label: "Source & license ↗", href: "https://github.com/tonysantana1492/pressjet" },
+          ],
           resumeHighlights: [
             "Built a Rust engine that turns JSON or HTML into paginated PDFs without Chromium.",
             "Integrated the WebAssembly build into this portfolio, with the same renderer on the server.",
@@ -673,32 +708,30 @@ I designed and built the shared AI platform at OfficePuzzle, helped reduce deplo
 - **Document workflows.** The engine supports tagged PDFs, PAdES signatures and layout reports that point to the element a developer needs to fix.`,
         },
         {
-          id: "hauler-network",
-          title: "Hauler Network",
-          period: {
-            start: "08.2026",
-          },
-          link: "/blog/building-hauler-network",
-          logo: "/images/projects/hauler-network.webp",
-          status: "In development",
-          skills: [
-            "TypeScript",
-            "NestJS",
-            "MongoDB",
-            "Expo",
-            "React Native",
-            "Astro",
-            "OpenAI",
-            "AWS Bedrock",
-            "LangGraph",
-            "Stripe",
-            "AWS",
+          id: SONNER_SSR.name,
+          title: SONNER_SSR.title,
+          status: "Released",
+          period: { start: "02.2025" },
+          link: SONNER_SSR.repository,
+          logo: "/images/projects/sonner-ssr.svg",
+          skills: ["TypeScript", "React", "Next.js", "Server Actions", "Web Crypto", "npm"],
+          resources: [
+            { label: "npm package ↗", href: SONNER_SSR.npm },
+            { label: "Interactive playground ↗", href: SONNER_SSR.demo },
+            {
+              label: "Design & evidence ↗",
+              href: SONNER_SSR.repository + "/blob/main/docs/design.md",
+            },
+          ],
+          resumeHighlights: [
+            "Published v2.0.0 of a TypeScript library for signed flash notifications across Next.js Server Action redirects, with a replaceable client adapter.",
           ],
           isExpanded: true,
-          description: `Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
+          description: `${SONNER_SSR.description} Version ${SONNER_SSR.version} separates server-side transport from the renderer.
 
-- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
-- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.`,
+- **Security.** Signs short-lived display messages and optionally scopes them to trusted server-side session identifiers. Cookies are not encrypted; only non-sensitive text should be sent.
+- **Architecture.** Separates transport, client and Sonner adapter entry points. Supports the App Router and custom notification UIs.
+- **Developer experience.** Published package, migration guide, documented benchmarks and interactive playground.`,
         },
         {
           id: "tonysantana.dev",
@@ -720,6 +753,37 @@ I designed and built the shared AI platform at OfficePuzzle, helped reduce deplo
           ],
           isExpanded: true,
           description: `I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.`,
+        },
+        {
+          id: "hauler-network",
+          title: "Hauler Network",
+          period: {
+            start: "08.2026",
+          },
+          link: "/blog/building-hauler-network",
+          logo: "/images/projects/hauler-network.webp",
+          status: "In development",
+          resources: [
+            { label: "Offline handover prototype →", href: "/blog/offline-vehicle-release" },
+          ],
+          skills: [
+            "TypeScript",
+            "NestJS",
+            "MongoDB",
+            "Expo",
+            "React Native",
+            "Astro",
+            "OpenAI",
+            "AWS Bedrock",
+            "LangGraph",
+            "Stripe",
+            "AWS",
+          ],
+          isExpanded: true,
+          description: `Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
+
+- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
+- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.`,
         },
       ],
     },
@@ -746,11 +810,11 @@ I designed and built the shared AI platform at OfficePuzzle, helped reduce deplo
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Designed and built the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, with a provider abstraction, model selection, usage metering and credit tracking.
-- Built the Appointment Note Generator with appointment data validation, configurable prompts and clinician review before adding a draft to the clinical record.
+              description: `- Designed the shared AI platform architecture for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing provider integration, model selection, usage metering and credit tracking.
+- Designed and implemented the Appointment Note Generator workflow, connecting appointment validation, configurable prompts and clinician review before insertion into the clinical record.
 - Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
-- Evaluated note generation across models using repeatable scenarios to guide model selection and workflow improvements.
-- Developed scheduling features across web and mobile and contributed to modernizing clinical template workflows.`,
+- Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
+- Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.`,
               skills: ["TypeScript", "Nuxt", "Vue.js", "MongoDB", "AWS Bedrock", "MCP", "Docker"],
               isExpanded: true,
             },

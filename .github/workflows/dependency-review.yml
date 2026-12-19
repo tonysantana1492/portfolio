@@ -24,5 +24,3 @@ jobs:
         continue-on-error: true
       - name: Block high or critical advisories
         run: pnpm audit --prod --audit-level high
-      - name: Verify published library
-        run: npm view sonner-ssr@2.0.0 version

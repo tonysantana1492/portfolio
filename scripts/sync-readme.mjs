@@ -8,6 +8,7 @@ import {
   ENGINEERING_FOCUS,
   FEATURED_ARTICLES,
   groupSkills,
+  OPEN_SOURCE_PACKAGES,
   PROFILE,
 } from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
@@ -218,11 +219,6 @@ for (const project of sections.projects.items) {
     "",
     ...(project.id === "pressjet"
       ? [
-          link(
-            "Read the case study and reproduce the benchmark",
-            "/blog/building-a-native-pdf-engine"
-          ),
-          "",
           "<details><summary>PressJet benchmarks and capabilities</summary>",
           "",
           PRESSJET.description,
@@ -235,11 +231,26 @@ for (const project of sections.projects.items) {
           "",
         ]
       : []),
+    ...(project.resources?.length
+      ? [
+          project.resources
+            .map(({ label, href }) => link(label.replace(/ [↗→]$/, ""), href))
+            .join(" · "),
+          "",
+        ]
+      : []),
     project.skills.map((skill) => "`" + skill + "`").join(" "),
     ""
   );
 }
 
+lines.push("## Open source", "");
+for (const pkg of OPEN_SOURCE_PACKAGES) {
+  lines.push(
+    `- **${link(pkg.title, pkg.repository)}** · ${link("npm", pkg.npm)} · ${pkg.license} · v${pkg.version} (${pkg.date}): ${pkg.description}`
+  );
+}
+lines.push("", "");
 lines.push("## Experience", "");
 for (const company of sections.experiences.items) {
   lines.push(`### ${company.companyName}`, "");

@@ -6,10 +6,10 @@ import dynamic from "next/dynamic";
 import { CommandMenuKbd } from "./command-menu-kbd";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { Post } from "@/types/post";
+import type { SearchPost } from "@/types/post";
 
 const SearchDialog = dynamic(() => import("./search-dialog"));
-export function CommandMenu({ posts }: { posts: Post[] }) {
+export function CommandMenu({ posts }: { posts: SearchPost[] }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -49,7 +49,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
           "max-sm:w-8 max-sm:justify-center max-sm:px-0",
           "shadow-[inset_0_0_0_1px] shadow-edge"
         )}
-        aria-label="Search site"
+        aria-label="Search"
         onClick={() => setOpen(true)}
       >
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" aria-hidden="true">
@@ -63,10 +63,15 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
 
         <span className="font-medium font-sans text-sm/4 max-sm:hidden">Search</span>
 
-        <CommandMenuKbd className="hidden tracking-wider sm:in-[.os-macos_&]:flex">
+        <CommandMenuKbd
+          aria-hidden="true"
+          className="hidden tracking-wider sm:in-[.os-macos_&]:flex"
+        >
           ⌘K
         </CommandMenuKbd>
-        <CommandMenuKbd className="hidden sm:not-[.os-macos_&]:flex">Ctrl K</CommandMenuKbd>
+        <CommandMenuKbd aria-hidden="true" className="hidden sm:not-[.os-macos_&]:flex">
+          Ctrl K
+        </CommandMenuKbd>
       </Button>
 
       {open && <SearchDialog posts={posts} setOpen={setOpen} />}

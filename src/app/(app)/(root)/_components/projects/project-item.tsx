@@ -70,17 +70,13 @@ export function ProjectItem({ project, index }: { project: Project; index: numbe
           )}
         </span>
       </a>
-      {["pressjet", "hauler-network"].includes(project.id) && (
+      {!!project.resources?.length && (
         <div className="mx-auto flex flex-wrap gap-x-5 border-edge border-x px-4 pb-3 font-mono text-brand text-xs sm:pl-20 md:max-w-3xl [&_a:hover]:underline [&_a]:py-2">
-          {project.id === "pressjet" ? (
-            <>
-              <a href="/blog/building-a-native-pdf-engine">Engineering case study →</a>
-              <a href="https://pressjet.dev/playground/">Try the editor ↗</a>
-              <a href="https://github.com/tonysantana1492/pressjet">Source &amp; license ↗</a>
-            </>
-          ) : (
-            <a href="/blog/offline-vehicle-release">Offline handover prototype →</a>
-          )}
+          {project.resources.map(({ label, href }) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
         </div>
       )}
     </div>
