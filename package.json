@@ -3,6 +3,8 @@
   "version": "1.1.1",
   "private": true,
   "scripts": {
+    "readme:sync": "node scripts/sync-readme.mjs",
+    "readme:check": "node scripts/sync-readme.mjs --check",
     "dev": "node scripts/copy-pressjet-wasm.mjs && next dev -p 3000",
     "build": "node scripts/copy-pressjet-wasm.mjs && next build",
     "build:debug": "next build --debug-prerender",
