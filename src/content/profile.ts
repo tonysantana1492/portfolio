@@ -25,6 +25,7 @@ export type SocialLink = {
 };
 
 export type Project = {
+  resumeDescription?: string;
   id: string;
   title: string;
   period: {
@@ -133,6 +134,10 @@ export interface Metadata {
 }
 
 export interface IProfile {
+  resume: {
+    slug: string;
+    credentials: { name: string; url?: string }[];
+  };
   id: string;
   dateCreated: string;
   dateUpdated: string;
@@ -176,11 +181,53 @@ export interface IProfile {
 /** The year I started working in technology as a network administrator. */
 export const CAREER_START_YEAR = 2016;
 
+export const CAREER_IMPACT = {
+  deployment: { value: "70%", label: "less deployment time at Falabella" },
+  inventory: { value: "2,000+", label: "devices covered by IT inventory" },
+} as const;
+
+export const ENGINEERING_FOCUS = [
+  {
+    key: "ai",
+    title: "AI in products",
+    text: "Assistants that use business data, propose changes for review and meter usage.",
+    article: "ai-assistant-propose-review-undo",
+  },
+  {
+    key: "documents",
+    title: "Systems & performance",
+    text: "PDF pagination, resource limits and digital signatures in Rust and WebAssembly.",
+    article: "pressjet-windowed-pagination",
+  },
+  {
+    key: "platforms",
+    title: "Product engineering",
+    text: "Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure.",
+    article: "offline-vehicle-release",
+  },
+] as const;
+
+export function resumeSummary(profile: IProfile) {
+  return (profile.sections.about?.content ?? "").replaceAll("**", "").replace(/\s+/g, " ").trim();
+}
+
+export function resumeProjects(profile: IProfile) {
+  const projects = profile.sections.projects;
+  if (!projects?.visible) return [];
+  return projects.items.filter(
+    (project) => project.status !== "coming-soon" && project.resumeDescription?.trim()
+  );
+}
+
 export const PROFILE: IProfile = {
+  resume: {
+    slug: "tony-santana",
+    credentials: [{ name: "Scrum Foundation Professional Certificate" }],
+  },
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-07",
+  dateUpdated: "2026-12-19",
   dateDeleted: "",
   isActive: true,
 
@@ -191,11 +238,11 @@ export const PROFILE: IProfile = {
   username: "tonysantana1492",
   gender: "male",
   pronouns: "he/him",
-  bio: "Senior full-stack engineer building developer tools, document infrastructure, and web and mobile products.",
+  bio: "Tony Santana is a senior software engineer in Miami building AI tools for clinical teams and a PDF engine in Rust.",
   flipSentences: [
-    "Senior full-stack engineer",
-    "I build web apps, APIs, and developer tools",
-    "I work across TypeScript, Rust, and WebAssembly",
+    "Senior Software Engineer",
+    "I build AI tools for clinicians",
+    "I built PressJet in Rust",
   ],
   twitterUsername: "@tonysantana1492",
   githubUserName: "tonysantana1492",
@@ -205,7 +252,7 @@ export const PROFILE: IProfile = {
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
   website: "https://tonysantana.dev",
   otherWebsites: [],
-  jobTitle: "Senior Software Engineer at OfficePuzzle",
+  jobTitle: "Senior Software Engineer & Product Builder",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
@@ -273,14 +320,14 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I started in network administration in **2016** and moved into software engineering in **2018**. Since then I have worked on retail platforms, healthcare products and my own document engine.
+      content: `Senior software engineer with experience in **clinical software**, **retail platforms** and **developer tools**.
 
-Lately my focus is **bringing AI into real applications**: assistants that work with business data, ask before they act and prepare changes for a person to review; provider layers that switch between OpenAI, Anthropic and AWS Bedrock without touching a feature; and agent workflows built with LangChain, LangGraph, MCP and n8n. I build the whole path, from the NestJS or Next.js backend to the React and React Native screens where people use it.`,
+At OfficePuzzle, I build **AI tools** that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}** through CI/CD improvements.`,
       items: [],
     },
     techStack: {
       id: "tech-stack",
-      name: "Tech Stack",
+      name: "Technical Skills",
       icon: "ts",
       columns: 1,
       visible: true,
@@ -293,27 +340,27 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["Languages"],
         },
         {
+          key: "javascript",
+          title: "JavaScript",
+          href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+          categories: ["Languages"],
+        },
+        {
           key: "rust",
           title: "Rust",
           href: "https://www.rust-lang.org/",
           categories: ["Languages"],
         },
         {
-          key: "php",
-          title: "PHP",
-          href: "https://www.php.net/",
+          key: "sql",
+          title: "SQL",
+          href: "https://www.postgresql.org/docs/current/sql.html",
           categories: ["Languages"],
         },
         {
           key: "python",
           title: "Python",
           href: "https://www.python.org/",
-          categories: ["Languages"],
-        },
-        {
-          key: "webassembly",
-          title: "WebAssembly",
-          href: "https://webassembly.org/",
           categories: ["Languages"],
         },
         {
@@ -347,45 +394,15 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["Frontend"],
         },
         {
-          key: "preact",
-          title: "Preact",
-          href: "https://preactjs.com/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "tanstack-start",
-          title: "TanStack Start",
-          href: "https://tanstack.com/start",
-          categories: ["Frontend"],
-        },
-        {
           key: "tailwind-css",
           title: "Tailwind CSS",
           href: "https://tailwindcss.com/",
           categories: ["Frontend"],
         },
         {
-          key: "shadcn-ui",
-          title: "shadcn/ui",
-          href: "https://ui.shadcn.com/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "radix-ui",
-          title: "Radix UI",
-          href: "https://www.radix-ui.com/",
-          categories: ["Frontend"],
-        },
-        {
           key: "redux",
           title: "Redux",
           href: "https://redux.js.org/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "react-router",
-          title: "React Router",
-          href: "https://reactrouter.com/",
           categories: ["Frontend"],
         },
         {
@@ -401,27 +418,9 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["Mobile"],
         },
         {
-          key: "app-store",
-          title: "App Store",
-          href: "https://developer.apple.com/storekit/",
-          categories: ["Mobile"],
-        },
-        {
-          key: "google-play",
-          title: "Google Play",
-          href: "https://developer.android.com/google/play/billing",
-          categories: ["Mobile"],
-        },
-        {
           key: "node-js",
           title: "Node.js",
           href: "https://nodejs.org/",
-          categories: ["Backend"],
-        },
-        {
-          key: "bun",
-          title: "Bun",
-          href: "https://bun.sh/",
           categories: ["Backend"],
         },
         {
@@ -431,15 +430,33 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["Backend"],
         },
         {
+          key: "express",
+          title: "Express",
+          href: "https://expressjs.com",
+          categories: ["Backend"],
+        },
+        {
           key: "graphql",
           title: "GraphQL",
           href: "https://graphql.org/",
           categories: ["Backend"],
         },
         {
+          key: "kafka",
+          title: "Apache Kafka",
+          href: "https://kafka.apache.org",
+          categories: ["Backend"],
+        },
+        {
           key: "stripe",
           title: "Stripe",
           href: "https://stripe.com/",
+          categories: ["Backend"],
+        },
+        {
+          key: "webassembly",
+          title: "WebAssembly",
+          href: "https://webassembly.org/",
           categories: ["Backend"],
         },
         {
@@ -467,15 +484,27 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["Data"],
         },
         {
+          key: "elasticsearch",
+          title: "Elasticsearch",
+          href: "https://www.elastic.co/elasticsearch",
+          categories: ["Data"],
+        },
+        {
+          key: "kibana",
+          title: "Kibana",
+          href: "https://www.elastic.co/kibana",
+          categories: ["Data"],
+        },
+        {
           key: "aws",
           title: "AWS",
           href: "https://aws.amazon.com/",
           categories: ["Cloud & DevOps"],
         },
         {
-          key: "kubernetes",
-          title: "Kubernetes",
-          href: "https://kubernetes.io/",
+          key: "gcp",
+          title: "GCP",
+          href: "https://cloud.google.com",
           categories: ["Cloud & DevOps"],
         },
         {
@@ -485,15 +514,9 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["Cloud & DevOps"],
         },
         {
-          key: "cloudflare",
-          title: "Cloudflare",
-          href: "https://www.cloudflare.com/",
-          categories: ["Cloud & DevOps"],
-        },
-        {
-          key: "vercel",
-          title: "Vercel",
-          href: "https://vercel.com/",
+          key: "kubernetes",
+          title: "Kubernetes",
+          href: "https://kubernetes.io/",
           categories: ["Cloud & DevOps"],
         },
         {
@@ -527,21 +550,9 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["AI"],
         },
         {
-          key: "gemini",
-          title: "Gemini",
-          href: "https://ai.google.dev/",
-          categories: ["AI"],
-        },
-        {
           key: "aws-bedrock",
           title: "AWS Bedrock",
           href: "https://aws.amazon.com/bedrock/",
-          categories: ["AI"],
-        },
-        {
-          key: "langchain",
-          title: "LangChain",
-          href: "https://www.langchain.com/",
           categories: ["AI"],
         },
         {
@@ -551,28 +562,30 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           categories: ["AI"],
         },
         {
-          key: "n8n",
-          title: "n8n",
-          href: "https://n8n.io/",
-          categories: ["AI"],
-        },
-        {
           key: "mcp",
           title: "MCP",
           href: "https://modelcontextprotocol.io/",
           categories: ["AI"],
         },
         {
-          key: "ollama",
-          title: "Ollama",
-          href: "https://ollama.com/",
+          key: "gemini",
+          title: "Gemini",
+          href: "https://ai.google.dev/",
           categories: ["AI"],
         },
+        { key: "jest", title: "Jest", href: "https://jestjs.io", categories: ["Testing"] },
+        { key: "vitest", title: "Vitest", href: "https://vitest.dev", categories: ["Testing"] },
         {
-          key: "figma",
-          title: "Figma",
-          href: "https://www.figma.com/",
-          categories: ["Design"],
+          key: "cypress",
+          title: "Cypress",
+          href: "https://www.cypress.io",
+          categories: ["Testing"],
+        },
+        {
+          key: "playwright",
+          title: "Playwright",
+          href: "https://playwright.dev",
+          categories: ["Testing"],
         },
       ],
     },
@@ -587,6 +600,8 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
         {
           id: "pressjet",
           title: "PressJet",
+          resumeDescription:
+            "I built a PDF engine in Rust that renders JSON and HTML without Chromium. The portfolio uses its WebAssembly build to generate the downloadable résumé. It supports tagged PDFs and PAdES digital signatures.",
           period: {
             start: "11.2026",
           },
@@ -594,17 +609,17 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           logo: "/images/projects/pressjet.svg",
           skills: ["Rust", "WebAssembly", "PDF", "PAdES", "MCP", "OpenAPI", "Docker", "Helm"],
           isExpanded: true,
-          description: `Native Rust infrastructure for generating, inspecting, processing and signing PDFs. It turns a typed JSON document or print HTML into paginated documents without a browser. In the published single-CPU benchmark, a 17-page invoice took a median of 53 ms from JSON and 108 ms from HTML, with about 26 MiB of sampled container memory. A synthetic 47-page lease matched Chromium on page count and the benchmark’s text checks.
+          description: `I built PressJet to generate invoices, contracts and reports without running a browser. The Rust engine turns JSON and print HTML into the same document model. In my December 18 benchmark, a 500-item invoice filled 17 pages. Across 21 warm HTTP requests on one logical CPU, median latency was 40.07 ms from JSON and 77.37 ms from HTML.
 
-- **Pagination you can trust.** Repeated table headers, rows that never split, keep-with-next, orphans and widows, fixed headers and footers, Page X of Y.
-- **Real typography.** OpenType shaping, right-to-left text, hyphenation by language, balanced line breaking and custom fonts.
-- **Charts, barcodes and SVG.** Bar, line, area, pie, donut and scatter charts; QR, PDF417, Data Matrix and Code 128 as vectors.
-- **Layout report for AI agents.** Findings with a JSON Pointer and a fix. In a small study using PressJet tools and instructions together, Codex took 45% less time and generated 53% fewer output tokens.
-- **PAdES signatures.** B-B to B-LTA, DocMDP certification and offline validation with configured trust roots. The HSM and cloud KMS integrations were tested with SoftHSM and simulated transports.
-- **Signing workflows.** Up to 32 signers in sequence or parallel, then a sealed PDF with the evidence of every acceptance.
-- **Archive and accessibility.** PDF/A-2b, 3b, 4 and 4f, PDF/UA-1 and UA-2, and Factur-X e-invoices.
-- **Runs everywhere.** CLI, HTTP with OpenAPI, MCP server, WebAssembly for React, Vue, Svelte and Preact, SDKs for Python, Go, PHP and Rust, Docker and Helm.
-- **Built for production.** Each job in an isolated worker with memory limits and deadlines; identical requests share one render; busy servers answer 503 with Retry-After.`,
+- **Pagination.** A moving window lets the engine repeat headers and keep rows together without laying out the full table at once.
+- **Typography.** OpenType shaping, right-to-left text, language-specific hyphenation and custom fonts.
+- **Vector graphics.** Charts, SVGs and barcodes stay sharp when a reader zooms in or prints a page.
+- **Layout feedback.** Each finding gives an AI agent a JSON Pointer to the affected element and a suggested fix.
+- **Digital signatures.** PressJet supports PAdES B-B through B-LTA and validates signatures against configured trust roots.
+- **Signing workflows.** Up to 32 people can sign in sequence or in parallel. The sealed PDF records each acceptance.
+- **Document standards.** Output options include PDF/A for archiving, tagged PDF/UA for accessibility and Factur-X for invoicing.
+- **Integration.** The same engine runs in a CLI, an HTTP service, an MCP server and the browser through WebAssembly.
+- **Resource limits.** Workers run with memory limits and deadlines. Identical requests can share a single render.`,
         },
         {
           id: "hauler-network",
@@ -629,15 +644,10 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
             "AWS",
           ],
           isExpanded: true,
-          description: `One platform that brings together the vehicle carriers of the United States: the companies that move cars, their drivers and the customers who need a car moved. It combines a professional network, company websites, a marketplace for transport requests and the tools to run every trip, on the web and in iOS and Android apps.
+          description: `Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
 
-- Professional network: people and companies with public profiles, connections and the trucks and trailers they run.
-- A website for every company at its own address, showing its services, equipment and delivered transports.
-- Customers request a transport and get quotes by text, without installing the app; the request rings on the carrier’s phone.
-- Trips from pickup to delivery, with vehicle inspections and handovers that work with no signal, invoices and in-person card payments.
-- Large orders of up to 100 cars split into rounds, each with its own truck and driver.
-- Mr. K, an AI assistant that reads the business data, answers in text or voice, prepares changes for review and supports undo for reversible actions.
-- Web billing with Stripe. The first native credit-pack flow through StoreKit and Google Play Billing was built for a test-account pilot.`,
+- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
+- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.`,
         },
         {
           id: "tonysantana.dev",
@@ -657,7 +667,7 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
             "Vercel",
           ],
           isExpanded: true,
-          description: `A minimal portfolio, component registry, and blog: light and dark themes, vCard, JSON-LD and sitemap, /llms.txt, an installable PWA, and MDX posts with syntax highlighting and RSS.`,
+          description: `I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.`,
         },
       ],
     },
@@ -684,11 +694,11 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Development of scalable solutions to streamline provider–caregiver–admin interactions.
-- Designed and built modules for calendar management, online support, and mobile applications to optimize operational workflows.
-- Collaborated with security teams to ensure HIPAA compliance and system robustness.
-- Developed a custom website builder (similar to Webflow) to offer agile, personalized digital services.
-- Refactored core codebases, significantly improving app speed and resource efficiency.`,
+              description: `- Built a shared AI platform for OpenAI, Anthropic and AWS Bedrock with model selection, usage metering and credits.
+- Developed an assistant that uses MCP tools and configurable skills to work with clinical data.
+- Built a workflow that lets clinical staff review and revise AI-generated appointment notes before use.
+- Developed scheduling, support and mobile features for providers, caregivers and administrators.
+- Built a website editor for agencies and worked on modernizing the web application.`,
               skills: [
                 "Nuxt",
                 "VueJS",
@@ -724,11 +734,11 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Engineered and maintained key web applications within Falabella's SCC ecosystem.
-- Worked closely with cross-functional teams to identify and implement process improvements.
-- Introduced innovative solutions that enhanced team efficiency and product performance.
-- Translated complex requirements into robust technical solutions.
-- Reduced deployment time by 70% through CI/CD optimization and process tuning.`,
+              description: `- Developed and maintained web applications for Falabella’s SCC platform.
+- Worked with product and engineering teams to identify bottlenecks in existing workflows.
+- Translated business requirements into features across the React frontend and NestJS services.
+- Worked with the team to simplify release procedures.
+- Cut deployment time by ${CAREER_IMPACT.deployment.value} through CI/CD improvements.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -770,11 +780,11 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Centralized the management and analysis of the logs of 4 production applications using ElasticSearch and Kibana.
-- Created a system for strategic objectives management, improving organization and control by 60%.
-- Optimized HR workflows with automated statistical reporting.
-- Built a system to manage 2000+ devices and 50+ services, improving IT efficiency.
-- Refactored legacy code, improving usability and runtime by 10%.`,
+              description: `- Centralized logs from four production applications in Elasticsearch and Kibana.
+- Built a system to track company objectives and the tasks associated with each one.
+- Automated statistical reports for the human resources team.
+- Developed an inventory system for ${CAREER_IMPACT.inventory.value} devices and 50 IT services.
+- Refactored a legacy production application to improve response times and usability.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -809,8 +819,8 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "business",
-              description: `- Virtualized servers with Proxmox, accelerating deployments by 80% and reducing hardware costs.
-- Implemented a digital signature server integrated with Active Directory, saving 10% in office supplies and increasing procedure speed by 70%.`,
+              description: `- Virtualized servers with Proxmox to reduce setup time and hardware costs.
+- Integrated a digital signature service with Active Directory so staff could sign documents electronically.`,
               skills: ["Proxmox", "Virtualization", "Active Directory", "Linux", "Networking"],
             },
           ],

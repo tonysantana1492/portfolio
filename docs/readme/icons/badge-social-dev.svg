@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="63" height="26" viewBox="0 0 63 26">
+<title>DEV</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="63" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="63" height="26" fill="#293446"/>
+
+<rect width="63" height="26" fill="url(#shine)"/>
+</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-xml" aria-hidden="true" x="7" y="5"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+<text x="41.5" y="18" fill="#fff">DEV</text>
+
+</g>
+</svg>

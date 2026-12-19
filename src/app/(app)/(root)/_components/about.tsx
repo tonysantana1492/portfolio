@@ -1,27 +1,16 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { ArrowUpRightIcon, BotIcon, FileTextIcon, ServerIcon } from "lucide-react";
 import { Row, SectionHeader } from "@/components/shared/blueprint";
 import { PRESSJET } from "@/content/pressjet";
-import type { IProfile } from "@/content/profile";
+import { ENGINEERING_FOCUS, type IProfile } from "@/content/profile";
 
-const FOCUS_AREAS = [
-  {
-    icon: BotIcon,
-    title: "AI in products",
-    text: "Tool-using assistants, reviewed actions, guardrails and cost limits, agents over MCP.",
-  },
-  {
-    icon: FileTextIcon,
-    title: "Documents at scale",
-    text: "PDF generation, pagination and digital signatures in Rust and WebAssembly.",
-  },
-  {
-    icon: ServerIcon,
-    title: "Platforms end to end",
-    text: "APIs, web and mobile apps, payments, CI/CD and cloud infrastructure on AWS.",
-  },
-];
+const FOCUS_ICONS = {
+  ai: BotIcon,
+  documents: FileTextIcon,
+  platforms: ServerIcon,
+};
 
 const PRESSJET_ORANGE = "#ff6038";
 
@@ -41,18 +30,25 @@ export function About({ profile, index = "01" }: { profile: IProfile; index?: st
         ))}
 
         <div className="my-1 grid grid-cols-1 gap-2 sm:grid-cols-3">
-          {FOCUS_AREAS.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="flex flex-col gap-2 rounded-xl bg-surface p-3.5 shadow-[inset_0_0_0_1px] shadow-edge"
-            >
-              <span className="flex items-center gap-2 font-semibold text-foreground text-sm">
-                <Icon className="size-4 text-brand" aria-hidden />
-                {title}
-              </span>
-              <span className="text-[13px] leading-[21px]">{text}</span>
-            </div>
-          ))}
+          {ENGINEERING_FOCUS.map(({ key, title, text, article }) => {
+            const Icon = FOCUS_ICONS[key];
+            return (
+              <Link
+                href={`/blog/${article}`}
+                key={key}
+                className="no-underline! flex flex-col gap-2 rounded-xl bg-surface p-3.5 shadow-[inset_0_0_0_1px] shadow-edge"
+              >
+                <span className="flex items-center gap-2 font-semibold text-foreground text-sm">
+                  <Icon className="size-4 text-brand" aria-hidden />
+                  {title}
+                  <ArrowUpRightIcon className="ml-auto size-3.5 text-brand" aria-hidden />
+                </span>
+                <span className="font-normal text-[13px] text-muted-foreground leading-[21px]">
+                  {text}
+                </span>
+              </Link>
+            );
+          })}
         </div>
 
         <PressJetCard />

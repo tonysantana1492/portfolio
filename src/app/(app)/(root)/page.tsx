@@ -22,7 +22,6 @@ import { Overview } from "@/app/(app)/(root)/_components/overview";
 import { ProfileHeader } from "@/app/(app)/(root)/_components/profile-header";
 import { Projects } from "@/app/(app)/(root)/_components/projects";
 import { Stats } from "@/app/(app)/(root)/_components/stats";
-import { TeckStack } from "@/app/(app)/(root)/_components/teck-stack";
 import { BandSeparator } from "@/components/shared/blueprint";
 import { PROFILE } from "@/content/profile";
 
@@ -69,32 +68,25 @@ export default function Page() {
         </>
       )}
 
-      <Blog />
-      <BandSeparator />
-
-      <GitHubContributions />
-      <BandSeparator />
-
-      {profile.sections.techStack && (
-        <>
-          <TeckStack profile={profile} />
-          <BandSeparator />
-        </>
-      )}
-
       {profile.sections.experiences && (
         <>
-          <Experiences profile={profile} />
+          <Experiences profile={profile} index="03" />
           <BandSeparator />
         </>
       )}
+
+      <Blog index="04" />
+      <BandSeparator />
 
       {profile.sections.educations && (
         <>
-          <Educations profile={profile} />
+          <Educations profile={profile} index="05" />
           <BandSeparator />
         </>
       )}
+
+      <GitHubContributions index="06" />
+      <BandSeparator />
     </>
   );
 }

@@ -1,15 +1,11 @@
-import { Suspense } from "react";
-
 import { Row } from "@/components/shared/blueprint";
-import { getGitHubContributions } from "@/content/github-contributions";
-import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
+import { CAREER_IMPACT, CAREER_START_YEAR, type IProfile } from "@/content/profile";
 import { cn } from "@/lib/utils";
 import { getAllPosts } from "@/services/blog";
 
 export function Stats({ profile }: { profile: IProfile }) {
   // Counted from the profile's last update so the page stays static.
   const years = Number(profile.dateUpdated.slice(0, 4)) - CAREER_START_YEAR;
-  const technologies = profile.sections.techStack?.items.length ?? 0;
   const articles = getAllPosts().length;
 
   return (
@@ -18,26 +14,17 @@ export function Stats({ profile }: { profile: IProfile }) {
         {years}
         <span className="text-brand">+</span>
       </Stat>
-      <Stat delay="0.12s" label="GitHub contributions in the last year">
-        <Suspense fallback="—">
-          <ContributionCount />
-        </Suspense>
+      <Stat delay="0.12s" label={CAREER_IMPACT.deployment.label}>
+        {CAREER_IMPACT.deployment.value}
       </Stat>
-      <Stat delay="0.19s" label="technologies in my stack">
-        {technologies}
+      <Stat delay="0.19s" label={CAREER_IMPACT.inventory.label}>
+        {CAREER_IMPACT.inventory.value}
       </Stat>
       <Stat delay="0.26s" label="articles published" last>
         {articles}
       </Stat>
     </Row>
   );
-}
-
-async function ContributionCount() {
-  const contributions = await getGitHubContributions();
-  const total = contributions.reduce((sum, day) => sum + day.count, 0);
-
-  return total.toLocaleString("en");
 }
 
 function Stat({

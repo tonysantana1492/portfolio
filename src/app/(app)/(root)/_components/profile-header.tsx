@@ -58,7 +58,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             </h1>
             <div className="flex flex-wrap gap-2">
               <ExportButton
-                slug="tony-santana"
+                slug={profile.resume.slug}
                 fileName={profile.displayName}
                 text="Download Resume"
                 className="bp-btn h-9 rounded-full bg-brand px-4 font-semibold text-brand-foreground shadow-[0_8px_24px_-10px] shadow-brand hover:bg-brand"

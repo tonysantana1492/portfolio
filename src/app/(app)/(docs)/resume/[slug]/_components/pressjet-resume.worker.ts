@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { createRenderer, type HtmlOptions, type Renderer } from "@pressjet/wasm";
+import { createResumeEngine, FONT_FACES } from "@/lib/resume-engine";
 
 export type ResumeRenderRequest = { html: string };
 
@@ -15,16 +15,7 @@ export type ResumeRenderResponse =
     }
   | { ok: false; error: string };
 
-const FONT_FACES = [
-  { family: "IBM Plex Sans", weight: 400, file: "IBMPlexSans-Regular" },
-  { family: "IBM Plex Sans", weight: 500, file: "IBMPlexSans-Medium" },
-  { family: "IBM Plex Sans", weight: 600, file: "IBMPlexSans-SemiBold" },
-  { family: "IBM Plex Sans", weight: 700, file: "IBMPlexSans-Bold" },
-  { family: "IBM Plex Mono", weight: 400, file: "IBMPlexMono-Regular" },
-  { family: "IBM Plex Mono", weight: 500, file: "IBMPlexMono-Medium" },
-] as const;
-
-type Engine = { renderer: Renderer; fonts: NonNullable<HtmlOptions["fonts"]> };
+type Engine = ReturnType<typeof createResumeEngine>;
 
 let engine: Promise<Engine> | undefined;
 
@@ -56,13 +47,7 @@ function loadEngine() {
       compileEngine(),
       ...FONT_FACES.map((face) => loadFont(face.file)),
     ]);
-    const fonts = FONT_FACES.map((face, index) => ({
-      family: face.family,
-      weight: face.weight,
-      style: "normal" as const,
-      src: sources[index],
-    }));
-    return { renderer: createRenderer(module), fonts };
+    return createResumeEngine(module, sources);
   })();
   engine.catch(() => {
     engine = undefined;
@@ -73,18 +58,11 @@ function loadEngine() {
 self.onmessage = async ({ data }: MessageEvent<ResumeRenderRequest>) => {
   try {
     const setupStart = performance.now();
-    const { renderer, fonts } = await loadEngine();
+    const render = await loadEngine();
     const setupMs = performance.now() - setupStart;
 
     const renderStart = performance.now();
-    // PDF/UA-1 tags the semantic HTML (headings, lists, table, sections) and records the language,
-    // so screen readers and résumé parsers read the structure, not just the text.
-    const { pdf, inspection } = await renderer.renderHtml(data.html, {
-      fonts,
-      inspect: true,
-      profile: "pdf-ua-1",
-      lang: "en-US",
-    });
+    const { pdf, inspection } = await render(data.html);
     const renderMs = performance.now() - renderStart;
 
     const response: ResumeRenderResponse = {

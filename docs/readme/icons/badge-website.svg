@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="26" viewBox="0 0 216 26">
+<title>Website tonysantana.dev</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="216" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="216" height="26" fill="#505050"/>
+<rect x="87" width="129" height="26" fill="#6366f1"/>
+<rect width="216" height="26" fill="url(#shine)"/>
+</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38c9ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true" x="7" y="5"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+<text x="53.5" y="18" fill="#fff">Website</text>
+<text x="151.5" y="18" fill="#fff">tonysantana.dev</text>
+</g>
+</svg>

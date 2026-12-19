@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { SITE_INFO } from "@/config/site.config";
+import { PROFILE } from "@/content/profile";
 import { getAllPosts } from "@/services/blog";
 
 const STATIC_ROUTES = [
   { path: "/", changeFrequency: "yearly", priority: 1.0 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/resume/tony-santana", changeFrequency: "yearly", priority: 0.9 },
+  { path: `/resume/${PROFILE.resume.slug}`, changeFrequency: "yearly", priority: 0.9 },
   { path: "/blog/rss", changeFrequency: "daily", priority: 0.5 },
   { path: "/vcard", changeFrequency: "yearly", priority: 0.3 },
 ] as const;

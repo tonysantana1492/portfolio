@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="201" height="26" viewBox="0 0 201 26">
+<title>LinkedIn tonysantana1492</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="201" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="201" height="26" fill="#505050"/>
+<rect x="68" width="133" height="26" fill="#0a66c2"/>
+<rect width="201" height="26" fill="url(#shine)"/>
+</g>
+
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+<text x="34" y="18" fill="#fff">LinkedIn</text>
+<text x="134.5" y="18" fill="#fff">tonysantana1492</text>
+</g>
+</svg>

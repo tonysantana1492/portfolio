@@ -128,7 +128,7 @@ export const MAIN_NAV: INavItem[] = [
   },
   {
     title: "Resume",
-    href: "/resume/tony-santana",
+    href: `/resume/${PROFILE.resume.slug}`,
     icon: UserStarIcon,
   },
   {

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="188" height="26" viewBox="0 0 188 26">
+<title>Systems &amp; performance</title>
+<defs>
+<linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-opacity=".1"/></linearGradient>
+<clipPath id="round"><rect width="188" height="26" rx="3"/></clipPath>
+</defs>
+<g clip-path="url(#round)">
+<rect width="188" height="26" fill="#115e59"/>
+
+<rect width="188" height="26" fill="url(#shine)"/>
+</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cpu" aria-hidden="true" x="7" y="5"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>
+<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="13" text-anchor="middle">
+<text x="104" y="18" fill="#fff">Systems &amp; performance</text>
+
+</g>
+</svg>

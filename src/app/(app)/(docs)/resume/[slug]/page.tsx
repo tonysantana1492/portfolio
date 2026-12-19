@@ -8,15 +8,20 @@ import { ArrowLeftIcon } from "lucide-react";
 import type { BlogPosting as PageSchema, WithContext } from "schema-dts";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
 import { ResumeContacts } from "@/app/(app)/(docs)/resume/[slug]/_components/resume-contacts";
-import { About } from "@/app/(app)/(root)/_components/about";
 import { Educations } from "@/app/(app)/(root)/_components/educations";
 import { Experiences } from "@/app/(app)/(root)/_components/experiences";
 import { TeckStack } from "@/app/(app)/(root)/_components/teck-stack";
 import { LLMCopyButton } from "@/components/ai/page-actions";
 import { LogoConstruction } from "@/components/header/logo";
-import { BandSeparator, Eyebrow, Row } from "@/components/shared/blueprint";
+import { BandSeparator, Eyebrow, Row, SectionHeader } from "@/components/shared/blueprint";
 import { SITE_INFO } from "@/config/site.config";
-import { CAREER_START_YEAR, PROFILE } from "@/content/profile";
+import {
+  CAREER_IMPACT,
+  CAREER_START_YEAR,
+  PROFILE,
+  resumeProjects,
+  resumeSummary,
+} from "@/content/profile";
 import { type Cv, getAllCVs, getCvBySlug } from "@/services/resume";
 
 export async function generateStaticParams() {
@@ -106,8 +111,7 @@ export default async function Page({
   }
 
   const profile = PROFILE;
-  const companies = profile.sections.experiences?.items ?? [];
-  const roles = companies.reduce((count, company) => count + company.positions.length, 0);
+  const projects = resumeProjects(profile);
 
   const facts = [
     {
@@ -119,8 +123,8 @@ export default async function Page({
       ),
       label: "years in technology",
     },
-    { value: roles, label: `roles across ${companies.length} companies` },
-    { value: profile.sections.techStack?.items.length ?? 0, label: "technologies in my stack" },
+    CAREER_IMPACT.deployment,
+    CAREER_IMPACT.inventory,
     { value: "B.Eng.", label: "telecommunications" },
   ];
 
@@ -189,7 +193,10 @@ export default async function Page({
 
       {profile.sections.about && (
         <>
-          <About profile={profile} index="01" />
+          <SectionHeader index="01" title="Summary" id="summary" />
+          <Row innerClassName="px-4 py-4 text-sm leading-6">
+            <p>{resumeSummary(profile)}</p>
+          </Row>
           <BandSeparator />
         </>
       )}
@@ -201,16 +208,50 @@ export default async function Page({
         </>
       )}
 
+      {projects.length > 0 && (
+        <>
+          <SectionHeader index="03" title="Selected Projects" id="selected-projects" />
+          {projects.map((project) => (
+            <Row key={project.id} innerClassName="px-4 py-4 text-sm leading-6">
+              <h3>
+                <Link
+                  className="font-semibold text-brand underline-offset-4 hover:underline"
+                  href={project.link}
+                >
+                  {project.title} ↗
+                </Link>
+              </h3>
+              <p>{project.resumeDescription}</p>
+            </Row>
+          ))}
+          <BandSeparator />
+        </>
+      )}
       {profile.sections.techStack && (
         <>
-          <TeckStack profile={profile} index="03" compact />
+          <TeckStack profile={profile} index={projects.length ? "04" : "03"} compact />
           <BandSeparator />
         </>
       )}
 
       {profile.sections.educations && (
         <>
-          <Educations profile={profile} index="04" detailed />
+          <Educations profile={profile} index={projects.length ? "05" : "04"} detailed />
+          <BandSeparator />
+        </>
+      )}
+      {profile.resume.credentials.length > 0 && (
+        <>
+          <SectionHeader
+            index={projects.length ? "06" : "05"}
+            title="Certifications"
+            id="certifications"
+          />
+          <Row innerClassName="px-4 py-4 text-sm leading-6">
+            {profile.resume.credentials.map(({ name, url }) => (
+              <p key={name}>{url ? <Link href={url}>{name}</Link> : name}</p>
+            ))}
+          </Row>
           <BandSeparator />
         </>
       )}

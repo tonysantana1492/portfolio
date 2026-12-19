@@ -27,7 +27,7 @@ function formatDate(post: Post) {
   return dayjs.utc(post.metadata.createdAt).format("MM.DD.YYYY");
 }
 
-export function Blog() {
+export function Blog({ index = "03" }: { index?: string }) {
   const featured = getPostBySlug(FEATURED.slug) ?? getAllPosts()[0];
   const grid = GRID_SLUGS.map((slug) => getPostBySlug(slug)).filter(
     (post): post is Post => post !== undefined
@@ -36,7 +36,7 @@ export function Blog() {
   return (
     <section id="blog">
       <SectionHeader
-        index="03"
+        index={index}
         title="Blog"
         aside={
           <Link
