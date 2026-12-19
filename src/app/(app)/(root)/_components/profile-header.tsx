@@ -2,11 +2,12 @@ import "server-only";
 
 import Image from "next/image";
 
-import { GetInTouchButton, SpotlightBand } from "./hero-client";
+import { DesktopContactCode, SpotlightBand } from "./hero-client";
+import { MailIcon } from "lucide-react";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
 import { Row } from "@/components/shared/blueprint";
-import { VCardQR } from "@/components/shared/v-card-qrcode";
 import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
+import { decodeEmail } from "@/lib/string";
 
 export function ProfileHeader({ profile }: { profile: IProfile }) {
   return (
@@ -44,9 +45,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             <span>{profile.address} · 25.76° N, 80.19° W</span>
             <span>Working in technology since {CAREER_START_YEAR}</span>
           </div>
-          <div className="bp-float shrink-0 self-end max-sm:hidden">
-            <VCardQR size={64} />
-          </div>
+          <DesktopContactCode />
         </SpotlightBand>
 
         <div className="border-edge border-t">
@@ -90,5 +89,17 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
         </div>
       </div>
     </Row>
+  );
+}
+
+function GetInTouchButton({ email }: { email: string }) {
+  return (
+    <a
+      href={`mailto:${decodeEmail(email)}`}
+      className="bp-btn inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 font-medium text-foreground text-sm shadow-[inset_0_0_0_1px] shadow-border"
+    >
+      <MailIcon className="size-4" />
+      Get in touch
+    </a>
   );
 }

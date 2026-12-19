@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
-import { MailIcon } from "lucide-react";
-import { decodeEmail } from "@/lib/string";
+import dynamic from "next/dynamic";
+
 import { cn } from "@/lib/utils";
 
 /** The dotted band behind the coordinates, with a soft spotlight that follows the pointer. */
@@ -30,14 +30,24 @@ export function SpotlightBand({ className, children }: React.ComponentProps<"div
   );
 }
 
-export function GetInTouchButton({ email }: { email: string }) {
+const ContactCode = dynamic(() =>
+  import("@/components/shared/v-card-qrcode").then((module) => module.VCardQR)
+);
+const desktop = "(min-width: 40rem)";
+function subscribe(change: () => void) {
+  const media = window.matchMedia(desktop);
+  media.addEventListener("change", change);
+  return () => media.removeEventListener("change", change);
+}
+export function DesktopContactCode() {
+  const visible = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(desktop).matches,
+    () => false
+  );
   return (
-    <a
-      href={`mailto:${decodeEmail(email)}`}
-      className="bp-btn inline-flex h-9 items-center gap-2 rounded-full bg-surface px-4 font-medium text-foreground text-sm shadow-[inset_0_0_0_1px] shadow-border"
-    >
-      <MailIcon className="size-4" />
-      Get in touch
-    </a>
+    <div className="bp-float size-16 shrink-0 self-end max-sm:hidden">
+      {visible && <ContactCode size={64} />}
+    </div>
   );
 }

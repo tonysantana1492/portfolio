@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 import type { ChevronsDownUpIconHandle } from "../animated-icons/chevrons-down-up-icon";
 import { ChevronsDownUpIcon } from "../animated-icons/chevrons-down-up-icon";
+import { LazyMotion, domAnimation } from "motion/react";
 import { Collapsible as CollapsiblePrimitive } from "radix-ui";
 
 const Collapsible = CollapsiblePrimitive.Root;
@@ -57,7 +58,7 @@ function CollapsibleChevronsIcon() {
     }
   }, [open]);
 
-  return <ChevronsDownUpIcon ref={ref} />;
+  return <LazyMotion features={domAnimation}><ChevronsDownUpIcon ref={ref} /></LazyMotion>;
 }
 
 export {

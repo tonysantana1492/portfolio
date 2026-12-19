@@ -31,6 +31,7 @@ export function Blog({ index = "03" }: { index?: string }) {
         title="Blog"
         aside={
           <Link
+            prefetch={false}
             href="/blog"
             className="bp-link inline-flex items-center gap-1.5 font-medium text-muted-foreground text-sm"
           >
@@ -43,6 +44,7 @@ export function Blog({ index = "03" }: { index?: string }) {
       {featured && (
         <div className="screen-line-after px-2">
           <Link
+            prefetch={false}
             href={`/blog/${featured.slug}`}
             className="bp-card mx-auto grid grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] border-edge border-x bg-background max-sm:grid-cols-1 md:max-w-3xl"
           >
@@ -54,7 +56,7 @@ export function Blog({ index = "03" }: { index?: string }) {
                   width={1200}
                   height={630}
                   className="block aspect-1200/630 w-full object-cover"
-                  priority
+                  sizes="(max-width: 639px) 95vw, 400px"
                 />
                 <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-zinc-950/75 px-2.5 py-0.5 font-mono text-xs text-zinc-50 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] backdrop-blur-sm">
                   <span className="size-1.5 rounded-full bg-brand" />
@@ -84,6 +86,7 @@ export function Blog({ index = "03" }: { index?: string }) {
       <Row innerClassName="grid grid-cols-1 sm:grid-cols-2">
         {grid.map((post) => (
           <Link
+            prefetch={false}
             key={post.slug}
             href={`/blog/${post.slug}`}
             className="bp-card flex flex-col gap-2.5 p-3 shadow-[1px_0_0,0_1px_0] shadow-edge"
@@ -94,6 +97,7 @@ export function Blog({ index = "03" }: { index?: string }) {
                 alt={post.metadata.title}
                 width={1200}
                 height={630}
+                sizes="(max-width: 639px) 95vw, 360px"
                 className="block aspect-1200/630 w-full object-cover"
               />
             </span>

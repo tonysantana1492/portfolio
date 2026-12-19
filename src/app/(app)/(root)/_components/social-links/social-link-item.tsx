@@ -19,7 +19,7 @@ export function SocialLinkItem({ icon, title, description, href }: SocialLink) {
         height={40}
         quality={100}
         unoptimized
-        loading="eager"
+        loading="lazy"
       />
 
       <span className="flex flex-1 flex-col leading-[1.35]">

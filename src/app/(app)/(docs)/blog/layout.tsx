@@ -2,6 +2,7 @@ import type React from "react";
 
 import type { Metadata } from "next";
 
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { SITE_INFO } from "@/config/site.config";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     types: {
       "application/rss+xml": [
         {
-          url: "/rss",
+          url: "/blog/rss",
           title: `${SITE_INFO.name} Blog RSS Feed`,
         },
       ],
@@ -39,5 +40,5 @@ export const metadata: Metadata = {
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <NuqsAdapter>{children}</NuqsAdapter>;
 }

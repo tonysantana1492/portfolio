@@ -43,6 +43,10 @@ try {
           await document.fonts.ready;
           await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
         });
+        if (candidate && i === 0 && width === 1440)
+          await page.waitForSelector('button[aria-label="Open contact QR code"] canvas', {
+            visible: true,
+          });
         const excess = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
         if (excess > 1) failures.push([route, width, theme, excess]);
         if (width !== 390 && width !== 1440) continue;
@@ -170,8 +174,13 @@ if (pdf.ok) {
     failures.push("PDF reading order");
 } else failures.push(`PDF ${pdf.status}`);
 console.log("CHECKS", JSON.stringify(failures).slice(0, 900));
-for (const mode of ["mobile", "desktop"]) {
-  const path = `review/${mode}.json`;
+for (const [mode, run] of [
+  ["mobile", 1],
+  ["desktop", 1],
+  ["mobile", 2],
+  ["mobile", 3],
+]) {
+  const path = `review/${mode}${run === 1 ? "" : `-${run}`}.json`;
   execFileSync(
     process.execPath,
     [
@@ -204,6 +213,15 @@ for (const mode of ["mobile", "desktop"]) {
     "bootup-time",
   ])
     console.log("DETAIL", key, JSON.stringify(audits[key]?.details?.items)?.slice(0, 500));
+  console.log(
+    "RESOURCES",
+    mode,
+    JSON.stringify(
+      audits["resource-summary"].details.items.map(
+        ({ resourceType, requestCount, transferSize }) => [resourceType, requestCount, transferSize]
+      )
+    )
+  );
   console.log("LIGHTHOUSE", mode, JSON.stringify(metrics));
   console.log(
     "FAILED AUDITS",

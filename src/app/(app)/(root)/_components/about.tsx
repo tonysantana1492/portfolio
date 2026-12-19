@@ -34,6 +34,7 @@ export function About({ profile, index = "01" }: { profile: IProfile; index?: st
             const Icon = FOCUS_ICONS[key];
             return (
               <Link
+                prefetch={false}
                 href={`/blog/${article}`}
                 key={key}
                 className="no-underline! flex flex-col gap-2 rounded-xl bg-surface p-3.5 shadow-[inset_0_0_0_1px] shadow-edge"
