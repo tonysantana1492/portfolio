@@ -34,8 +34,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             width={156}
             height={156}
             fetchPriority="high"
-            unoptimized
-            preload
+            priority
           />
         </div>
       </div>

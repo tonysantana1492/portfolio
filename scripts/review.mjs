@@ -19,7 +19,7 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => {
-    if (failures.length < 5) console.log("PAGE ERROR", e.message.slice(0, 300));
+    if (failures.length < 5) console.log("PAGE ERROR", (e.stack ?? e.message).slice(0, 900));
     failures.push(e.message);
   });
   page.on("console", (m) => {
@@ -30,9 +30,27 @@ try {
     console.log("REVIEW", route);
     const res = await page.goto(root + route, { waitUntil: "load", timeout: 60000 });
     // Wait for the actual app and its theme provider. Background fetches can continue.
-    await page.waitForFunction(
-      () => document.body.classList.contains("theme-default") && document.querySelector("main h1")
-    );
+    console.log("NAVIGATION", res.status(), res.headers()["content-type"], page.url());
+    try {
+      await page.waitForFunction(
+        () =>
+          document.body?.classList.contains("theme-default") && document.querySelector("main h1"),
+        { timeout: 45000 }
+      );
+    } catch (error) {
+      console.log(
+        "PAGE STATE",
+        await page.evaluate(() => ({
+          title: document.title,
+          readyState: document.readyState,
+          bodyClass: document.body?.className,
+          heading: document.querySelector("main h1")?.textContent,
+          text: document.body?.innerText?.slice(0, 500),
+        }))
+      );
+      await page.screenshot({ path: `review/navigation-failure-${i}.jpg` });
+      throw error;
+    }
     if (!res.ok() && res.status() !== 304) failures.push(`${route} ${res.status()}`);
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.addScriptTag({ path: resolve(modules, "axe-core/axe.min.js") });
