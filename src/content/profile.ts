@@ -229,6 +229,37 @@ export const ENGINEERING_FOCUS = [
   },
 ] as const;
 
+export const SKILL_GROUPS = [
+  { key: "AI", label: "AI & agent systems", article: "switching-ai-providers" },
+  {
+    key: "Languages",
+    label: "Programming languages & runtimes",
+    article: "building-a-native-pdf-engine",
+  },
+  { key: "Architecture", label: "Software architecture", article: "building-hauler-network" },
+  { key: "Backend", label: "Backend", article: "identifier-first-authentication" },
+  { key: "Data", label: "Data", article: "one-credit-ledger-three-payment-providers" },
+  { key: "Cloud & DevOps", label: "Infrastructure & DevOps", article: "monorepo-in-docker" },
+  { key: "Frontend", label: "Frontend", article: "lets0-next-to-tanstack" },
+  { key: "Mobile", label: "Mobile", article: "offline-vehicle-release" },
+  { key: "Testing", label: "Testing & quality", article: "benchmarking-pdf-renderers" },
+] as const;
+
+export function groupSkills(profile: IProfile) {
+  const items = profile.sections.techStack?.items ?? [];
+  return SKILL_GROUPS.map((group) => ({
+    ...group,
+    items: items.filter((item) => {
+      const category = ["graphql", "kafka"].includes(item.key)
+        ? "Architecture"
+        : item.key === "webassembly"
+          ? "Languages"
+          : item.categories[0];
+      return category === group.key;
+    }),
+  })).filter((group) => group.items.length);
+}
+
 export function resumeSummary(profile: IProfile) {
   return (profile.sections.about?.content ?? "").replaceAll("**", "").replace(/\s+/g, " ").trim();
 }
@@ -342,9 +373,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I started out running servers in 2016. In 2018 I moved into software engineering. Today I build **AI tools for clinicians** and **infrastructure for developers**.
+      content: `I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}**. I also created **PressJet**, the Rust engine behind my downloadable résumé.`,
+I designed and built the shared AI platform at OfficePuzzle, helped reduce deployment time by **${CAREER_IMPACT.deployment.value}** at Falabella, and created **PressJet**, a native Rust PDF engine that powers this portfolio’s résumé export. My earlier work in infrastructure informs how I approach reliability, performance and architecture.`,
       items: [],
     },
     techStack: {
@@ -715,10 +746,11 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Built the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing model selection, usage tracking and credits.
-- Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
-- Connected the assistant to clinical data through MCP tools and configurable skills.
-- Built scheduling features across web and mobile for providers, caregivers and administrators.`,
+              description: `- Designed and built the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, with a provider abstraction, model selection, usage metering and credit tracking.
+- Built the Appointment Note Generator with appointment data validation, configurable prompts and clinician review before adding a draft to the clinical record.
+- Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
+- Evaluated note generation across models using repeatable scenarios to guide model selection and workflow improvements.
+- Developed scheduling features across web and mobile and contributed to modernizing clinical template workflows.`,
               skills: ["TypeScript", "Nuxt", "Vue.js", "MongoDB", "AWS Bedrock", "MCP", "Docker"],
               isExpanded: true,
             },
@@ -742,7 +774,7 @@ At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to
               employmentType: "Full-time",
               icon: "code",
               description: `- Improved the CI/CD pipeline with the engineering team, cutting deployment time by ${CAREER_IMPACT.deployment.value}.
-- Traced bottlenecks in the SCC platform with product and engineering teams, then changed both the React UI and NestJS services.`,
+- Partnered with product and engineering teams to prioritize SCC platform performance improvements across the React UI and NestJS services.`,
               skills: [
                 "TypeScript",
                 "React",

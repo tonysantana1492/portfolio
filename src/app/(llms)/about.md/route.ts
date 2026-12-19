@@ -1,4 +1,4 @@
-import { PROFILE } from "@/content/profile";
+import { groupSkills, PROFILE } from "@/content/profile";
 
 const content = `# About
 
@@ -21,10 +21,12 @@ ${
 
 ## Tech Stack
 
-${
-  PROFILE.sections.techStack?.items?.map((item) => `- [${item.title}](${item.href})`)?.join("\n") ??
-  ""
-}\n`;
+${groupSkills(PROFILE)
+  .map(
+    ({ label, items }) =>
+      `### ${label}\n\n${items.map((item) => `- [${item.title}](${item.href})`).join("\n")}`
+  )
+  .join("\n\n")}\n`;
 
 export async function GET() {
   return new Response(content, {

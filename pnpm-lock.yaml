@@ -13,6 +13,7 @@ overrides:
   image-size@2: ^2.0.3
   source-map-js@1: ^1.2.2
   dompurify@3: ^3.5.0
+  zod@4: ^4.6.6
 
 importers:
 
@@ -53,7 +54,7 @@ importers:
         version: 1.11.19
       fumadocs-core:
         specifier: ^16.1.5
-        version: 16.5.1(@types/react@19.2.13)(lucide-react@0.543.0(react@19.2.9))(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(zod@4.3.6)
+        version: 16.5.1(@types/react@19.2.13)(lucide-react@0.543.0(react@19.2.9))(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       gray-matter:
         specifier: ^4.0.3
         version: 4.0.3
@@ -2136,7 +2137,7 @@ packages:
       react-dom: ^19.2.0
       react-router: 7.x.x
       waku: ^0.26.0 || ^0.27.0
-      zod: 4.x.x
+      zod: ^4.6.6
     peerDependenciesMeta:
       '@mixedbread/sdk':
         optional: true
@@ -3161,9 +3162,6 @@ packages:
     resolution: {integrity: sha512-mplynKqc1C2hTVYxd0PU2xQAc22TI1vShAYGksCCfxbn/dFwnHTNi1bvYsBTkhdUNtGIf5xNOg938rrSSYvS9A==}
     engines: {node: '>= 14.6'}
     hasBin: true
-
-  zod@4.3.6:
-    resolution: {integrity: sha512-rftlrkhHZOcjDwkGlnUtZZkvaPHCsDATp4pGpuOOMDaTdDDXF91wuVDJoWoPsKX/3YPQ5fHuF3STjcYyKr+Qhg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -5013,7 +5011,7 @@ snapshots:
       react: 19.2.9
       react-dom: 19.2.9(react@19.2.9)
 
-  fumadocs-core@16.5.1(@types/react@19.2.13)(lucide-react@0.543.0(react@19.2.9))(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)(zod@4.3.6):
+  fumadocs-core@16.5.1(@types/react@19.2.13)(lucide-react@0.543.0(react@19.2.9))(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
     dependencies:
       '@formatjs/intl-localematcher': 0.8.1
       '@orama/orama': 3.1.18
@@ -5040,7 +5038,6 @@ snapshots:
       next: 16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       react: 19.2.9
       react-dom: 19.2.9(react@19.2.9)
-      zod: 4.3.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6551,8 +6548,5 @@ snapshots:
   web-namespaces@2.0.1: {}
 
   yaml@2.8.2: {}
-
-  zod@4.3.6:
-    optional: true
 
   zwitch@2.0.4: {}

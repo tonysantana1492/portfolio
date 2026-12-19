@@ -1,4 +1,4 @@
-import { PROFILE, resumeProjects, resumeSummary } from "../src/content/profile.ts";
+import { groupSkills, PROFILE, resumeProjects, resumeSummary } from "../src/content/profile.ts";
 import { series, studies } from "../src/content/studies.ts";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -32,4 +32,25 @@ test("Published covers and article cross-links resolve locally", () => {
     for (const [, slug] of source.matchAll(/\]\(\/blog\/([a-z0-9-]+)[)#]/g))
       assert.ok(existsSync(`${dir + slug}.mdx`), `${filename} → ${slug}`);
   }
+});
+
+test("Skill groups preserve each skill once and link to published examples", () => {
+  const groups = groupSkills(PROFILE);
+  assert.equal(groups[0].key, "AI");
+  const expected = PROFILE.sections.techStack.items.map(({ key }) => key).sort();
+  const actual = groups.flatMap(({ items }) => items.map(({ key }) => key)).sort();
+  assert.deepEqual(actual, expected);
+  assert.equal(new Set(actual).size, actual.length);
+  for (const { article, items } of groups) {
+    assert.ok(existsSync(`src/content/blog/${article}.mdx`), article);
+    for (const item of items) assert.equal(new URL(item.href).protocol, "https:");
+  }
+});
+
+test("Career highlights appear in the shared summary without unpublished projects", () => {
+  const summary = resumeSummary(PROFILE);
+  assert.match(summary, /OfficePuzzle/);
+  assert.match(summary, /PressJet/);
+  assert.match(summary, /2018/);
+  assert.doesNotMatch(summary, /Hauler Network|FCE English/);
 });

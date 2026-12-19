@@ -1,4 +1,4 @@
-import { type IProfile, resumeProjects, resumeSummary } from "@/content/profile";
+import { groupSkills, type IProfile, resumeProjects, resumeSummary } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -99,15 +99,9 @@ ${skills ? `<p class="tools"><strong>Tools:</strong> ${skills}</p>` : ""}
     (project) =>
       `<article><h3>${escapeHtml(project.title)} · ${link(project.link, project.link.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</h3>${list((project.resumeHighlights ?? []).map(escapeHtml))}</article>`
   );
-  const groups = new Map<string, string[]>();
-  for (const item of sections.techStack?.items ?? []) {
-    const category = item.categories[0] ?? "Other";
-    groups.set(category, [...(groups.get(category) ?? []), item.title]);
-  }
-  const skills = Array.from(
-    groups,
-    ([group, items]) =>
-      `<p class="skill"><strong>${escapeHtml(group === "Languages" ? "Programming languages" : group)}:</strong> ${items.map(escapeHtml).join(", ")}</p>`
+  const skills = groupSkills(profile).map(
+    ({ label, items }) =>
+      `<p class="skill"><strong>${escapeHtml(label)}:</strong> ${items.map((item) => escapeHtml(item.title)).join(", ")}</p>`
   );
   return `<!doctype html>
 <html lang="en-US">

@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { SITE_INFO } from "@/config/site.config";
-import { PROFILE } from "@/content/profile";
+import { groupSkills, PROFILE } from "@/content/profile";
 import { getLLMText } from "@/lib/get-llm-text";
 import { getAllPosts } from "@/services/blog";
 
@@ -24,7 +24,12 @@ ${PROFILE.sections.socialLinks?.items.map((item) => `- [${item.title}](${item.hr
 
 ### Tech Stack
 
-${PROFILE.sections.techStack?.items.map((item) => `- [${item.title}](${item.href})`).join("\n")}\n`;
+${groupSkills(PROFILE)
+  .map(
+    ({ label, items }) =>
+      `#### ${label}\n\n${items.map((item) => `- [${item.title}](${item.href})`).join("\n")}`
+  )
+  .join("\n\n")}\n`;
 
 const experienceText = `## Experience
 
@@ -61,7 +66,7 @@ async function getBlogContent() {
       async (item) =>
         `---\ntitle: "${item.metadata.title}"\ndescription: "${
           item.metadata.description
-        }"\nlast_updated: "${dayjs(item.metadata.updatedAt).format(
+        }"\nlast_updated: "${dayjs(item.metadata.updatedAt || item.metadata.createdAt).format(
           "MMMM D, YYYY"
         )}"\nsource: "${SITE_INFO.url}/blog/${item.slug}"\n---\n\n${await getLLMText(item)}`
     )

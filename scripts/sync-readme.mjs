@@ -7,6 +7,7 @@ import {
   CAREER_START_YEAR,
   ENGINEERING_FOCUS,
   FEATURED_ARTICLES,
+  groupSkills,
   PROFILE,
 } from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
@@ -288,20 +289,39 @@ for (const school of sections.educations.items) {
   lines.push("");
 }
 lines.push("<details>", "<summary>Technical skills from the résumé</summary>", "");
-const groups = new Map();
-for (const tech of sections.techStack.items) {
-  const category = tech.categories[0] ?? "Other";
-  if (!groups.has(category)) groups.set(category, []);
-  groups.get(category).push(tech);
-}
 lines.push("| Area | Technologies |", "| --- | --- |");
-for (const [category, technologies] of groups) {
+for (const { label: category, items: technologies } of groupSkills(PROFILE)) {
   lines.push(
     `| ${category} | ${technologies.map((tech) => techIcon(tech) + link(tech.title, tech.href)).join(" · ")} |`
   );
 }
 
-lines.push("", "</details>", "");
+lines.push("", "</details>", "", "## Development", "");
+lines.push(
+  "<details>",
+  "<summary>Local setup and quality checks</summary>",
+  "",
+  "Prerequisites: Node.js 24 and pnpm 10. No private credentials are needed to build the portfolio or generate the résumé.",
+  "",
+  "```sh",
+  "pnpm install --frozen-lockfile",
+  "pnpm dev",
+  "```",
+  "",
+  "Open [localhost:3000](http://localhost:3000).",
+  "",
+  "```sh",
+  "pnpm check          # Lint, TypeScript, tests and README synchronization",
+  "pnpm build          # Production build",
+  "pnpm start          # Serve the production build",
+  "```",
+  "",
+  "- [Content and résumé maintenance](docs/readme-sync.md)",
+  "- [Engineering checks and architecture](docs/engineering-review.md)",
+  "",
+  "</details>",
+  ""
+);
 
 lines.push(
   "---",

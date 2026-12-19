@@ -2,7 +2,7 @@
 
 The repository overview is generated from the same sources used by the public website.
 
-- `src/content/profile.ts`: biography, career impact, engineering focus, projects, experience, résumé skills, education and contact links.
+- `src/content/profile.ts`: biography, career impact, engineering focus, projects, experience, résumé skills and their shared grouping (through `groupSkills`), education and contact links.
 - `src/content/pressjet.ts`: PressJet summary and measurements.
 - `src/content/tech-icons.ts`: the vector paths used by the résumé's technology tiles. Generated SVGs preserve the source artwork and colors. Monochrome marks use a neutral color so they remain visible on both GitHub themes.
 - `src/services/blog.ts` and `src/content/blog/*.mdx`: article titles, descriptions and covers. The homepage and README share the featured order in `FEATURED_ARTICLES` in `profile.ts`.

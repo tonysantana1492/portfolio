@@ -1,19 +1,7 @@
 import { Row, SectionHeader } from "@/components/shared/blueprint";
-import type { IProfile, TechStack as TechStackItem } from "@/content/profile";
+import { groupSkills, type IProfile } from "@/content/profile";
 import { TECH_ICONS } from "@/content/tech-icons";
 import { cn } from "@/lib/utils";
-
-const applications: Record<string, [string, string]> = {
-  Languages: ["Languages & runtimes", "building-a-native-pdf-engine"],
-  Frontend: ["Frontend", "lets0-next-to-tanstack"],
-  Backend: ["Backend", "identifier-first-authentication"],
-  Data: ["Data", "one-credit-ledger-three-payment-providers"],
-  Mobile: ["Mobile", "offline-vehicle-release"],
-  "Cloud & DevOps": ["Infrastructure & DevOps", "monorepo-in-docker"],
-  AI: ["AI & agent systems", "switching-ai-providers"],
-  Testing: ["Core engineering", "benchmarking-pdf-renderers"],
-  Architecture: ["Software architecture", "building-hauler-network"],
-};
 
 /** `compact` is the résumé version: no marquee, no counts, smaller tiles. */
 export function TeckStack({
@@ -28,27 +16,11 @@ export function TeckStack({
   const techStack = profile.sections.techStack;
   const items = techStack?.items ?? [];
 
-  const groups = new Map<string, TechStackItem[]>();
-  for (const item of items) {
-    const group = ["graphql", "kafka"].includes(item.key)
-      ? "Architecture"
-      : item.key === "webassembly"
-        ? "Languages"
-        : (item.categories[0] ?? "Other");
-    groups.set(group, [...(groups.get(group) ?? []), item]);
-  }
+  const groups = groupSkills(profile);
 
   return (
     <section id={techStack?.id}>
-      <SectionHeader
-        index={index}
-        title={techStack?.name ?? "Tech Stack"}
-        aside={
-          compact ? undefined : (
-            <span className="font-mono text-muted-foreground text-xs">{items.length} tools</span>
-          )
-        }
-      />
+      <SectionHeader index={index} title={techStack?.name ?? "Tech Stack"} />
 
       {!compact && (
         <Row innerClassName="bp-marquee-wrap overflow-hidden bg-surface py-3.5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
@@ -66,7 +38,7 @@ export function TeckStack({
         </Row>
       )}
 
-      {[...groups.entries()].map(([group, groupItems]) => (
+      {groups.map(({ key: group, label, article, items: groupItems }) => (
         <Row key={group} innerClassName="grid grid-cols-[150px_minmax(0,1fr)] max-sm:grid-cols-1">
           <div
             className={cn(
@@ -75,20 +47,15 @@ export function TeckStack({
             )}
           >
             <span className="font-medium font-mono text-foreground/90 text-xs uppercase tracking-[0.08em]">
-              {applications[group]?.[0] ?? group}
+              {label}
             </span>
-            {applications[group] && (
+            {article && (
               <a
-                href={`/blog/${applications[group][1]}`}
+                href={`/blog/${article}`}
                 className="py-1 text-brand text-xs underline underline-offset-4"
               >
                 Read example →
               </a>
-            )}
-            {!compact && (
-              <span className="font-mono text-[11px] text-muted-foreground">
-                {groupItems.length} {groupItems.length === 1 ? "tool" : "tools"}
-              </span>
             )}
           </div>
           <ul className={cn("flex flex-wrap", compact ? "gap-1.5 px-3 py-2.5" : "gap-2 p-3")}>

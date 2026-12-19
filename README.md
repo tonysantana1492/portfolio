@@ -18,9 +18,9 @@ Miami, USA | In technology since 2016
 
 ## Summary
 
-I started out running servers in 2016. In 2018 I moved into software engineering. Today I build **AI tools for clinicians** and **infrastructure for developers**.
+I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **70%**. I also created **PressJet**, the Rust engine behind my downloadable résumé.
+I designed and built the shared AI platform at OfficePuzzle, helped reduce deployment time by **70%** at Falabella, and created **PressJet**, a native Rust PDF engine that powers this portfolio’s résumé export. My earlier work in infrastructure informs how I approach reliability, performance and architecture.
 
 **70%** less deployment time at Falabella &nbsp; | &nbsp; **3** AI providers integrated at OfficePuzzle
 
@@ -86,10 +86,11 @@ I use this site to share engineering decisions, publish reusable components and 
 
 **Senior Software Engineer** · 09.2024 – Present
 
-- Built the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, centralizing model selection, usage tracking and credits.
-- Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
-- Connected the assistant to clinical data through MCP tools and configurable skills.
-- Built scheduling features across web and mobile for providers, caregivers and administrators.
+- Designed and built the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, with a provider abstraction, model selection, usage metering and credit tracking.
+- Built the Appointment Note Generator with appointment data validation, configurable prompts and clinician review before adding a draft to the clinical record.
+- Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
+- Evaluated note generation across models using repeatable scenarios to guide model selection and workflow improvements.
+- Developed scheduling features across web and mobile and contributed to modernizing clinical template workflows.
 
 ### Falabella
 
@@ -98,7 +99,7 @@ I use this site to share engineering decisions, publish reusable components and 
 **Senior Software Engineer** · 11.2023 – 08.2024
 
 - Improved the CI/CD pipeline with the engineering team, cutting deployment time by 70%.
-- Traced bottlenecks in the SCC platform with product and engineering teams, then changed both the React UI and NestJS services.
+- Partnered with product and engineering teams to prioritize SCC platform performance improvements across the React UI and NestJS services.
 
 ### Cuban Air Navigation Company
 
@@ -176,14 +177,40 @@ Why naive pagination gets slower with every page, how PressJet lays out only wha
 
 | Area | Technologies |
 | --- | --- |
-| Languages | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · [SQL](https://www.postgresql.org/docs/current/sql.html) · <img src="docs/readme/icons/python.svg" alt="" width="18" /> [Python](https://www.python.org/) |
+| AI & agent systems | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) · <img src="docs/readme/icons/gemini.svg" alt="" width="18" /> [Gemini](https://ai.google.dev/) |
+| Programming languages & runtimes | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · [SQL](https://www.postgresql.org/docs/current/sql.html) · <img src="docs/readme/icons/python.svg" alt="" width="18" /> [Python](https://www.python.org/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
+| Software architecture | <img src="docs/readme/icons/graphql.svg" alt="" width="18" /> [GraphQL](https://graphql.org/) · [Apache Kafka](https://kafka.apache.org/) |
+| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · [Express](https://expressjs.com/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) |
+| Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mysql.svg" alt="" width="18" /> [MySQL](https://www.mysql.com/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) · [Elasticsearch](https://www.elastic.co/elasticsearch) · [Kibana](https://www.elastic.co/kibana) |
+| Infrastructure & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · [GCP](https://cloud.google.com/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/kubernetes.svg" alt="" width="18" /> [Kubernetes](https://kubernetes.io/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) · <img src="docs/readme/icons/linux.svg" alt="" width="18" /> [Linux](https://www.kernel.org/) · <img src="docs/readme/icons/git.svg" alt="" width="18" /> [Git](https://git-scm.com/) |
 | Frontend | <img src="docs/readme/icons/react.svg" alt="" width="18" /> [React](https://react.dev/) · <img src="docs/readme/icons/next-js.svg" alt="" width="18" /> [Next.js](https://nextjs.org/) · <img src="docs/readme/icons/vue-js.svg" alt="" width="18" /> [Vue.js](https://vuejs.org/) · <img src="docs/readme/icons/nuxt.svg" alt="" width="18" /> [Nuxt](https://nuxt.com/) · <img src="docs/readme/icons/astro.svg" alt="" width="18" /> [Astro](https://astro.build/) · <img src="docs/readme/icons/tailwind-css.svg" alt="" width="18" /> [Tailwind CSS](https://tailwindcss.com/) · <img src="docs/readme/icons/redux.svg" alt="" width="18" /> [Redux](https://redux.js.org/) |
 | Mobile | <img src="docs/readme/icons/react-native.svg" alt="" width="18" /> [React Native](https://reactnative.dev/) · <img src="docs/readme/icons/expo.svg" alt="" width="18" /> [Expo](https://expo.dev/) |
-| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · [Express](https://expressjs.com/) · <img src="docs/readme/icons/graphql.svg" alt="" width="18" /> [GraphQL](https://graphql.org/) · [Apache Kafka](https://kafka.apache.org/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
-| Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mysql.svg" alt="" width="18" /> [MySQL](https://www.mysql.com/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) · [Elasticsearch](https://www.elastic.co/elasticsearch) · [Kibana](https://www.elastic.co/kibana) |
-| Cloud & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · [GCP](https://cloud.google.com/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/kubernetes.svg" alt="" width="18" /> [Kubernetes](https://kubernetes.io/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) · <img src="docs/readme/icons/linux.svg" alt="" width="18" /> [Linux](https://www.kernel.org/) · <img src="docs/readme/icons/git.svg" alt="" width="18" /> [Git](https://git-scm.com/) |
-| AI | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) · <img src="docs/readme/icons/gemini.svg" alt="" width="18" /> [Gemini](https://ai.google.dev/) |
-| Testing | [Jest](https://jestjs.io/) · [Vitest](https://vitest.dev/) · [Cypress](https://www.cypress.io/) · [Playwright](https://playwright.dev/) |
+| Testing & quality | [Jest](https://jestjs.io/) · [Vitest](https://vitest.dev/) · [Cypress](https://www.cypress.io/) · [Playwright](https://playwright.dev/) |
+
+</details>
+
+## Development
+
+<details>
+<summary>Local setup and quality checks</summary>
+
+Prerequisites: Node.js 24 and pnpm 10. No private credentials are needed to build the portfolio or generate the résumé.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:3000](http://localhost:3000).
+
+```sh
+pnpm check          # Lint, TypeScript, tests and README synchronization
+pnpm build          # Production build
+pnpm start          # Serve the production build
+```
+
+- [Content and résumé maintenance](docs/readme-sync.md)
+- [Engineering checks and architecture](docs/engineering-review.md)
 
 </details>
 

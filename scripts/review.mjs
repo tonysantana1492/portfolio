@@ -211,6 +211,32 @@ try {
   await browser.close();
 }
 writeFileSync("review/axe.json", JSON.stringify(evidence, null, 2));
+if (candidate) {
+  for (const [url, expectedStatus] of [
+    ["/api/export/pdf", 400],
+    ["/api/export/pdf?slug=unknown", 404],
+    ["/api/export/word", 404],
+  ]) {
+    const response = await fetch(root + url);
+    if (response.status !== expectedStatus) failures.push(`${url}: ${response.status}`);
+    await response.body?.cancel();
+  }
+  for (const [url, type, expected] of [
+    ["/sitemap.xml", "xml", "/resume/tony-santana"],
+    ["/blog/rss", "xml", "building-a-native-pdf-engine"],
+    ["/llms.txt", "markdown", "/resume/tony-santana.mdx"],
+    ["/resume/tony-santana.mdx", "markdown", "AI & agent systems"],
+    ["/about.md", "markdown", "AI & agent systems"],
+  ]) {
+    const response = await fetch(root + url);
+    if (
+      !response.ok ||
+      !response.headers.get("content-type")?.includes(type) ||
+      !(await response.text()).includes(expected)
+    )
+      failures.push(`Machine-readable endpoint: ${url}`);
+  }
+}
 const pdf = await fetch(`${root}/api/export/pdf?slug=tony-santana`);
 if (pdf.ok) {
   writeFileSync("review/resume.pdf", new Uint8Array(await pdf.arrayBuffer()));
@@ -221,6 +247,26 @@ if (pdf.ok) {
     )
   )
     failures.push("PDF reading order");
+  if (candidate) {
+    const info = execFileSync("pdfinfo", ["review/resume.pdf"], { encoding: "utf8" });
+    const fonts = execFileSync("pdffonts", ["review/resume.pdf"], { encoding: "utf8" });
+    if (!/Tagged:\s+yes/.test(info) || !/Pages:\s+2\b/.test(info))
+      failures.push("Tagged two-page résumé");
+    const fontRows = fonts.trim().split("\n").slice(2);
+    if (!fontRows.length || fontRows.some((row) => !/yes\s+yes\s+yes\s+\d+\s+\d+\s*$/.test(row)))
+      failures.push("PDF embedded fonts and Unicode mapping");
+    if (
+      !/no-store/.test(pdf.headers.get("cache-control") ?? "") ||
+      !pdf.headers.get("content-type")?.includes("application/pdf")
+    )
+      failures.push("PDF response headers");
+    if (/Hauler Network|FCE English|^Languages$/m.test(text))
+      failures.push("Unwanted résumé sections");
+    console.log(
+      "PRESSJET PDF",
+      JSON.stringify({ tagged: /Tagged:\s+yes/.test(info), pages: 2, fonts: fontRows.length })
+    );
+  }
 } else failures.push(`PDF ${pdf.status}`);
 console.log("CHECKS", JSON.stringify(failures).slice(0, 900));
 for (const [mode, run] of [
