@@ -3,8 +3,9 @@ import type { NextConfig } from "next";
 import path from "path";
 
 const nextConfig: NextConfig = {
-  // External packages for serverless functions in Next.js 16
-  serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
+  outputFileTracingIncludes: {
+    "/api/export/pdf": ["./public/pressjet/pressjet.wasm", "./public/fonts/pressjet/*.ttf"],
+  },
 
   // Experimental features for Next.js 16
   experimental: {
@@ -73,7 +74,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/resume/:slug.mdx",
-        destination: "/resume.mdx/:slug",
+        destination: "/cv.mdx/:slug",
       },
     ];
   },

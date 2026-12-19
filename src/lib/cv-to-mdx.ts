@@ -6,7 +6,7 @@ import type {
   SocialLink,
   TechStack,
 } from "@/content/profile";
-import { resumeProjects } from "@/content/profile";
+import { resumeProjects, resumeSummary } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 import { formatPhoneNumber } from "@/lib/string";
 
@@ -89,7 +89,7 @@ export function cvToMdx(profile: IProfile) {
   lines.push("</Center>");
   lines.push("");
 
-  lines.push("## Summary", "", esc(profile.resume.summary), "");
+  lines.push("## Summary", "", esc(resumeSummary(profile)), "");
 
   // ===== Tech Stack =====
   const techSec = profile.sections?.techStack;

@@ -1,27 +1,21 @@
-import path from "node:path";
-import { getMDXData } from "@/services/blog";
-
-export type CvMetadata = {
-  title: string;
-  description: string;
-  image?: string;
-  category?: string;
-  new?: boolean;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type Cv = {
-  metadata: CvMetadata;
-  slug: string;
-  content: string;
-};
+import { PROFILE, resumeSummary } from "@/content/profile";
 
 export function getAllCVs() {
-  return getMDXData(path.join(process.cwd(), "src/content/resume")).sort(
-    (a, b) => new Date(b.metadata.createdAt).getTime() - new Date(a.metadata.createdAt).getTime()
-  );
+  return [
+    {
+      slug: PROFILE.resume.slug,
+      metadata: {
+        title: PROFILE.displayName,
+        description: resumeSummary(PROFILE),
+        image: "/images/resume/tony-santana-cv.webp",
+        createdAt: PROFILE.dateCreated,
+        updatedAt: PROFILE.dateUpdated,
+      },
+    },
+  ];
 }
+
+export type Cv = ReturnType<typeof getAllCVs>[number];
 
 export function getCvBySlug(slug: string) {
   return getAllCVs().find((cv) => cv.slug === slug);

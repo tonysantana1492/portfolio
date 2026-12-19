@@ -22,3 +22,9 @@ The workflow validates pull requests and regenerates the documentation after pus
 The README emphasizes engineering work, with the résumé’s technical skills available in a collapsed reference. Historical article covers retain the measurements printed on them.
 
 Navigation, engineering topics and social links use linked SVG badges in the same generated directory. The script renders Lucide icons locally and reads labels and destinations from the site data. Each engineering badge opens its corresponding article.
+
+## Résumé downloads
+
+Edit `src/content/profile.ts` for portfolio and résumé data. The summary comes from `sections.about.content`, with Markdown emphasis removed for plain text. The résumé selects projects with a `resumeDescription` and excludes projects marked `coming-soon`. Credentials live under `resume.credentials`. There is no separate résumé document to maintain.
+
+Both download buttons render the print template with PressJet in a browser worker. If the worker fails, the server renders the same template and returns a fresh PDF with caching disabled. The server may reuse the compiled engine and font data. Do not commit generated PDFs. Run the normal dev or build script to copy the WebAssembly engine before testing downloads.

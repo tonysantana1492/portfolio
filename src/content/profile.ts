@@ -135,7 +135,7 @@ export interface Metadata {
 
 export interface IProfile {
   resume: {
-    summary: string;
+    slug: string;
     credentials: { name: string; url?: string }[];
   };
   id: string;
@@ -207,6 +207,10 @@ export const ENGINEERING_FOCUS = [
   },
 ] as const;
 
+export function resumeSummary(profile: IProfile) {
+  return (profile.sections.about?.content ?? "").replaceAll("**", "").replace(/\s+/g, " ").trim();
+}
+
 export function resumeProjects(profile: IProfile) {
   const projects = profile.sections.projects;
   if (!projects?.visible) return [];
@@ -217,13 +221,13 @@ export function resumeProjects(profile: IProfile) {
 
 export const PROFILE: IProfile = {
   resume: {
-    summary: `Senior software engineer with experience in clinical software, retail platforms and developer tools. At OfficePuzzle, I build AI tools that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by ${CAREER_IMPACT.deployment.value} through CI/CD improvements.`,
+    slug: "tony-santana",
     credentials: [{ name: "Scrum Foundation Professional Certificate" }],
   },
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-07",
+  dateUpdated: "2026-12-19",
   dateDeleted: "",
   isActive: true,
 
@@ -316,9 +320,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I started out running networks in **2016** and moved into software engineering in **2018**. Since then, I’ve worked on retail platforms, clinical software and tools for other developers.
+      content: `Senior software engineer with experience in **clinical software**, **retail platforms** and **developer tools**.
 
-At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. PressJet grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?`,
+At OfficePuzzle, I build **AI tools** that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}** through CI/CD improvements.`,
       items: [],
     },
     techStack: {

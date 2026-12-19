@@ -299,7 +299,7 @@ lines.push(
   "",
   [
     badge("blog", "Blog", "/blog", BookOpen, "#163955"),
-    badge("resume", "Résumé", "/resume/tony-santana", FileText, "#163955"),
+    badge("resume", "Résumé", `/resume/${PROFILE.resume.slug}`, FileText, "#163955"),
     ...sections.socialLinks.items
       .filter((social) => !["LinkedIn", "GitHub"].includes(social.title))
       .map((social) => {

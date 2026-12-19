@@ -1,62 +1,48 @@
-import chromium from "@sparticuz/chromium";
-import { type NextRequest, NextResponse } from "next/server";
-import puppeteer, { type Browser } from "puppeteer-core";
-import { SITE_INFO } from "@/config/site.config";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { PROFILE } from "@/content/profile";
+import { createResumeEngine, FONT_FACES } from "@/lib/resume-engine";
+import { buildResumeHtml } from "@/lib/resume-print-html";
 import { getCvBySlug } from "@/services/resume";
 
 export const maxDuration = 60;
 
-async function launchBrowser(): Promise<Browser> {
-  if (process.env.VERCEL_ENV) {
-    return puppeteer.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: "shell",
-    });
-  }
-
-  const local = await import("puppeteer");
-  return local.default.launch({ headless: true });
+// Cache only the compiled engine and fonts, never a rendered résumé.
+async function loadAssets() {
+  const root = join(process.cwd(), "public");
+  const [module, ...fonts] = await Promise.all([
+    readFile(join(root, "pressjet/pressjet.wasm")).then((bytes) =>
+      WebAssembly.compile(new Uint8Array(bytes))
+    ),
+    ...FONT_FACES.map(({ file }) =>
+      readFile(join(root, "fonts/pressjet", file + ".ttf"), "base64")
+    ),
+  ]);
+  return { module, fonts };
 }
+let assets: ReturnType<typeof loadAssets> | undefined;
 
-export async function GET(request: NextRequest) {
-  const slug = request.nextUrl.searchParams.get("slug");
-  if (!slug) {
-    return NextResponse.json({ error: "Slug is required" }, { status: 400 });
-  }
-  if (!getCvBySlug(slug)) {
-    return NextResponse.json({ error: "Résumé not found" }, { status: 404 });
-  }
-
-  let browser: Browser | undefined;
+export async function GET(request: Request) {
+  const slug = new URL(request.url).searchParams.get("slug");
+  if (!slug) return Response.json({ error: "Slug is required" }, { status: 400 });
+  if (!getCvBySlug(slug)) return Response.json({ error: "Résumé not found" }, { status: 404 });
   try {
-    const origin =
-      process.env.APP_URL ??
-      (process.env.VERCEL_ENV ? SITE_INFO.url : `http://localhost:${process.env.PORT ?? 3000}`);
-    const url = new URL(`/print/${encodeURIComponent(slug)}`, origin);
-    browser = await launchBrowser();
-    const page = await browser.newPage();
-    const printResponse = await page.goto(url.href, {
-      waitUntil: "networkidle2",
-      timeout: 20_000,
+    assets ??= loadAssets().catch((error) => {
+      assets = undefined;
+      throw error;
     });
-    if (!printResponse?.ok() || page.url() !== url.href) {
-      return NextResponse.json({ error: "The print page could not be loaded" }, { status: 502 });
-    }
-
-    const pdf = await page.pdf({ printBackground: true });
-    return new NextResponse(Buffer.from(pdf), {
+    const { module, fonts } = await assets;
+    const render = createResumeEngine(module, fonts);
+    const { pdf } = await render(buildResumeHtml(PROFILE));
+    return new Response(new Uint8Array(pdf), {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": 'inline; filename="page-output.pdf"',
+        "Cache-Control": "private, no-store",
+        "Content-Disposition": `attachment; filename="${PROFILE.resume.slug}.pdf"`,
       },
     });
   } catch (error) {
-    console.error(error);
-    return new NextResponse("An error occurred while generating the PDF.", {
-      status: 500,
-    });
-  } finally {
-    await browser?.close();
+    console.error("PressJet résumé generation failed", error);
+    return Response.json({ error: "Could not generate résumé" }, { status: 500 });
   }
 }

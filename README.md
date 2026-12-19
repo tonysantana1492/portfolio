@@ -18,9 +18,9 @@ Miami, USA | In technology since 2016
 
 ## Summary
 
-I started out running networks in **2016** and moved into software engineering in **2018**. Since then, I’ve worked on retail platforms, clinical software and tools for other developers.
+Senior software engineer with experience in **clinical software**, **retail platforms** and **developer tools**.
 
-At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. PressJet grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?
+At OfficePuzzle, I build **AI tools** that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by **70%** through CI/CD improvements.
 
 **70%** less deployment time at Falabella &nbsp; | &nbsp; **2,000+** devices covered by IT inventory
 

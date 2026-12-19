@@ -1,4 +1,4 @@
-import { type IProfile, resumeProjects } from "@/content/profile";
+import { type IProfile, resumeProjects, resumeSummary } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -119,7 +119,7 @@ ${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${ski
 <p>${contacts.join(" · ")}</p>
 <p>${escapeHtml(email)} · ${link(profile.website, profile.website.replace(/^https?:\/\//, ""))}</p>
 </header>
-<section><h2>Summary</h2><p>${escapeHtml(profile.resume.summary)}</p></section>
+<section><h2>Summary</h2><p>${escapeHtml(resumeSummary(profile))}</p></section>
 <section><h2>Education</h2>${education.join("")}</section>
 <section><h2>Experience</h2>${jobs.join("")}</section>
 ${projects.length ? `<section><h2>Selected Projects</h2>${projects.join("")}</section>` : ""}

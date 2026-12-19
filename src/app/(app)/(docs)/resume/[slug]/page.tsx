@@ -15,7 +15,13 @@ import { LLMCopyButton } from "@/components/ai/page-actions";
 import { LogoConstruction } from "@/components/header/logo";
 import { BandSeparator, Eyebrow, Row, SectionHeader } from "@/components/shared/blueprint";
 import { SITE_INFO } from "@/config/site.config";
-import { CAREER_IMPACT, CAREER_START_YEAR, PROFILE, resumeProjects } from "@/content/profile";
+import {
+  CAREER_IMPACT,
+  CAREER_START_YEAR,
+  PROFILE,
+  resumeProjects,
+  resumeSummary,
+} from "@/content/profile";
 import { type Cv, getAllCVs, getCvBySlug } from "@/services/resume";
 
 export async function generateStaticParams() {
@@ -189,7 +195,7 @@ export default async function Page({
         <>
           <SectionHeader index="01" title="Summary" id="summary" />
           <Row innerClassName="px-4 py-4 text-sm leading-6">
-            <p>{profile.resume.summary}</p>
+            <p>{resumeSummary(profile)}</p>
           </Row>
           <BandSeparator />
         </>
@@ -231,6 +237,21 @@ export default async function Page({
       {profile.sections.educations && (
         <>
           <Educations profile={profile} index={projects.length ? "05" : "04"} detailed />
+          <BandSeparator />
+        </>
+      )}
+      {profile.resume.credentials.length > 0 && (
+        <>
+          <SectionHeader
+            index={projects.length ? "06" : "05"}
+            title="Certifications"
+            id="certifications"
+          />
+          <Row innerClassName="px-4 py-4 text-sm leading-6">
+            {profile.resume.credentials.map(({ name, url }) => (
+              <p key={name}>{url ? <Link href={url}>{name}</Link> : name}</p>
+            ))}
+          </Row>
           <BandSeparator />
         </>
       )}
