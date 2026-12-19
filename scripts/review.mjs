@@ -58,6 +58,7 @@ try {
             v.nodes.length,
             v.nodes[0].target,
             v.nodes[0].failureSummary,
+            v.nodes.map(n=>[n.html.slice(0,100),n.failureSummary?.slice(0,180)]),
           ])
         );
         evidence.push({ route, theme, width, issues });
@@ -66,7 +67,7 @@ try {
           i,
           theme,
           width,
-          JSON.stringify(issues.map((v) => [v[0], v[2], v[3]])).slice(0, 420)
+          JSON.stringify(issues.map((v) => [v[0], v[2], v[5]])).slice(0, 1700)
         );
       }
     }

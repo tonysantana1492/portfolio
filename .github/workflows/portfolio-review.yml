@@ -41,11 +41,13 @@ jobs:
       - name: Browser, PDF and Lighthouse checks
         run: |
           mkdir review
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           cp "$RUNNER_TEMP/review.mjs" scripts/review.mjs
           npm install --prefix "$RUNNER_TEMP/audit" --no-audit --no-fund --ignore-scripts lighthouse@12.8.2 axe-core@4.11.0
           export CHROME_PATH="$(which google-chrome)"
           pnpm start > "$RUNNER_TEMP/site.log" 2>&1 &
           curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://localhost:3000/ >/dev/null
+          pnpm audit --prod --audit-level high > review/advisories.txt || cat review/advisories.txt
           node scripts/review.mjs "$RUNNER_TEMP/audit/node_modules"
       - uses: actions/upload-artifact@v4
         if: always()
@@ -53,6 +55,3 @@ jobs:
           name: portfolio-${{ matrix.version }}
           path: review/
           retention-days: 14
-      - name: Check production dependency advisories
-        continue-on-error: true
-        run: pnpm audit --prod --audit-level high
