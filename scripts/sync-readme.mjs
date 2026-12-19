@@ -1,3 +1,6 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
 import { PRESSJET } from "../src/content/pressjet.ts";
 import {
   CAREER_IMPACT,
@@ -10,6 +13,18 @@ import { getAllPosts } from "../src/services/blog.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  ArrowUpRight,
+  BookOpen,
+  BrainCircuit,
+  CodeXml,
+  Cpu,
+  FileText,
+  Github,
+  Globe,
+  Layers,
+  Linkedin,
+} from "lucide-react";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 process.chdir(root);
@@ -70,6 +85,48 @@ function period(value) {
   return `${value.start} – ${value.end ?? "Present"}`;
 }
 
+// Standalone badges use only local SVG artwork, including in GitHub's image proxy.
+function badge(key, label, href, icon, color = "#163955", hint = label) {
+  const slug = key.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+  const path = `${iconDir}/badge-${slug}.svg`;
+  const width =
+    48 +
+    Math.ceil(
+      [...label].reduce((sum, c) => sum + (/[ilI .]/.test(c) ? 4 : /[mwMW&]/.test(c) ? 11 : 7.8), 0)
+    );
+  const symbol = renderToStaticMarkup(
+    createElement(icon, {
+      x: 13,
+      y: 9,
+      size: 16,
+      color: "#ffffff",
+      strokeWidth: 1.9,
+    })
+  );
+  output.set(
+    path,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="34" viewBox="0 0 ${width} 34">
+<title>${html(label)}</title>
+<rect x=".5" y=".5" width="${width - 1}" height="33" rx="16.5" fill="${color}" stroke="#ffffff" stroke-opacity=".3"/>
+${symbol}
+<text x="${(width + 21) / 2}" y="21.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#ffffff">${html(label)}</text>
+</svg>\n`
+  );
+  return `<a href="${html(url(href))}" title="${html(hint)}">${image(path, label, width)}</a>`;
+}
+
+const socialStyles = {
+  LinkedIn: [Linkedin, "#075fa5"],
+  GitHub: [Github, "#242932"],
+  X: [ArrowUpRight, "#17191d"],
+  DEV: [CodeXml, "#293446"],
+};
+const focusStyles = {
+  ai: [BrainCircuit, "#075985"],
+  documents: [Cpu, "#115e59"],
+  platforms: [Layers, "#394b80"],
+};
+
 const sections = PROFILE.sections;
 const posts = getAllPosts();
 const lines = [
@@ -83,16 +140,20 @@ const lines = [
   "",
   `**${PROFILE.jobTitle}**`,
   "",
-  `${PROFILE.address} · Working in technology since ${CAREER_START_YEAR}`,
+  `${PROFILE.address} | In technology since ${CAREER_START_YEAR}`,
   "",
   [
-    link("Portfolio", site),
-    link("Blog", "/blog"),
-    link("Résumé", "/resume/tony-santana"),
-    ...(sections.socialLinks?.items ?? [])
-      .filter((social) => ["GitHub", "LinkedIn"].includes(social.title))
-      .map((social) => link(social.title, social.href)),
-  ].join(" · "),
+    badge("portfolio", "Portfolio", site, Globe, "#036693"),
+    badge("blog", "Blog", "/blog", BookOpen),
+    badge("resume", "Résumé", "/resume/tony-santana", FileText),
+  ].join(" "),
+  "",
+  ENGINEERING_FOCUS.map((area) => {
+    if (!posts.some((post) => post.slug === area.article))
+      throw new Error("Missing article: " + area.article);
+    const [icon, color] = focusStyles[area.key] ?? [ArrowUpRight, "#163955"];
+    return badge(area.key, area.title, "/blog/" + area.article, icon, color, area.text);
+  }).join(" "),
   "",
   "</div>",
   "",
@@ -100,24 +161,9 @@ const lines = [
   "",
   sections.about.content,
   "",
-  ...Object.values(CAREER_IMPACT).map((fact) => `- **${fact.value}** · ${fact.label}`),
-  "",
-  "### Engineering focus",
-  "",
-  ...ENGINEERING_FOCUS.map((area) => {
-    if (!posts.some((post) => post.slug === area.article)) {
-      throw new Error(`Missing engineering case study: ${area.article}`);
-    }
-    return `- **${link(area.title, `/blog/${area.article}`)}** — ${area.text}`;
-  }),
-  "",
-  "## PressJet",
-  "",
-  PRESSJET.description,
-  "",
-  ...PRESSJET.facts.map((fact) => `- **${fact.value}** · ${fact.label}`),
-  "",
-  link("PressJet website", PRESSJET.url),
+  Object.values(CAREER_IMPACT)
+    .map((fact) => `**${fact.value}** ${fact.label}`)
+    .join(" &nbsp; | &nbsp; "),
   "",
   `## ${sections.projects.name}`,
   "",
@@ -133,7 +179,21 @@ for (const project of sections.projects.items) {
     "",
     project.description ?? "",
     "",
-    `**Technologies** · ${project.skills.join(" · ")}`,
+    ...(project.id === "pressjet"
+      ? [
+          "<details><summary>PressJet benchmarks and capabilities</summary>",
+          "",
+          PRESSJET.description,
+          "",
+          "| Measurement | Result |",
+          "| --- | --- |",
+          ...PRESSJET.facts.map((fact) => `| ${fact.label} | **${fact.value}** |`),
+          "",
+          "</details>",
+          "",
+        ]
+      : []),
+    project.skills.map((skill) => "`" + skill + "`").join(" "),
     ""
   );
 }
@@ -198,20 +258,20 @@ for (const [category, technologies] of groups) {
 lines.push("", "</details>", "");
 
 lines.push(
-  "## Contact",
-  "",
-  sections.socialLinks.items
-    .map(
-      (social) =>
-        linkedImage(asset(social.icon), social.title, social.href, 24) +
-        " " +
-        link(social.title, social.href)
-    )
-    .join(" · "),
-  "",
   "---",
   "",
-  "This README and its technology icons are generated from the portfolio source. See [README maintenance](docs/readme-sync.md).",
+  '<div align="center">',
+  "",
+  sections.socialLinks.items
+    .map((social) => {
+      const [icon, color] = socialStyles[social.title] ?? [ArrowUpRight, "#163955"];
+      return badge("social-" + social.title, social.title, social.href, icon, color);
+    })
+    .join(" "),
+  "",
+  "</div>",
+  "",
+  "<!-- Maintenance: docs/readme-sync.md -->",
   ""
 );
 output.set("README.md", lines.join("\n"));

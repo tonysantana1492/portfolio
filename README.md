@@ -8,9 +8,11 @@
 
 **Senior Software Engineer & Product Builder**
 
-Miami, USA · Working in technology since 2016
+Miami, USA | In technology since 2016
 
-[Portfolio](https://tonysantana.dev/) · [Blog](https://tonysantana.dev/blog) · [Résumé](https://tonysantana.dev/resume/tony-santana) · [LinkedIn](https://linkedin.com/in/tonysantana1492) · [GitHub](https://github.com/tonysantana1492)
+<a href="https://tonysantana.dev/" title="Portfolio"><img src="docs/readme/icons/badge-portfolio.svg" alt="Portfolio" width="111" /></a> <a href="https://tonysantana.dev/blog" title="Blog"><img src="docs/readme/icons/badge-blog.svg" alt="Blog" width="76" /></a> <a href="https://tonysantana.dev/resume/tony-santana" title="Résumé"><img src="docs/readme/icons/badge-resume.svg" alt="Résumé" width="98" /></a>
+
+<a href="https://tonysantana.dev/blog/ai-assistant-propose-review-undo" title="Assistants that use business data, propose changes for review and meter usage."><img src="docs/readme/icons/badge-ai.svg" alt="AI in products" width="142" /></a> <a href="https://tonysantana.dev/blog/pressjet-windowed-pagination" title="PDF pagination, resource limits and digital signatures in Rust and WebAssembly."><img src="docs/readme/icons/badge-documents.svg" alt="Systems &amp; performance" width="214" /></a> <a href="https://tonysantana.dev/blog/offline-vehicle-release" title="Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure."><img src="docs/readme/icons/badge-platforms.svg" alt="Product engineering" width="185" /></a>
 
 </div>
 
@@ -20,25 +22,7 @@ I started out running networks in **2016** and moved into software engineering i
 
 At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. I’m also building Hauler Network so drivers can complete vehicle deliveries even when they lose cell service. My other project, PressJet, grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?
 
-- **70%** · less deployment time at Falabella
-- **2,000+** · devices covered by IT inventory
-
-### Engineering focus
-
-- **[AI in products](https://tonysantana.dev/blog/ai-assistant-propose-review-undo)** — Assistants that use business data, propose changes for review and meter usage.
-- **[Systems & performance](https://tonysantana.dev/blog/pressjet-windowed-pagination)** — PDF pagination, resource limits and digital signatures in Rust and WebAssembly.
-- **[Product engineering](https://tonysantana.dev/blog/offline-vehicle-release)** — Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure.
-
-## PressJet
-
-I built PressJet to turn JSON or print HTML into PDFs without running Chromium. The same Rust engine powers a web service and the résumé download on this site. When you download my résumé, WebAssembly lays out the pages and writes the PDF in your browser.
-
-- **40.07 ms** · median for a 17-page JSON invoice
-- **17.18 MiB** · median sampled peak RAM
-- **47 / 47** · lease pages matched in a text test
-- **B-LTA** · PAdES signatures
-
-[PressJet website](https://pressjet.dev/)
+**70%** less deployment time at Falabella &nbsp; | &nbsp; **2,000+** devices covered by IT inventory
 
 ## Projects
 
@@ -60,7 +44,20 @@ I built PressJet to generate invoices, contracts and reports without running a b
 - **Integration.** The same engine runs in a CLI, an HTTP service, an MCP server and the browser through WebAssembly.
 - **Resource limits.** Workers run with memory limits and deadlines. Identical requests can share a single render.
 
-**Technologies** · Rust · WebAssembly · PDF · PAdES · MCP · OpenAPI · Docker · Helm
+<details><summary>PressJet benchmarks and capabilities</summary>
+
+I built PressJet to turn JSON or print HTML into PDFs without running Chromium. The same Rust engine powers a web service and the résumé download on this site. When you download my résumé, WebAssembly lays out the pages and writes the PDF in your browser.
+
+| Measurement | Result |
+| --- | --- |
+| median for a 17-page JSON invoice | **40.07 ms** |
+| median sampled peak RAM | **17.18 MiB** |
+| lease pages matched in a text test | **47 / 47** |
+| PAdES signatures | **B-LTA** |
+
+</details>
+
+`Rust` `WebAssembly` `PDF` `PAdES` `MCP` `OpenAPI` `Docker` `Helm`
 
 ### [Hauler Network](https://tonysantana.dev/blog/building-hauler-network)
 
@@ -78,7 +75,7 @@ I’m building Hauler Network for the people who move cars. A customer requests 
 - Mr. K, the AI assistant, proposes trip changes for review. Users can undo reversible changes.
 - Stripe handles web billing. StoreKit and Google Play credit purchases are limited to a test-account pilot.
 
-**Technologies** · TypeScript · NestJS · MongoDB · Expo · React Native · Astro · OpenAI · AWS Bedrock · LangGraph · Stripe · AWS
+`TypeScript` `NestJS` `MongoDB` `Expo` `React Native` `Astro` `OpenAI` `AWS Bedrock` `LangGraph` `Stripe` `AWS`
 
 ### [tonysantana.dev](https://github.com/tonysantana1492/portfolio)
 
@@ -88,7 +85,7 @@ I’m building Hauler Network for the people who move cars. A customer requests 
 
 I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.
 
-**Technologies** · Public Source Code · Next.js 16 · Tailwind CSS v4 · Radix UI · Motion · shadcn/ui · Component Registry · Vercel
+`Public Source Code` `Next.js 16` `Tailwind CSS v4` `Radix UI` `Motion` `shadcn/ui` `Component Registry` `Vercel`
 
 ## Experience
 
@@ -204,10 +201,12 @@ I needed contracts rendered fast, on modest servers, and signed so a verifier co
 
 </details>
 
-## Contact
-
-<a href="https://linkedin.com/in/tonysantana1492"><img src="public/images/link-icons/linkedin.webp" alt="LinkedIn" width="24" /></a> [LinkedIn](https://linkedin.com/in/tonysantana1492) · <a href="https://github.com/tonysantana1492"><img src="public/images/link-icons/github.webp" alt="GitHub" width="24" /></a> [GitHub](https://github.com/tonysantana1492) · <a href="https://x.com/tonysantana1492"><img src="public/images/link-icons/x.webp" alt="X" width="24" /></a> [X](https://x.com/tonysantana1492) · <a href="https://dev.to/tonysantana1492"><img src="public/images/link-icons/devto.webp" alt="DEV" width="24" /></a> [DEV](https://dev.to/tonysantana1492)
-
 ---
 
-This README and its technology icons are generated from the portfolio source. See [README maintenance](docs/readme-sync.md).
+<div align="center">
+
+<a href="https://linkedin.com/in/tonysantana1492" title="LinkedIn"><img src="docs/readme/icons/badge-social-linkedin.svg" alt="LinkedIn" width="103" /></a> <a href="https://github.com/tonysantana1492" title="GitHub"><img src="docs/readme/icons/badge-social-github.svg" alt="GitHub" width="91" /></a> <a href="https://x.com/tonysantana1492" title="X"><img src="docs/readme/icons/badge-social-x.svg" alt="X" width="56" /></a> <a href="https://dev.to/tonysantana1492" title="DEV"><img src="docs/readme/icons/badge-social-dev.svg" alt="DEV" width="72" /></a>
+
+</div>
+
+<!-- Maintenance: docs/readme-sync.md -->

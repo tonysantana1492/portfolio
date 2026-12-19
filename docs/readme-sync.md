@@ -20,3 +20,5 @@ Commit the generated README and icons with the content changes. The check detect
 The workflow validates pull requests and regenerates the documentation after pushes to main. Its main-branch job can commit only the README and generated icon directory. If branch protection prevents an automated commit, the workflow fails visibly. Regenerate the files in a PR in that case.
 
 The README emphasizes engineering work, with the résumé’s technical skills available in a collapsed reference. Historical article covers retain the measurements printed on them.
+
+Navigation, engineering topics and social links use linked SVG badges in the same generated directory. The script renders Lucide icons locally and reads labels and destinations from the site data. Each engineering badge opens its corresponding article.

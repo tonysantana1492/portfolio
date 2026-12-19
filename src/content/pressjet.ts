@@ -1,4 +1,4 @@
-/** The PressJet highlight shown in the summary of the home page, the résumé and its PDF. */
+/** The PressJet highlight shown in the summary of the home page, the résumé and README. */
 export const PRESSJET = {
   url: "https://pressjet.dev/",
   label: "Creator · Rust & WebAssembly",
