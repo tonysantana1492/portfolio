@@ -1,0 +1,26 @@
+name: Refresh portfolio lockfile
+on:
+  pull_request:
+    paths: ['.github/workflows/refresh-lock.yml','pnpm-workspace.yaml','package.json']
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
+      - run: |
+          gzip -n -c pnpm-lock.yaml | base64 -w 600 | sed 's/^/LOCKDATA /'
+          git hash-object pnpm-lock.yaml
+      - run: pnpm audit --prod --audit-level high
+        continue-on-error: true

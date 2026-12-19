@@ -1,26 +1,14 @@
-// import posthog from "posthog-js";
-import { z } from "zod";
-
-const eventSchema = z.object({
-  name: z.enum([
-    "copy_npm_command",
-    "copy_code_block",
-    "play_name_pronunciation",
-    "open_command_menu",
-    "command_menu_search",
-    "command_menu_action",
-    "blog_search",
-  ]),
-  properties: z
-    .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]))
-    .optional(),
-});
-
-export type Event = z.infer<typeof eventSchema>;
-
-export function trackEvent(input: Event) {
-  const event = eventSchema.parse(input);
-  if (event) {
-    // posthog.capture(event.name, event.properties);
-  }
-}
+// Analytics events are intentionally disabled. Keep the typed interface for callers
+// without collecting query content or shipping a validation library to the browser.
+export type Event = {
+  name:
+    | "copy_npm_command"
+    | "copy_code_block"
+    | "play_name_pronunciation"
+    | "open_command_menu"
+    | "command_menu_search"
+    | "command_menu_action"
+    | "blog_search";
+  properties?: Record<string, string | number | boolean | null>;
+};
+export function trackEvent(_input: Event): void {}
