@@ -25,7 +25,7 @@ export type SocialLink = {
 };
 
 export type Project = {
-  resumeDescription?: string;
+  resumeHighlights?: string[];
   id: string;
   title: string;
   period: {
@@ -181,9 +181,31 @@ export interface IProfile {
 /** The year I started working in technology as a network administrator. */
 export const CAREER_START_YEAR = 2016;
 
+const SOFTWARE_START = "05.2018";
+const AI_PROVIDERS = ["OpenAI", "Anthropic", "AWS Bedrock"];
+
+export function softwareYears(profile: IProfile) {
+  const [year, month] = profile.dateUpdated.split("-").map(Number);
+  const [startMonth, startYear] = SOFTWARE_START.split(".").map(Number);
+  return year - startYear - Number(month < startMonth);
+}
+
+export const FEATURED_ARTICLES = [
+  "building-a-native-pdf-engine",
+  "switching-ai-providers",
+  "pressjet-windowed-pagination",
+  "ai-assistant-propose-review-undo",
+  "benchmarking-pdf-renderers",
+  "offline-vehicle-release",
+  "android-blur-memory",
+] as const;
+
 export const CAREER_IMPACT = {
   deployment: { value: "70%", label: "less deployment time at Falabella" },
-  inventory: { value: "2,000+", label: "devices covered by IT inventory" },
+  providers: {
+    value: String(AI_PROVIDERS.length),
+    label: "AI providers integrated at OfficePuzzle",
+  },
 } as const;
 
 export const ENGINEERING_FOCUS = [
@@ -215,14 +237,14 @@ export function resumeProjects(profile: IProfile) {
   const projects = profile.sections.projects;
   if (!projects?.visible) return [];
   return projects.items.filter(
-    (project) => project.status !== "coming-soon" && project.resumeDescription?.trim()
+    (project) => project.status !== "coming-soon" && project.resumeHighlights?.length
   );
 }
 
 export const PROFILE: IProfile = {
   resume: {
     slug: "tony-santana",
-    credentials: [{ name: "Scrum Foundation Professional Certificate" }],
+    credentials: [],
   },
   // BASE
   id: "123456789",
@@ -252,7 +274,7 @@ export const PROFILE: IProfile = {
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
   website: "https://tonysantana.dev",
   otherWebsites: [],
-  jobTitle: "Senior Software Engineer & Product Builder",
+  jobTitle: "Senior Software Engineer | Applied AI & Developer Tools",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
@@ -320,9 +342,9 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `Senior software engineer with experience in **clinical software**, **retail platforms** and **developer tools**.
+      content: `I’m a **senior software engineer** building clinical software and developer tools.
 
-At OfficePuzzle, I build **AI tools** that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}** through CI/CD improvements.`,
+At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **${CAREER_IMPACT.deployment.value}**. I also created **PressJet**, the Rust engine behind my downloadable résumé.`,
       items: [],
     },
     techStack: {
@@ -600,8 +622,11 @@ At OfficePuzzle, I build **AI tools** that help clinicians draft and review appo
         {
           id: "pressjet",
           title: "PressJet",
-          resumeDescription:
-            "I built a PDF engine in Rust that renders JSON and HTML without Chromium. The portfolio uses its WebAssembly build to generate the downloadable résumé. It supports tagged PDFs and PAdES digital signatures.",
+          resumeHighlights: [
+            "Built a Rust engine that turns JSON or HTML into paginated PDFs without Chromium.",
+            "Integrated the WebAssembly build into this portfolio, with the same renderer on the server.",
+            "Measured 96% lower median peak memory than Gotenberg on a synthetic 47-page HTML lease (22.4 vs. 569.2 MiB). Page counts and normalized text matched across all 47 pages.",
+          ],
           period: {
             start: "11.2026",
           },
@@ -609,17 +634,11 @@ At OfficePuzzle, I build **AI tools** that help clinicians draft and review appo
           logo: "/images/projects/pressjet.svg",
           skills: ["Rust", "WebAssembly", "PDF", "PAdES", "MCP", "OpenAPI", "Docker", "Helm"],
           isExpanded: true,
-          description: `I built PressJet to generate invoices, contracts and reports without running a browser. The Rust engine turns JSON and print HTML into the same document model. In my December 18 benchmark, a 500-item invoice filled 17 pages. Across 21 warm HTTP requests on one logical CPU, median latency was 40.07 ms from JSON and 77.37 ms from HTML.
+          description: `I built PressJet to generate invoices, leases and reports without Chromium. Download my résumé to try it. The same Rust engine runs in the browser through WebAssembly and on the server.
 
-- **Pagination.** A moving window lets the engine repeat headers and keep rows together without laying out the full table at once.
-- **Typography.** OpenType shaping, right-to-left text, language-specific hyphenation and custom fonts.
-- **Vector graphics.** Charts, SVGs and barcodes stay sharp when a reader zooms in or prints a page.
-- **Layout feedback.** Each finding gives an AI agent a JSON Pointer to the affected element and a suggested fix.
-- **Digital signatures.** PressJet supports PAdES B-B through B-LTA and validates signatures against configured trust roots.
-- **Signing workflows.** Up to 32 people can sign in sequence or in parallel. The sealed PDF records each acceptance.
-- **Document standards.** Output options include PDF/A for archiving, tagged PDF/UA for accessibility and Factur-X for invoicing.
-- **Integration.** The same engine runs in a CLI, an HTTP service, an MCP server and the browser through WebAssembly.
-- **Resource limits.** Workers run with memory limits and deadlines. Identical requests can share a single render.`,
+- **Pagination.** A moving window keeps table headers with their rows without laying out the entire document before the first page.
+- **Performance.** On a 47-page synthetic HTML lease, PressJet used 22.4 MiB versus 569.2 MiB for Gotenberg (median peak memory across seven runs per engine). Both outputs matched in page count and normalized text.
+- **Document workflows.** The engine supports tagged PDFs, PAdES signatures and layout reports that point to the element a developer needs to fix.`,
         },
         {
           id: "hauler-network",
@@ -694,25 +713,11 @@ At OfficePuzzle, I build **AI tools** that help clinicians draft and review appo
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Built a shared AI platform for OpenAI, Anthropic and AWS Bedrock with model selection, usage metering and credits.
-- Developed an assistant that uses MCP tools and configurable skills to work with clinical data.
-- Built a workflow that lets clinical staff review and revise AI-generated appointment notes before use.
-- Developed scheduling, support and mobile features for providers, caregivers and administrators.
-- Built a website editor for agencies and worked on modernizing the web application.`,
-              skills: [
-                "Nuxt",
-                "VueJS",
-                "Vite",
-                "Docker",
-                "Microservices",
-                "Scrum",
-                "MongoDB",
-                "TypeScript",
-                "Git",
-                "GitLab",
-                "Bootstrap",
-                "Element UI",
-              ],
+              description: `- Built the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing model selection, usage tracking and credits.
+- Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
+- Connected the assistant to clinical data through MCP tools and configurable skills.
+- Worked across web and mobile scheduling features for providers, caregivers and administrators.`,
+              skills: ["TypeScript", "Nuxt", "Vue.js", "MongoDB", "AWS Bedrock", "MCP", "Docker"],
               isExpanded: true,
             },
           ],
@@ -734,32 +739,17 @@ At OfficePuzzle, I build **AI tools** that help clinicians draft and review appo
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Developed and maintained web applications for Falabella’s SCC platform.
-- Worked with product and engineering teams to identify bottlenecks in existing workflows.
-- Translated business requirements into features across the React frontend and NestJS services.
-- Worked with the team to simplify release procedures.
-- Cut deployment time by ${CAREER_IMPACT.deployment.value} through CI/CD improvements.`,
+              description: `- Improved the CI/CD pipeline with the engineering team, cutting deployment time by ${CAREER_IMPACT.deployment.value}.
+- Worked with product and engineering to identify bottlenecks in Falabella’s SCC platform and implement changes across React and NestJS.`,
               skills: [
+                "TypeScript",
+                "React",
                 "NestJS",
-                "ReactJS",
-                "Vite",
-                "Swagger",
-                "Storybook",
-                "Docker",
-                "Microservices",
-                "Scrum",
+                "GraphQL",
                 "PostgreSQL",
                 "GCP",
-                "JavaScript",
-                "TypeScript",
-                "Git",
                 "GitLab",
-                "TailwindCSS",
-                "Redux",
                 "CI/CD",
-                "GraphQL",
-                "Zod",
-                "Shadcn",
               ],
               isExpanded: true,
             },
@@ -775,38 +765,22 @@ At OfficePuzzle, I build **AI tools** that help clinicians draft and review appo
               title: "Software Engineer",
               location: "Havana, Cuba",
               employmentPeriod: {
-                start: "05.2018",
+                start: SOFTWARE_START,
                 end: "10.2023",
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Centralized logs from four production applications in Elasticsearch and Kibana.
-- Built a system to track company objectives and the tasks associated with each one.
-- Automated statistical reports for the human resources team.
-- Developed an inventory system for ${CAREER_IMPACT.inventory.value} devices and 50 IT services.
-- Refactored a legacy production application to improve response times and usability.`,
+              description: `- Built an inventory system covering 2,000+ devices and 50 IT services.
+- Centralized logs from four production applications in Elasticsearch and Kibana.
+- Automated HR reporting and built a system for tracking company objectives and related tasks.`,
               skills: [
+                "TypeScript",
+                "Node.js",
                 "NestJS",
-                "ReactJS",
-                "Docker",
-                "Microservices",
-                "Scrum",
-                "MongoDB",
-                "MySQL",
                 "PostgreSQL",
                 "Apache Kafka",
                 "Elasticsearch",
-                "ExtJS",
-                "NodeJS",
-                "Express",
-                "JavaScript",
-                "TypeScript",
-                "Git",
-                "GitLab",
-                "TailwindCSS",
-                "Linux",
-                "Redux",
-                "NextJS",
+                "Kibana",
               ],
               isExpanded: true,
             },

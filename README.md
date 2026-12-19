@@ -6,7 +6,7 @@
 
 # Tony Santana
 
-**Senior Software Engineer & Product Builder**
+**Senior Software Engineer | Applied AI & Developer Tools**
 
 Miami, USA | In technology since 2016
 
@@ -18,11 +18,11 @@ Miami, USA | In technology since 2016
 
 ## Summary
 
-Senior software engineer with experience in **clinical software**, **retail platforms** and **developer tools**.
+I’m a **senior software engineer** building clinical software and developer tools.
 
-At OfficePuzzle, I build **AI tools** that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by **70%** through CI/CD improvements.
+At OfficePuzzle, I built the shared AI platform and a workflow for clinicians to review draft notes. At Falabella, I helped cut deployment time by **70%**. I also created **PressJet**, the Rust engine behind my downloadable résumé.
 
-**70%** less deployment time at Falabella &nbsp; | &nbsp; **2,000+** devices covered by IT inventory
+**70%** less deployment time at Falabella &nbsp; | &nbsp; **3** AI providers integrated at OfficePuzzle
 
 ## Projects
 
@@ -32,17 +32,13 @@ At OfficePuzzle, I build **AI tools** that help clinicians draft and review appo
 
 *11.2026 – Present*
 
-I built PressJet to generate invoices, contracts and reports without running a browser. The Rust engine turns JSON and print HTML into the same document model. In my December 18 benchmark, a 500-item invoice filled 17 pages. Across 21 warm HTTP requests on one logical CPU, median latency was 40.07 ms from JSON and 77.37 ms from HTML.
+I built PressJet to generate invoices, leases and reports without Chromium. Download my résumé to try it. The same Rust engine runs in the browser through WebAssembly and on the server.
 
-- **Pagination.** A moving window lets the engine repeat headers and keep rows together without laying out the full table at once.
-- **Typography.** OpenType shaping, right-to-left text, language-specific hyphenation and custom fonts.
-- **Vector graphics.** Charts, SVGs and barcodes stay sharp when a reader zooms in or prints a page.
-- **Layout feedback.** Each finding gives an AI agent a JSON Pointer to the affected element and a suggested fix.
-- **Digital signatures.** PressJet supports PAdES B-B through B-LTA and validates signatures against configured trust roots.
-- **Signing workflows.** Up to 32 people can sign in sequence or in parallel. The sealed PDF records each acceptance.
-- **Document standards.** Output options include PDF/A for archiving, tagged PDF/UA for accessibility and Factur-X for invoicing.
-- **Integration.** The same engine runs in a CLI, an HTTP service, an MCP server and the browser through WebAssembly.
-- **Resource limits.** Workers run with memory limits and deadlines. Identical requests can share a single render.
+- **Pagination.** A moving window keeps table headers with their rows without laying out the entire document before the first page.
+- **Performance.** On a 47-page synthetic HTML lease, PressJet used 22.4 MiB versus 569.2 MiB for Gotenberg (median peak memory across seven runs per engine). Both outputs matched in page count and normalized text.
+- **Document workflows.** The engine supports tagged PDFs, PAdES signatures and layout reports that point to the element a developer needs to fix.
+
+[Read the case study and reproduce the benchmark](https://tonysantana.dev/blog/building-a-native-pdf-engine)
 
 <details><summary>PressJet benchmarks and capabilities</summary>
 
@@ -90,11 +86,10 @@ I use this site to share engineering decisions, publish reusable components and 
 
 **Senior Software Engineer** · 09.2024 – Present
 
-- Built a shared AI platform for OpenAI, Anthropic and AWS Bedrock with model selection, usage metering and credits.
-- Developed an assistant that uses MCP tools and configurable skills to work with clinical data.
-- Built a workflow that lets clinical staff review and revise AI-generated appointment notes before use.
-- Developed scheduling, support and mobile features for providers, caregivers and administrators.
-- Built a website editor for agencies and worked on modernizing the web application.
+- Built the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, centralizing model selection, usage tracking and credits.
+- Built the clinical note workflow so clinicians can validate appointment data, review a draft and revise it before adding it to the record.
+- Connected the assistant to clinical data through MCP tools and configurable skills.
+- Worked across web and mobile scheduling features for providers, caregivers and administrators.
 
 ### Falabella
 
@@ -102,21 +97,16 @@ I use this site to share engineering decisions, publish reusable components and 
 
 **Senior Software Engineer** · 11.2023 – 08.2024
 
-- Developed and maintained web applications for Falabella’s SCC platform.
-- Worked with product and engineering teams to identify bottlenecks in existing workflows.
-- Translated business requirements into features across the React frontend and NestJS services.
-- Worked with the team to simplify release procedures.
-- Cut deployment time by 70% through CI/CD improvements.
+- Improved the CI/CD pipeline with the engineering team, cutting deployment time by 70%.
+- Worked with product and engineering to identify bottlenecks in Falabella’s SCC platform and implement changes across React and NestJS.
 
 ### Cuban Air Navigation Company
 
 **Software Engineer** · 05.2018 – 10.2023
 
+- Built an inventory system covering 2,000+ devices and 50 IT services.
 - Centralized logs from four production applications in Elasticsearch and Kibana.
-- Built a system to track company objectives and the tasks associated with each one.
-- Automated statistical reports for the human resources team.
-- Developed an inventory system for 2,000+ devices and 50 IT services.
-- Refactored a legacy production application to improve response times and usability.
+- Automated HR reporting and built a system for tracking company objectives and related tasks.
 
 **Network Administrator** · 09.2016 – 04.2018
 
@@ -132,19 +122,19 @@ I use this site to share engineering decisions, publish reusable components and 
 
 <a href="https://tonysantana.dev/blog/building-a-native-pdf-engine"><img src="public/images/blog/building-a-native-pdf-engine.webp" alt="Building a native PDF engine in Rust" width="480" /></a>
 
-How PressJet turns print HTML and JSON into paginated PDFs, measures fidelity, and gives developers and agents layout feedback they can act on.
+How I built PressJet, checked a 47-page lease against Chromium and measured memory usage across seven runs per renderer.
 
-### [Slow, expensive and unsigned: why I ended up building PressJet](https://tonysantana.dev/blog/why-i-built-pressjet)
+### [Switching AI providers without touching a feature](https://tonysantana.dev/blog/switching-ai-providers)
 
-<a href="https://tonysantana.dev/blog/why-i-built-pressjet"><img src="public/images/blog/why-i-built-pressjet.webp" alt="Slow, expensive and unsigned: why I ended up building PressJet" width="480" /></a>
+<a href="https://tonysantana.dev/blog/switching-ai-providers"><img src="public/images/blog/switching-ai-providers.webp" alt="Switching AI providers without touching a feature" width="480" /></a>
 
-I needed contracts rendered fast, on modest servers, and signed so a verifier could detect changes to the signed content. Every tool I tried failed at least one of those. This is the problem that turned into PressJet.
+A provider layer with one adapter per wire protocol, a catalog that binds each feature to a model, and capability checks that fail at startup instead of in front of a user. OpenAI, Anthropic, Bedrock and OpenAI-compatible models behind one interface.
 
-### [Nine days to beta.9: the story of shipping PressJet](https://tonysantana.dev/blog/pressjet-nine-days-nine-betas)
+### [Paginating without starting over: how PressJet breaks pages](https://tonysantana.dev/blog/pressjet-windowed-pagination)
 
-<a href="https://tonysantana.dev/blog/pressjet-nine-days-nine-betas"><img src="public/images/blog/pressjet-nine-days-nine-betas.webp" alt="Nine days to beta.9: the story of shipping PressJet" width="480" /></a>
+<a href="https://tonysantana.dev/blog/pressjet-windowed-pagination"><img src="public/images/blog/pressjet-windowed-pagination.webp" alt="Paginating without starting over: how PressJet breaks pages" width="480" /></a>
 
-819 commits, 125,000 lines of Rust and a peak of 148 commits in one day. What happened between PressJet's first public commit and beta.9, including the bugs that taught me the most.
+Why naive pagination gets slower with every page, how PressJet lays out only what can decide the next cut, and the rules that keep headings, table rows and paragraphs where readers expect them.
 
 <details>
 <summary>All articles</summary>

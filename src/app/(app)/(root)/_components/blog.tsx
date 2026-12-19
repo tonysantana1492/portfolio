@@ -5,23 +5,14 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import { ArrowUpRightIcon } from "lucide-react";
 import { Row, SectionHeader } from "@/components/shared/blueprint";
+import { FEATURED_ARTICLES } from "@/content/profile";
 import { getAllPosts, getPostBySlug } from "@/services/blog";
 import type { Post } from "@/types/post";
 
 dayjs.extend(utc);
 
-/** The post shown large at the top of the section, and the label above its title. */
-const FEATURED = { slug: "why-i-built-pressjet", label: "PressJet · Story" };
-
-/** The six posts in the grid below, in this order. */
-const GRID_SLUGS = [
-  "vite-to-tanstack-start",
-  "local-aws-with-floci",
-  "lets0-next-to-tanstack",
-  "building-hauler-network",
-  "android-blur-memory",
-  "identifier-first-authentication",
-];
+const FEATURED = { slug: FEATURED_ARTICLES[0], label: "PressJet · Case study" };
+const GRID_SLUGS = FEATURED_ARTICLES.slice(1);
 
 function formatDate(post: Post) {
   return dayjs.utc(post.metadata.createdAt).format("MM.DD.YYYY");
@@ -67,7 +58,7 @@ export function Blog({ index = "03" }: { index?: string }) {
                 />
                 <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-zinc-950/75 px-2.5 py-0.5 font-mono text-xs text-zinc-50 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] backdrop-blur-sm">
                   <span className="size-1.5 rounded-full bg-brand" />
-                  Latest
+                  Featured
                 </span>
               </span>
             </span>

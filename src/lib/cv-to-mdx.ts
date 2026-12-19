@@ -91,24 +91,6 @@ export function cvToMdx(profile: IProfile) {
 
   lines.push("## Summary", "", esc(resumeSummary(profile)), "");
 
-  // ===== Tech Stack =====
-  const techSec = profile.sections?.techStack;
-  if (techSec?.visible && techSec.items?.length) {
-    lines.push(`## ${esc(techSec.name || "Tech Stack")}`);
-    lines.push("");
-    const grouped = groupTechByCategory(techSec.items);
-    const cats = Array.from(grouped.keys()).sort((a, b) => a.localeCompare(b));
-
-    const catParts: string[] = [];
-
-    for (const cat of cats) {
-      const techs = grouped.get(cat) ?? [];
-      catParts.push(`${esc(cat)}: ${techs.map((tech) => `**${tech.title}**`).join(", ")}`);
-    }
-
-    lines.push(catParts.join("\n\n"), "");
-  }
-
   // ===== Experience (Company -> Positions) =====
   const expSec = profile.sections?.experiences;
   if (expSec?.visible && expSec.items?.length) {
@@ -151,10 +133,30 @@ export function cvToMdx(profile: IProfile) {
       lines.push(
         `### ${mdxLink(project.title, project.link)}`,
         "",
-        esc(project.resumeDescription),
+        ...(project.resumeHighlights ?? []).map((point) => `- ${esc(point)}`),
         ""
       );
     }
+  }
+
+  // ===== Tech Stack =====
+  const techSec = profile.sections?.techStack;
+  if (techSec?.visible && techSec.items?.length) {
+    lines.push(`## ${esc(techSec.name || "Tech Stack")}`);
+    lines.push("");
+    const grouped = groupTechByCategory(techSec.items);
+    const cats = Array.from(grouped.keys()).sort((a, b) => a.localeCompare(b));
+
+    const catParts: string[] = [];
+
+    for (const cat of cats) {
+      const techs = grouped.get(cat) ?? [];
+      catParts.push(
+        `${esc(cat === "Languages" ? "Programming languages" : cat)}: ${techs.map((tech) => `**${tech.title}**`).join(", ")}`
+      );
+    }
+
+    lines.push(catParts.join("\n\n"), "");
   }
 
   // ===== Education =====

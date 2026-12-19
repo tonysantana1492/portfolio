@@ -6,6 +6,7 @@ import {
   CAREER_IMPACT,
   CAREER_START_YEAR,
   ENGINEERING_FOCUS,
+  FEATURED_ARTICLES,
   PROFILE,
 } from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
@@ -216,6 +217,11 @@ for (const project of sections.projects.items) {
     "",
     ...(project.id === "pressjet"
       ? [
+          link(
+            "Read the case study and reproduce the benchmark",
+            "/blog/building-a-native-pdf-engine"
+          ),
+          "",
           "<details><summary>PressJet benchmarks and capabilities</summary>",
           "",
           PRESSJET.description,
@@ -255,7 +261,12 @@ lines.push(
   `${posts.length} articles · ${link("Browse the blog", "/blog")}`,
   ""
 );
-for (const post of posts.slice(0, 3)) {
+const featured = FEATURED_ARTICLES.map((slug) => {
+  const post = posts.find((item) => item.slug === slug);
+  if (!post) throw new Error(`Missing featured article: ${slug}`);
+  return post;
+});
+for (const post of featured.slice(0, 3)) {
   const href = `/blog/${post.slug}`;
   lines.push(`### ${link(post.metadata.title, href)}`, "");
   if (post.metadata.image)
