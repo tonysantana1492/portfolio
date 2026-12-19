@@ -18,13 +18,21 @@ const browser = await puppeteer.launch({
 });
 try {
   const page = await browser.newPage();
-  page.on("pageerror", (e) => failures.push(e.message));
+  page.on("pageerror", (e) => {
+    if (failures.length < 5) console.log("PAGE ERROR", e.message.slice(0, 300));
+    failures.push(e.message);
+  });
   page.on("console", (m) => {
     if (m.type() === "error" && /hydration|minified react/i.test(m.text())) failures.push(m.text());
   });
   for (const [i, route] of routes.entries()) {
     await page.setViewport({ width: 1440, height: 1000 });
-    const res = await page.goto(root + route, { waitUntil: "networkidle2" });
+    console.log("REVIEW", route);
+    const res = await page.goto(root + route, { waitUntil: "load", timeout: 60000 });
+    // Wait for the actual app and its theme provider. Background fetches can continue.
+    await page.waitForFunction(
+      () => document.body.classList.contains("theme-default") && document.querySelector("main h1")
+    );
     if (!res.ok() && res.status() !== 304) failures.push(`${route} ${res.status()}`);
     await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.addScriptTag({ path: resolve(modules, "axe-core/axe.min.js") });
@@ -118,6 +126,15 @@ try {
       );
     }
     if (i === 0) {
+      const assets = await page.evaluate(() =>
+        performance.getEntriesByType("resource").map((entry) => entry.name)
+      );
+      if (
+        assets.some(
+          (url) => url.includes("/pressjet/pressjet.wasm") || url.includes("/fonts/pressjet/")
+        )
+      )
+        failures.push("PDF assets loaded before request");
       const links = await page.$$eval("a[href]", (els) => [
         ...new Set(els.filter((a) => a.origin === location.origin).map((a) => a.pathname)),
       ]);
@@ -140,11 +157,13 @@ try {
         page.on("request", (request) => {
           if (request.url().includes("/api/export/pdf")) fallback = true;
         });
-        await page.evaluate(() =>
-          Array.from(document.querySelectorAll("button"))
-            .find((button) => button.textContent.includes("Download Resume"))
-            .click()
-        );
+        const clickDownload = () =>
+          page.evaluate(() =>
+            Array.from(document.querySelectorAll("button"))
+              .find((button) => button.textContent.includes("Download Resume"))
+              .click()
+          );
+        await clickDownload();
         const path = "review/Tony Santana.pdf";
         for (let tick = 0; tick < 100 && !existsSync(path); tick++)
           await new Promise((done) => setTimeout(done, 200));
@@ -154,6 +173,36 @@ try {
           if (!output.includes("PressJet") || /Hauler Network|FCE English/.test(output))
             failures.push("browser résumé content");
           console.log("PRESSJET browser PDF", output.split("\f").length - 1, "pages");
+        }
+        const smallDir = resolve("review/data-saver");
+        mkdirSync(smallDir, { recursive: true });
+        await session.send("Browser.setDownloadBehavior", {
+          behavior: "allow",
+          downloadPath: smallDir,
+        });
+        await page.evaluate(() =>
+          Object.defineProperty(navigator, "connection", {
+            configurable: true,
+            value: { saveData: true },
+          })
+        );
+        let templateRequested = false;
+        page.on("request", (request) => {
+          if (request.url().endsWith("/print.html")) templateRequested = true;
+        });
+        fallback = false;
+        await clickDownload();
+        const smallPdf = resolve(smallDir, "Tony Santana.pdf");
+        for (let tick = 0; tick < 100 && !existsSync(smallPdf); tick++)
+          await new Promise((done) => setTimeout(done, 200));
+        if (!fallback || templateRequested || !existsSync(smallPdf))
+          failures.push("data saver export");
+        else if (existsSync(path)) {
+          const readText = (file) =>
+            execFileSync("pdftotext", ["-raw", file, "-"], { encoding: "utf8" });
+          if (readText(path) !== readText(smallPdf)) failures.push("PDF text mismatch");
+          else
+            console.log("PRESSJET data saver text matched", readFileSync(smallPdf).length, "bytes");
         }
       }
     }

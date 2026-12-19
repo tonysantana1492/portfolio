@@ -2,11 +2,8 @@ import { createRenderer, type HtmlOptions } from "@pressjet/wasm";
 
 export const FONT_FACES = [
   { family: "IBM Plex Sans", weight: 400, file: "IBMPlexSans-Regular" },
-  { family: "IBM Plex Sans", weight: 500, file: "IBMPlexSans-Medium" },
   { family: "IBM Plex Sans", weight: 600, file: "IBMPlexSans-SemiBold" },
   { family: "IBM Plex Sans", weight: 700, file: "IBMPlexSans-Bold" },
-  { family: "IBM Plex Mono", weight: 400, file: "IBMPlexMono-Regular" },
-  { family: "IBM Plex Mono", weight: 500, file: "IBMPlexMono-Medium" },
 ] as const;
 
 export function createResumeEngine(module: WebAssembly.Module, sources: string[]) {
