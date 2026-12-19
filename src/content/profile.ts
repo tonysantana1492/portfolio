@@ -212,13 +212,7 @@ export const PROFILE: IProfile = {
     summary:
       "Senior software engineer with experience in clinical software, retail platforms and developer tools. At OfficePuzzle, I build AI tools that help clinicians draft and review appointment notes. I also develop PressJet, a Rust and WebAssembly engine that generates PDFs without a browser, and Hauler Network, an app that lets drivers document deliveries offline.",
     languages: ["English", "Spanish (native)"],
-    credentials: [
-      {
-        name: "EF SET English Certificate (B2 Upper Intermediate)",
-        url: "https://www.efset.org/cert/FSYYDX",
-      },
-      { name: "Scrum Foundation Professional Certificate" },
-    ],
+    credentials: [{ name: "Scrum Foundation Professional Certificate" }],
   },
   // BASE
   id: "123456789",
