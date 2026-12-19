@@ -4,11 +4,11 @@ import { SITE_INFO } from "@/config/site.config";
 import { getAllPosts } from "@/services/blog";
 
 const STATIC_ROUTES = [
-  { path: "/", changeFrequency: "yearly", priority: 1.0 },
+  { path: "/", changeFrequency: "monthly", priority: 1.0 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/resume/tony-santana", changeFrequency: "yearly", priority: 0.9 },
+  { path: "/resume/tony-santana", changeFrequency: "monthly", priority: 0.9 },
   { path: "/blog/rss", changeFrequency: "daily", priority: 0.5 },
-  { path: "/vcard", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/vcard", changeFrequency: "monthly", priority: 0.3 },
 ] as const;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

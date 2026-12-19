@@ -29,7 +29,9 @@ import {
   SOCIAL_LINK_ITEMS,
 } from "@/config/site.config";
 import { cn } from "@/lib/utils";
-import type { Post } from "@/types/post";
+import type { PostMetadata } from "@/types/post";
+
+type Post = { slug: string; metadata: Pick<PostMetadata, "title" | "category" | "tags"> };
 
 export function CommandMenu({ posts }: { posts: Post[] }) {
   const router = useRouter();
@@ -105,6 +107,7 @@ export function CommandMenu({ posts }: { posts: Post[] }) {
           "max-sm:w-8 max-sm:justify-center max-sm:px-0",
           "shadow-[inset_0_0_0_1px] shadow-edge"
         )}
+        aria-label="Search portfolio and writing"
         onClick={() => setOpen(true)}
       >
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" aria-hidden="true">
@@ -314,6 +317,6 @@ function postToCommandLinkItem(post: Post): CommandLinkItem {
   return {
     title: post.metadata.title,
     href: isComponent ? `/components/${post.slug}` : `/blog/${post.slug}`,
-    keywords: isComponent ? ["component"] : undefined,
+    keywords: [post.metadata.category ?? "", ...(post.metadata.tags ?? [])],
   };
 }

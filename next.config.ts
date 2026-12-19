@@ -1,13 +1,17 @@
 import type { NextConfig } from "next";
 
-import path from "path";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   // External packages for serverless functions in Next.js 16
-  serverExternalPackages: ["@sparticuz/chromium", "puppeteer-core"],
+  serverExternalPackages: ["html-to-docx"],
 
   // Experimental features for Next.js 16
   experimental: {
+    // Use the installed TypeScript compiler API in restricted build environments.
+    useTypeScriptCli: false,
+    workerThreads: true,
+    webpackBuildWorker: false,
     // Better bundle optimization
     optimizePackageImports: ["lucide-react"],
   },
@@ -15,6 +19,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   reactCompiler: true,
   cacheComponents: true,
+  partialPrefetching: true,
   transpilePackages: ["next-mdx-remote"],
   allowedDevOrigins: [],
   devIndicators: false,
@@ -58,7 +63,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=0, must-revalidate",
           },
         ],
       },
@@ -73,7 +78,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/resume/:slug.mdx",
-        destination: "/resume.mdx/:slug",
+        destination: "/cv.mdx/:slug",
       },
     ];
   },

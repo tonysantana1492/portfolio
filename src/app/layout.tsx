@@ -2,10 +2,9 @@ import "server-only";
 
 import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
+import "@/styles/editorial.css";
 
 import type React from "react";
-
-import Script from "next/script";
 
 import { SITE_INFO } from "@/config/site.config";
 import { PROFILE } from "@/content/profile";
@@ -16,11 +15,12 @@ const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_INFO.url}/#org`,
+      "@type": "Person",
+      "@id": `${SITE_INFO.url}/#person`,
       name: SITE_INFO.name,
       url: SITE_INFO.url,
-      logo: `${SITE_INFO.url}${SITE_INFO.icons?.[0]?.src || "/images/logo.svg"}`,
+      jobTitle: PROFILE.jobTitle,
+      image: `${SITE_INFO.url}${PROFILE.avatar}`,
       sameAs: (PROFILE.sections.socialLinks?.items || []).map((s) => s.href),
     },
     {
@@ -28,10 +28,10 @@ const STRUCTURED_DATA = {
       "@id": `${SITE_INFO.url}/#website`,
       url: SITE_INFO.url,
       name: SITE_INFO.name,
-      publisher: { "@id": `${SITE_INFO.url}/#org` },
+      publisher: { "@id": `${SITE_INFO.url}/#person` },
       potentialAction: {
         "@type": "SearchAction",
-        target: `${SITE_INFO.url}/search?q={search_term_string}`,
+        target: `${SITE_INFO.url}/blog?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     },
@@ -49,7 +49,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: { color: "black" },
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -87,23 +90,21 @@ export const metadata: Metadata = {
     images: [
       {
         url: SITE_INFO.ogImage,
-        width: 1200,
-        height: 630,
+        width: 400,
+        height: 400,
         alt: SITE_INFO.name,
       },
     ],
     locale: "en_US",
-    title: SITE_INFO.name,
+    title: `${PROFILE.displayName} | ${PROFILE.jobTitle}`,
     description: SITE_INFO.description,
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     creator: PROFILE.twitterUsername, // Twitter username
     images: [SITE_INFO.ogImage],
-    title: SITE_INFO.name,
+    title: `${PROFILE.displayName} | ${PROFILE.jobTitle}`,
     description: SITE_INFO.description,
-    siteId: "",
-    creatorId: "",
   },
   icons: SITE_INFO.metadataIcons,
 };
@@ -111,16 +112,13 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: React.PropsWithChildren) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <meta name="apple-mobile-web-app-title" content={SITE_INFO.name} />
-      <meta name="description" content={SITE_INFO.description} />
-
-      <link rel="manifest" href="/manifest.webmanifest" />
-
-      <Script type="application/ld+json">{JSON.stringify(STRUCTURED_DATA)}</Script>
       <body
         className={`${fontSans.variable} ${fontMono.variable} antialiased`}
         suppressHydrationWarning
       >
+        <script type="application/ld+json">
+          {JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c")}
+        </script>
         <Providers>{children}</Providers>
       </body>
     </html>

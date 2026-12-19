@@ -37,6 +37,8 @@ export type PostMetadata = {
   updatedAt: string;
 };
 
+export type PostSummary = Pick<Post, "slug" | "metadata">;
+
 export type Post = {
   /** Parsed frontmatter metadata from the MDX file. */
   metadata: PostMetadata;

@@ -1,18 +1,6 @@
-import { PROFILE } from "@/content/profile";
-
-const content = `# Certifications
-
-${
-  PROFILE.sections.certifications?.items
-    ?.map((item) => `- [${item.title}](${item.credentialURL})`)
-    .join("\n") ?? ""
-}
-`;
-
-export async function GET() {
-  return new Response(content, {
-    headers: {
-      "Content-Type": "text/markdown;charset=utf-8",
-    },
+import { credentials } from "@/content/expertise";
+export function GET() {
+  return new Response("# Certifications\n\n" + credentials, {
+    headers: { "Content-Type": "text/markdown;charset=utf-8" },
   });
 }

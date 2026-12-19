@@ -1,18 +1,5 @@
-import { PROFILE } from "@/content/profile";
-
-const content = `# Awards
-
-${
-  PROFILE.sections.awards?.items
-    ?.map((item) => `## ${item.prize} | ${item.title}\n\n${item.description}`)
-    .join("\n\n") ?? ""
-}
-`;
-
-export async function GET() {
-  return new Response(content, {
-    headers: {
-      "Content-Type": "text/markdown;charset=utf-8",
-    },
+export function GET() {
+  return new Response("# Awards\n\nNo awards listed.", {
+    headers: { "Content-Type": "text/markdown;charset=utf-8" },
   });
 }

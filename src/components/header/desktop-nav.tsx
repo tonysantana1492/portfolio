@@ -8,5 +8,5 @@ import type { SerializableNavItem } from "@/config/site.config";
 export function DesktopNav({ items }: { items: SerializableNavItem[] }) {
   const pathname = usePathname();
 
-  return <Nav className="max-sm:hidden" items={items} activeId={pathname} />;
+  return <Nav className="max-md:hidden" items={items} activeId={pathname} />;
 }

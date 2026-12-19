@@ -1,3 +1,5 @@
+import { invoiceFinding } from "./pressjet";
+
 // biome-ignore lint/suspicious/noExplicitAny: <explanation >
 export interface Section<T = any> {
   id: string;
@@ -35,7 +37,11 @@ export type Project = {
   skills: string[];
   description?: string;
   logo?: string;
-  status?: "coming-soon";
+  status?: "In development";
+  decision?: string;
+  details?: [string, string][];
+  evidence?: string;
+  resumeText?: string;
   isExpanded?: boolean;
 };
 
@@ -145,7 +151,7 @@ export interface IProfile {
   gender: string;
   pronouns: string;
   bio: string;
-  flipSentences: string[];
+  introduction: string;
   twitterUsername: string;
   githubUserName: string;
   linkedinUserName?: string;
@@ -180,7 +186,7 @@ export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-07",
+  dateUpdated: "2026-12-18",
   dateDeleted: "",
   isActive: true,
 
@@ -191,27 +197,27 @@ export const PROFILE: IProfile = {
   username: "tonysantana1492",
   gender: "male",
   pronouns: "he/him",
-  bio: "Senior full-stack engineer building developer tools, document infrastructure, and web and mobile products.",
-  flipSentences: [
-    "Senior full-stack engineer",
-    "I build web apps, APIs, and developer tools",
-    "I work across TypeScript, Rust, and WebAssembly",
-  ],
+  bio: "Tony Santana is a Senior Software Engineer & Product Builder in Miami working on clinical AI, vehicle transport software and a native PDF engine in Rust.",
+  introduction:
+    "I build AI tools for clinical teams, software for vehicle carriers, and a Rust engine that turns data into PDFs.",
   twitterUsername: "@tonysantana1492",
   githubUserName: "tonysantana1492",
   linkedinUserName: "tonysantana1492",
-  address: "Miami, USA",
+  address: "Miami, FL",
   phoneNumber: "KzEgNzg2IDczNSA3NzQ5", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
   email: "dG9ueXNhbnRhbmExNDkyQGdtYWlsLmNvbQ==", // base64 encoded
-  website: "https://tonysantana.dev",
+  website: "https://www.tonysantana.dev",
   otherWebsites: [],
-  jobTitle: "Senior Software Engineer at OfficePuzzle",
+  jobTitle: "Senior Software Engineer & Product Builder",
   avatar: "/images/avatar.webp",
   ogImage: "/images/avatar.webp",
   keywords: [
     "senior software engineer",
-    "fullstack",
-    "project manager",
+    "product engineering",
+    "applied AI",
+    "software architecture",
+    "performance engineering",
+    "cloud infrastructure",
     "react",
     "next",
     "node",
@@ -273,14 +279,14 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I started in network administration in **2016** and moved into software engineering in **2018**. Since then I have worked on retail platforms, healthcare products and my own document engine.
+      content: `I started out running networks in 2016 and moved into software engineering in 2018. I still think like the person who gets called when a system stops working.
 
-Lately my focus is **bringing AI into real applications**: assistants that work with business data, ask before they act and prepare changes for a person to review; provider layers that switch between OpenAI, Anthropic and AWS Bedrock without touching a feature; and agent workflows built with LangChain, LangGraph, MCP and n8n. I build the whole path, from the NestJS or Next.js backend to the React and React Native screens where people use it.`,
+That shapes the products I build. A driver needs to release a vehicle with no signal. A clinician needs to review what an assistant wrote. A PDF service needs to finish a long invoice within a memory limit. I design the workflow, build the services behind it and test what happens when those constraints collide.`,
       items: [],
     },
     techStack: {
       id: "tech-stack",
-      name: "Tech Stack",
+      name: "Engineering expertise",
       icon: "ts",
       columns: 1,
       visible: true,
@@ -578,7 +584,7 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
     },
     projects: {
       id: "projects",
-      name: "Projects",
+      name: "Selected work",
       columns: 1,
       visible: true,
       separateLinks: false,
@@ -594,17 +600,23 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           logo: "/images/projects/pressjet.svg",
           skills: ["Rust", "WebAssembly", "PDF", "PAdES", "MCP", "OpenAPI", "Docker", "Helm"],
           isExpanded: true,
-          description: `Native Rust infrastructure for generating, inspecting, processing and signing PDFs. It turns a typed JSON document or print HTML into paginated documents without a browser. In the published single-CPU benchmark, a 17-page invoice took a median of 53 ms from JSON and 108 ms from HTML, with about 26 MiB of sampled container memory. A synthetic 47-page lease matched Chromium on page count and the benchmark’s text checks.
-
-- **Pagination you can trust.** Repeated table headers, rows that never split, keep-with-next, orphans and widows, fixed headers and footers, Page X of Y.
-- **Real typography.** OpenType shaping, right-to-left text, hyphenation by language, balanced line breaking and custom fonts.
-- **Charts, barcodes and SVG.** Bar, line, area, pie, donut and scatter charts; QR, PDF417, Data Matrix and Code 128 as vectors.
-- **Layout report for AI agents.** Findings with a JSON Pointer and a fix. In a small study using PressJet tools and instructions together, Codex took 45% less time and generated 53% fewer output tokens.
-- **PAdES signatures.** B-B to B-LTA, DocMDP certification and offline validation with configured trust roots. The HSM and cloud KMS integrations were tested with SoftHSM and simulated transports.
-- **Signing workflows.** Up to 32 signers in sequence or parallel, then a sealed PDF with the evidence of every acceptance.
-- **Archive and accessibility.** PDF/A-2b, 3b, 4 and 4f, PDF/UA-1 and UA-2, and Factur-X e-invoices.
-- **Runs everywhere.** CLI, HTTP with OpenAPI, MCP server, WebAssembly for React, Vue, Svelte and Preact, SDKs for Python, Go, PHP and Rust, Docker and Helm.
-- **Built for production.** Each job in an isolated worker with memory limits and deadlines; identical requests share one render; busy servers answer 503 with Retry-After.`,
+          resumeText:
+            "Built a native Rust engine that paginates JSON and print HTML without Chromium. Added WebAssembly support, digital signatures and layout diagnostics for AI agents.",
+          description:
+            "I built a PDF engine in Rust that lays out JSON and print HTML, paginates the result and writes the PDF without Chromium.",
+          decision:
+            "Both inputs compile to the same document model. I use a moving window for long tables so the engine can repeat headers and keep rows together without laying out the entire table at once.",
+          details: [
+            [
+              "Document integrity",
+              "PressJet supports PDF/A and tagged PDF/UA output and PAdES signatures from B-B through B-LTA. Conformance depends on the document and profile. Signature validation depends on the configured trust roots.",
+            ],
+            [
+              "Integration",
+              "The same engine runs behind a CLI, an HTTP service and WebAssembly in the browser. SDKs include TypeScript, Python, Go and PHP. MCP tools give agents a layout report with JSON Pointers so they can locate and correct a failing element.",
+            ],
+          ],
+          evidence: invoiceFinding,
         },
         {
           id: "hauler-network",
@@ -614,7 +626,7 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
           },
           link: "/blog/building-hauler-network",
           logo: "/images/projects/hauler-network.webp",
-          status: "coming-soon",
+          status: "In development",
           skills: [
             "TypeScript",
             "NestJS",
@@ -629,35 +641,32 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
             "AWS",
           ],
           isExpanded: true,
-          description: `One platform that brings together the vehicle carriers of the United States: the companies that move cars, their drivers and the customers who need a car moved. It combines a professional network, company websites, a marketplace for transport requests and the tools to run every trip, on the web and in iOS and Android apps.
-
-- Professional network: people and companies with public profiles, connections and the trucks and trailers they run.
-- A website for every company at its own address, showing its services, equipment and delivered transports.
-- Customers request a transport and get quotes by text, without installing the app; the request rings on the carrier’s phone.
-- Trips from pickup to delivery, with vehicle inspections and handovers that work with no signal, invoices and in-person card payments.
-- Large orders of up to 100 cars split into rounds, each with its own truck and driver.
-- Mr. K, an AI assistant that reads the business data, answers in text or voice, prepares changes for review and supports undo for reversible actions.
-- Web billing with Stripe. The first native credit-pack flow through StoreKit and Google Play Billing was built for a test-account pilot.`,
-        },
-        {
-          id: "tonysantana.dev",
-          title: "tonysantana.dev",
-          period: {
-            start: "01.2025",
-          },
-          link: "https://github.com/tonysantana1492/portfolio",
-          skills: [
-            "Public Source Code",
-            "Next.js 16",
-            "Tailwind CSS v4",
-            "Radix UI",
-            "Motion",
-            "shadcn/ui",
-            "Component Registry",
-            "Vercel",
+          resumeText:
+            "Designed a vehicle marketplace and dispatch platform with NestJS, Expo and AWS. Implemented offline handovers, invoicing and an AI assistant that submits changes for review.",
+          description:
+            "I’m building a marketplace and dispatch system for vehicle carriers. It connects a customer’s request to a driver’s inspection, handover and invoice, even when coverage drops at the delivery site.",
+          decision:
+            "The app checks a signed, trip-specific release code and its expiry locally. It queues the handover with its original time and workspace. A cancellation made elsewhere is invisible until the phone reconnects.",
+          details: [
+            [
+              "Implemented",
+              "A NestJS API and MongoDB connect authenticated company workspaces, the marketplace, public web profiles and an Expo mobile app. Trips include inspections, invoices and Stripe payments. Terraform defines the AWS infrastructure.",
+            ],
+            [
+              "AI with review",
+              "Mr. K can propose a change to a trip. The user reviews it, the API checks it again before writing, and reversible actions support undo.",
+            ],
+            [
+              "Test accounts only",
+              "Native credit purchases through StoreKit and Google Play Billing are scoped to a pilot.",
+            ],
+            [
+              "Planned",
+              "Broader availability depends on reconciling refunds and delayed payments across stores.",
+            ],
           ],
-          isExpanded: true,
-          description: `A minimal portfolio, component registry, and blog: light and dark themes, vCard, JSON-LD and sitemap, /llms.txt, an installable PWA, and MDX posts with syntax highlighting and RSS.`,
+          evidence:
+            "At the time of my architecture write-up, the local suite covered 1,507 API tests, 1,767 mobile tests and 390 end-to-end checks.",
         },
       ],
     },
@@ -681,15 +690,17 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               employmentPeriod: {
                 start: "09.2024",
               },
-              location: "Miami, USA",
+              location: "Miami, FL",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Development of scalable solutions to streamline provider–caregiver–admin interactions.
-- Designed and built modules for calendar management, online support, and mobile applications to optimize operational workflows.
-- Collaborated with security teams to ensure HIPAA compliance and system robustness.
-- Developed a custom website builder (similar to Webflow) to offer agile, personalized digital services.
-- Refactored core codebases, significantly improving app speed and resource efficiency.`,
+              description: `- Built a shared layer for OpenAI, Anthropic and AWS Bedrock with model selection, metering and credits.
+- Developed assistants with MCP tools, configurable skills and clinical documentation workflows that let staff review drafts before use.
+- Modernize web and mobile workflows, tune application performance and automate regression tests.`,
               skills: [
+                "AWS Bedrock",
+                "Anthropic",
+                "OpenAI",
+                "MCP",
                 "Nuxt",
                 "VueJS",
                 "Vite",
@@ -724,11 +735,8 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Engineered and maintained key web applications within Falabella's SCC ecosystem.
-- Worked closely with cross-functional teams to identify and implement process improvements.
-- Introduced innovative solutions that enhanced team efficiency and product performance.
-- Translated complex requirements into robust technical solutions.
-- Reduced deployment time by 70% through CI/CD optimization and process tuning.`,
+              description: `- Developed web applications for Falabella’s SCC platform with product and engineering teams.
+- Reduced deployment time by 70% by streamlining the CI/CD pipeline.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -758,7 +766,7 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
         {
           id: "can",
           companyName: "Cuban Air Navigation Company",
-          website: "https://www.can.com",
+
           positions: [
             {
               id: "3",
@@ -770,11 +778,8 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "code",
-              description: `- Centralized the management and analysis of the logs of 4 production applications using ElasticSearch and Kibana.
-- Created a system for strategic objectives management, improving organization and control by 60%.
-- Optimized HR workflows with automated statistical reporting.
-- Built a system to manage 2000+ devices and 50+ services, improving IT efficiency.
-- Refactored legacy code, improving usability and runtime by 10%.`,
+              description: `- Built an inventory system for more than 2,000 devices and 50 services.
+- Centralized logs from four production applications in Elasticsearch and Kibana and automated HR reporting.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -809,8 +814,7 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
               },
               employmentType: "Full-time",
               icon: "business",
-              description: `- Virtualized servers with Proxmox, accelerating deployments by 80% and reducing hardware costs.
-- Implemented a digital signature server integrated with Active Directory, saving 10% in office supplies and increasing procedure speed by 70%.`,
+              description: `- Virtualized servers with Proxmox and integrated a digital signature service with Active Directory.`,
               skills: ["Proxmox", "Virtualization", "Active Directory", "Linux", "Networking"],
             },
           ],
@@ -847,69 +851,9 @@ Lately my focus is **bringing AI into real applications**: assistants that work 
         },
       ],
     },
-    // certifications: {
-    //   id: "certifications",
-    //   name: "Certifications",
-    //   columns: 1,
-    //   visible: true,
-    //   separateLinks: false,
-    //   icon: "certificate",
-    //   items: [
-    //     {
-    //       title: "Certificate of Trademark Registration No. 543682",
-    //       issuer: "Intellectual Property Office of Viet Nam",
-    //       issuerLogoURL: "companies/ipvietnam.webp",
-    //       issueDate: "2025-05-08",
-    //       credentialID: "543682",
-    //       credentialURL:
-    //         "https://drive.google.com/file/d/1x7YzlK1kyz16h28ux9k3KAwnZFAabsvq/view?usp=sharing",
-    //     },
-    //     {
-    //       title: "Google Code-in 2016",
-    //       issuer: "Google",
-    //       issuerIconName: "google",
-    //       issueDate: "2017-01-16",
-    //       credentialID: "",
-    //       credentialURL:
-    //         "https://drive.google.com/file/d/162RXtAVIZEvfx6LvP3xeBj-cSI9ZpPUX/view?usp=sharing",
-    //     },
-    //   ],
-    // },
-    // awards: {
-    //   id: "awards",
-    //   name: "Awards & Honors",
-    //   columns: 1,
-    //   visible: true,
-    //   separateLinks: false,
-    //   icon: "award",
-    //   items: [
-    //     {
-    //       id: "a144bd19-3706-4e4c-ba22-0e0d8302642a",
-    //       prize: "1st Prize",
-    //       title: "Can Tho City Young Informatics Contest 2014",
-    //       date: "2014-05",
-    //       grade: "Grade 8",
-    //       description:
-    //         "- Field: Creative Software\n- Project: Website Hành Trình Khám Phá Miền Tây",
-    //       referenceLink:
-    //         "https://drive.google.com/file/d/16bia3XoeVbSlfvg4FzVapQf3LVI8wUA-/view?usp=sharing",
-    //     },
-    //     {
-    //       id: "d9dc1a25-7976-47f8-925e-051285822d54",
-    //       prize: "Consolation Prize",
-    //       title: "National Young Informatics Contest 2014",
-    //       date: "2014-09",
-    //       grade: "Grade 8",
-    //       description:
-    //         "- Organized in Hanoi\n- Field: Creative Software\n- Project: Website Hành Trình Khám Phá Miền Tây",
-    //       referenceLink:
-    //         "https://drive.google.com/file/d/16OOVuKBxFAnROU-pmhkDFkbljkmeO-kc/view?usp=sharing",
-    //     },
-    //   ],
-    // },
     socialLinks: {
       id: "social-links",
-      name: "Social Links",
+      name: "Contact",
       columns: 1,
       visible: true,
       separateLinks: true,

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { CircleUserIcon, type LucideProps, RssIcon, UserStarIcon } from "lucide-react";
+import { CircleUserIcon, type LucideProps, MailIcon, RssIcon, UserStarIcon } from "lucide-react";
 import { Logo } from "@/components/header/logo";
 import { getIcon } from "@/components/shared/icons";
 import { PROFILE } from "@/content/profile";
@@ -45,32 +45,7 @@ export const SITE_INFO: ISiteInfo = {
       purpose: "maskable",
     },
   ],
-  screenshots: [
-    {
-      src: "/images/screenshot-mobile-dark.webp",
-      type: "image/webp",
-      sizes: "440x956",
-      form_factor: "narrow",
-    },
-    {
-      src: "/images/screenshot-mobile-light.webp",
-      type: "image/webp",
-      sizes: "440x956",
-      form_factor: "narrow",
-    },
-    {
-      src: "/images/screenshot-desktop-dark.webp",
-      type: "image/webp",
-      sizes: "1920x1080",
-      form_factor: "wide",
-    },
-    {
-      src: "/images/screenshot-desktop-light.webp",
-      type: "image/webp",
-      sizes: "1920x1080",
-      form_factor: "wide",
-    },
-  ],
+  screenshots: [],
   metadataIcons: {
     icon: [
       {
@@ -122,20 +97,21 @@ export type SerializableNavItem = {
 
 export const MAIN_NAV: INavItem[] = [
   {
-    title: "Portfolio",
-    href: "/",
+    title: "Work",
+    href: "/#projects",
     icon: Logo,
   },
   {
-    title: "Resume",
+    title: "Résumé",
     href: "/resume/tony-santana",
     icon: UserStarIcon,
   },
   {
-    title: "Blog",
+    title: "Writing",
     href: "/blog",
     icon: RssIcon,
   },
+  { title: "Contact", href: "/#contact", icon: MailIcon },
 ];
 
 export const UTM_PARAMS = {

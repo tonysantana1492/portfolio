@@ -1,28 +1,22 @@
-import path from "node:path";
-import { getMDXData } from "@/services/blog";
+import { PROFILE } from "@/content/profile";
+import { cvToMdx } from "@/lib/cv-to-mdx";
+import type { Post } from "@/types/post";
 
-export type CvMetadata = {
-  title: string;
-  description: string;
-  image?: string;
-  category?: string;
-  new?: boolean;
-  createdAt: string;
-  updatedAt: string;
-};
-
-export type Cv = {
-  metadata: CvMetadata;
-  slug: string;
-  content: string;
-};
-
-export function getAllCVs() {
-  return getMDXData(path.join(process.cwd(), "src/content/resume")).sort(
-    (a, b) => new Date(b.metadata.createdAt).getTime() - new Date(a.metadata.createdAt).getTime()
-  );
+export type Cv = Post;
+export function getAllCVs(): Cv[] {
+  return [
+    {
+      slug: "tony-santana",
+      metadata: {
+        title: `${PROFILE.displayName} - Resume`,
+        description: PROFILE.bio,
+        createdAt: PROFILE.dateCreated,
+        updatedAt: PROFILE.dateUpdated,
+      },
+      content: cvToMdx(PROFILE),
+    },
+  ];
 }
-
 export function getCvBySlug(slug: string) {
   return getAllCVs().find((cv) => cv.slug === slug);
 }

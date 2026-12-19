@@ -17,11 +17,7 @@ export type ResumeRenderResponse =
 
 const FONT_FACES = [
   { family: "IBM Plex Sans", weight: 400, file: "IBMPlexSans-Regular" },
-  { family: "IBM Plex Sans", weight: 500, file: "IBMPlexSans-Medium" },
-  { family: "IBM Plex Sans", weight: 600, file: "IBMPlexSans-SemiBold" },
   { family: "IBM Plex Sans", weight: 700, file: "IBMPlexSans-Bold" },
-  { family: "IBM Plex Mono", weight: 400, file: "IBMPlexMono-Regular" },
-  { family: "IBM Plex Mono", weight: 500, file: "IBMPlexMono-Medium" },
 ] as const;
 
 type Engine = { renderer: Renderer; fonts: NonNullable<HtmlOptions["fonts"]> };
@@ -77,7 +73,7 @@ self.onmessage = async ({ data }: MessageEvent<ResumeRenderRequest>) => {
     const setupMs = performance.now() - setupStart;
 
     const renderStart = performance.now();
-    // PDF/UA-1 tags the semantic HTML (headings, lists, table, sections) and records the language,
+    // PDF/UA-1 tags the semantic HTML (headings and paragraphs) and records the language,
     // so screen readers and résumé parsers read the structure, not just the text.
     const { pdf, inspection } = await renderer.renderHtml(data.html, {
       fonts,

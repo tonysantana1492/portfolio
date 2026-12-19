@@ -42,7 +42,8 @@ export function PostSearchInput() {
       </InputGroupAddon>
 
       <InputGroupInput
-        placeholder="Search Blog"
+        aria-label="Search articles"
+        placeholder="Search titles, topics and tags"
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);

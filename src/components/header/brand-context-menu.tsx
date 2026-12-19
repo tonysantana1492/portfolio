@@ -22,7 +22,7 @@ export function BrandContextMenu() {
       <ContextMenuTrigger asChild>
         <Link href="/" aria-label="Home" className="flex items-center gap-2.5 text-foreground">
           <CodeMark className="size-7.5" />
-          <span className="font-mono text-muted-foreground text-xs max-sm:hidden">
+          <span className="font-mono text-muted-foreground text-xs max-lg:hidden">
             tonysantana.dev
           </span>
         </Link>

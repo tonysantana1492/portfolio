@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 import { useRouter } from "next/navigation";
 
-import type { Post } from "@/types/post";
+type Post = { slug: string };
 
 export function PostKeyboardShortcuts({
   basePath,
@@ -17,13 +17,6 @@ export function PostKeyboardShortcuts({
 }) {
   const router = useRouter();
 
-  const navigate = (post: Post | null) => {
-    if (post) {
-      router.push(`${basePath}/${post.slug}`);
-    }
-  };
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: <explanation >
   useEffect(() => {
     const abortController = new AbortController();
     const { signal } = abortController;
@@ -31,6 +24,15 @@ export function PostKeyboardShortcuts({
     document.addEventListener(
       "keydown",
       (e: KeyboardEvent) => {
+        if (
+          e.defaultPrevented ||
+          e.altKey ||
+          e.metaKey ||
+          e.ctrlKey ||
+          e.shiftKey ||
+          document.querySelector('[role="dialog"][data-state="open"]')
+        )
+          return;
         if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
           if (
             (e.target instanceof HTMLElement && e.target.isContentEditable) ||
@@ -41,12 +43,10 @@ export function PostKeyboardShortcuts({
             return;
           }
 
-          e.preventDefault();
-
-          if (e.key === "ArrowRight") {
-            navigate(next);
-          } else {
-            navigate(previous);
+          const target = e.key === "ArrowRight" ? next : previous;
+          if (target) {
+            e.preventDefault();
+            router.push(`${basePath}/${target.slug}`);
           }
         }
       },
@@ -54,8 +54,7 @@ export function PostKeyboardShortcuts({
     );
 
     return () => abortController.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [router, basePath, previous, next]);
 
   return null;
 }

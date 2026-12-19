@@ -1,13 +1,15 @@
-/** The PressJet highlight shown in the summary of the home page, the résumé and its PDF. */
-export const PRESSJET = {
-  url: "https://pressjet.dev/",
-  label: "Most recently · Creator",
-  description:
-    "I built PressJet, a native Rust engine that generates, inspects and signs PDFs. It turns JSON or print HTML into paginated documents without a browser, gives coding agents a layout report they can act on, and signs with PAdES up to B-LTA. It runs as a CLI, an HTTP service, an MCP server, or in the browser through WebAssembly.",
-  facts: [
-    { value: "53 ms", label: "17-page invoice from JSON" },
-    { value: "26 MiB", label: "sampled invoice container memory" },
-    { value: "47 / 47", label: "synthetic lease pages matched by text" },
-    { value: "B-LTA", label: "PAdES signatures" },
+const repo = "https://github.com/tonysantana1492/pressjet";
+export const invoiceRun = {
+  date: "December 18, 2026",
+  report: `${repo}/blob/main/docs/performance.md#warm-http-renders`,
+  reproduce: `${repo}/blob/main/bench/competitors/README.md`,
+  csv: `${repo}/blob/main/bench/results/competitors-2026-12-18.csv`,
+  results: [
+    { engine: "PressJet JSON", ms: 40.07, mib: 17.18 },
+    { engine: "PressJet HTML", ms: 77.37, mib: 16.97 },
+    { engine: "jsPDF 4.2.1", ms: 156.91, mib: 56.43 },
+    { engine: "Gotenberg 9.10.3", ms: 468.01, mib: 564.21 },
   ],
 } as const;
+const json = invoiceRun.results[0];
+export const invoiceFinding = `A 500-item invoice from JSON took ${json.ms} ms over HTTP (median of 21 warm requests on one logical CPU, ${invoiceRun.date}). Median sampled peak container memory was ${json.mib} MiB.`;

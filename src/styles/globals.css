@@ -70,7 +70,7 @@
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
-  --muted-foreground: oklch(0.552 0.016 285.938);
+  --muted-foreground: #595962;
   --accent: oklch(0.967 0.001 286.375);
   --accent-foreground: oklch(0.21 0.006 285.885);
   --destructive: oklch(0.577 0.245 27.325);
@@ -99,7 +99,7 @@
   --selection: oklch(0.141 0.005 285.823);
   --selection-foreground: oklch(0.985 0 0);
   --info: oklch(0.67 0.17 244.98);
-  --brand: #0284c7;
+  --brand: #03679b;
   --brand-foreground: #ffffff;
   --surface: oklch(0.985 0 0);
   --dots: color-mix(in oklab, var(--foreground) 12%, transparent);
@@ -170,7 +170,7 @@
   }
 
   body {
-    @apply overscroll-y-none bg-background bg-dots font-sans text-foreground antialiased;
+    @apply overscroll-y-none bg-background font-sans text-foreground antialiased;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
   }
@@ -575,6 +575,7 @@
   .bp-wave,
   .bp-ticker,
   .bp-float {
+    /* biome-ignore lint/complexity/noImportantStyles: Respect reduced motion even over inline animation styles. */
     animation: none !important;
   }
   .bp-tile,
@@ -582,6 +583,7 @@
   .bp-card img,
   .bp-arrow,
   .bp-btn {
+    /* biome-ignore lint/complexity/noImportantStyles: Respect reduced motion on interactive controls. */
     transition: none !important;
   }
 }
