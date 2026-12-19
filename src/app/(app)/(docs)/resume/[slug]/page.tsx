@@ -16,7 +16,7 @@ import { LLMCopyButton } from "@/components/ai/page-actions";
 import { LogoConstruction } from "@/components/header/logo";
 import { BandSeparator, Eyebrow, Row } from "@/components/shared/blueprint";
 import { SITE_INFO } from "@/config/site.config";
-import { CAREER_START_YEAR, PROFILE } from "@/content/profile";
+import { CAREER_IMPACT, CAREER_START_YEAR, PROFILE } from "@/content/profile";
 import { type Cv, getAllCVs, getCvBySlug } from "@/services/resume";
 
 export async function generateStaticParams() {
@@ -106,8 +106,6 @@ export default async function Page({
   }
 
   const profile = PROFILE;
-  const companies = profile.sections.experiences?.items ?? [];
-  const roles = companies.reduce((count, company) => count + company.positions.length, 0);
 
   const facts = [
     {
@@ -119,8 +117,8 @@ export default async function Page({
       ),
       label: "years in technology",
     },
-    { value: roles, label: `roles across ${companies.length} companies` },
-    { value: profile.sections.techStack?.items.length ?? 0, label: "technologies in my stack" },
+    CAREER_IMPACT.deployment,
+    CAREER_IMPACT.inventory,
     { value: "B.Eng.", label: "telecommunications" },
   ];
 

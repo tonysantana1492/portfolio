@@ -176,6 +176,32 @@ export interface IProfile {
 /** The year I started working in technology as a network administrator. */
 export const CAREER_START_YEAR = 2016;
 
+export const CAREER_IMPACT = {
+  deployment: { value: "70%", label: "less deployment time at Falabella" },
+  inventory: { value: "2,000+", label: "devices covered by IT inventory" },
+} as const;
+
+export const ENGINEERING_FOCUS = [
+  {
+    key: "ai",
+    title: "AI in products",
+    text: "Assistants that use business data, propose changes for review and meter usage.",
+    article: "ai-assistant-propose-review-undo",
+  },
+  {
+    key: "documents",
+    title: "Systems & performance",
+    text: "PDF pagination, resource limits and digital signatures in Rust and WebAssembly.",
+    article: "pressjet-windowed-pagination",
+  },
+  {
+    key: "platforms",
+    title: "Product engineering",
+    text: "Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure.",
+    article: "offline-vehicle-release",
+  },
+] as const;
+
 export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
@@ -280,7 +306,7 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
     },
     techStack: {
       id: "tech-stack",
-      name: "Tech Stack",
+      name: "Technical Skills",
       icon: "ts",
       columns: 1,
       visible: true,
@@ -296,18 +322,6 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           key: "rust",
           title: "Rust",
           href: "https://www.rust-lang.org/",
-          categories: ["Languages"],
-        },
-        {
-          key: "php",
-          title: "PHP",
-          href: "https://www.php.net/",
-          categories: ["Languages"],
-        },
-        {
-          key: "python",
-          title: "Python",
-          href: "https://www.python.org/",
           categories: ["Languages"],
         },
         {
@@ -341,54 +355,6 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Frontend"],
         },
         {
-          key: "astro",
-          title: "Astro",
-          href: "https://astro.build/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "preact",
-          title: "Preact",
-          href: "https://preactjs.com/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "tanstack-start",
-          title: "TanStack Start",
-          href: "https://tanstack.com/start",
-          categories: ["Frontend"],
-        },
-        {
-          key: "tailwind-css",
-          title: "Tailwind CSS",
-          href: "https://tailwindcss.com/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "shadcn-ui",
-          title: "shadcn/ui",
-          href: "https://ui.shadcn.com/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "radix-ui",
-          title: "Radix UI",
-          href: "https://www.radix-ui.com/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "redux",
-          title: "Redux",
-          href: "https://redux.js.org/",
-          categories: ["Frontend"],
-        },
-        {
-          key: "react-router",
-          title: "React Router",
-          href: "https://reactrouter.com/",
-          categories: ["Frontend"],
-        },
-        {
           key: "react-native",
           title: "React Native",
           href: "https://reactnative.dev/",
@@ -401,39 +367,15 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Mobile"],
         },
         {
-          key: "app-store",
-          title: "App Store",
-          href: "https://developer.apple.com/storekit/",
-          categories: ["Mobile"],
-        },
-        {
-          key: "google-play",
-          title: "Google Play",
-          href: "https://developer.android.com/google/play/billing",
-          categories: ["Mobile"],
-        },
-        {
           key: "node-js",
           title: "Node.js",
           href: "https://nodejs.org/",
           categories: ["Backend"],
         },
         {
-          key: "bun",
-          title: "Bun",
-          href: "https://bun.sh/",
-          categories: ["Backend"],
-        },
-        {
           key: "nestjs",
           title: "NestJS",
           href: "https://nestjs.com/",
-          categories: ["Backend"],
-        },
-        {
-          key: "graphql",
-          title: "GraphQL",
-          href: "https://graphql.org/",
           categories: ["Backend"],
         },
         {
@@ -446,12 +388,6 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           key: "postgresql",
           title: "PostgreSQL",
           href: "https://www.postgresql.org/",
-          categories: ["Data"],
-        },
-        {
-          key: "mysql",
-          title: "MySQL",
-          href: "https://www.mysql.com/",
           categories: ["Data"],
         },
         {
@@ -473,45 +409,15 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["Cloud & DevOps"],
         },
         {
-          key: "kubernetes",
-          title: "Kubernetes",
-          href: "https://kubernetes.io/",
-          categories: ["Cloud & DevOps"],
-        },
-        {
           key: "docker",
           title: "Docker",
           href: "https://www.docker.com/",
           categories: ["Cloud & DevOps"],
         },
         {
-          key: "cloudflare",
-          title: "Cloudflare",
-          href: "https://www.cloudflare.com/",
-          categories: ["Cloud & DevOps"],
-        },
-        {
-          key: "vercel",
-          title: "Vercel",
-          href: "https://vercel.com/",
-          categories: ["Cloud & DevOps"],
-        },
-        {
           key: "github-actions",
           title: "GitHub Actions",
           href: "https://github.com/features/actions",
-          categories: ["Cloud & DevOps"],
-        },
-        {
-          key: "linux",
-          title: "Linux",
-          href: "https://www.kernel.org/",
-          categories: ["Cloud & DevOps"],
-        },
-        {
-          key: "git",
-          title: "Git",
-          href: "https://git-scm.com/",
           categories: ["Cloud & DevOps"],
         },
         {
@@ -527,21 +433,9 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["AI"],
         },
         {
-          key: "gemini",
-          title: "Gemini",
-          href: "https://ai.google.dev/",
-          categories: ["AI"],
-        },
-        {
           key: "aws-bedrock",
           title: "AWS Bedrock",
           href: "https://aws.amazon.com/bedrock/",
-          categories: ["AI"],
-        },
-        {
-          key: "langchain",
-          title: "LangChain",
-          href: "https://www.langchain.com/",
           categories: ["AI"],
         },
         {
@@ -551,28 +445,10 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
           categories: ["AI"],
         },
         {
-          key: "n8n",
-          title: "n8n",
-          href: "https://n8n.io/",
-          categories: ["AI"],
-        },
-        {
           key: "mcp",
           title: "MCP",
           href: "https://modelcontextprotocol.io/",
           categories: ["AI"],
-        },
-        {
-          key: "ollama",
-          title: "Ollama",
-          href: "https://ollama.com/",
-          categories: ["AI"],
-        },
-        {
-          key: "figma",
-          title: "Figma",
-          href: "https://www.figma.com/",
-          categories: ["Design"],
         },
       ],
     },
@@ -728,7 +604,7 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
 - Worked with product and engineering teams to identify bottlenecks in existing workflows.
 - Translated business requirements into features across the React frontend and NestJS services.
 - Worked with the team to simplify release procedures.
-- Cut deployment time by 70% through CI/CD improvements.`,
+- Cut deployment time by ${CAREER_IMPACT.deployment.value} through CI/CD improvements.`,
               skills: [
                 "NestJS",
                 "ReactJS",
@@ -773,7 +649,7 @@ At OfficePuzzle, I build **AI tools that help clinicians draft and review appoin
               description: `- Centralized logs from four production applications in Elasticsearch and Kibana.
 - Built a system to track company objectives and the tasks associated with each one.
 - Automated statistical reports for the human resources team.
-- Developed an inventory system for more than 2,000 devices and 50 IT services.
+- Developed an inventory system for ${CAREER_IMPACT.inventory.value} devices and 50 IT services.
 - Refactored a legacy production application to improve response times and usability.`,
               skills: [
                 "NestJS",

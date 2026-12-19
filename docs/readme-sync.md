@@ -2,9 +2,9 @@
 
 The repository overview is generated from the same sources used by the public website.
 
-- `src/content/profile.ts`: biography, projects, experience, technology stack, education and contact links.
+- `src/content/profile.ts`: biography, career impact, engineering focus, projects, experience, résumé skills, education and contact links.
 - `src/content/pressjet.ts`: PressJet summary and measurements.
-- `src/content/tech-icons.ts`: the vector paths used by the website's technology tiles. Generated SVGs preserve the source artwork and colors. Monochrome marks use a neutral color so they remain visible on both GitHub themes.
+- `src/content/tech-icons.ts`: the vector paths used by the résumé's technology tiles. Generated SVGs preserve the source artwork and colors. Monochrome marks use a neutral color so they remain visible on both GitHub themes.
 - `src/services/blog.ts` and `src/content/blog/*.mdx`: article titles, descriptions, covers and order.
 - `public/images/`: the same portrait, project marks, company logos and article covers used on the site.
 
@@ -19,4 +19,4 @@ Commit the generated README and icons with the content changes. The check detect
 
 The workflow validates pull requests and regenerates the documentation after pushes to main. Its main-branch job can commit only the README and generated icon directory. If branch protection prevents an automated commit, the workflow fails visibly. Regenerate the files in a PR in that case.
 
-The site and deployment pipeline are unchanged. Historical article covers retain the measurements printed on them.
+The README emphasizes engineering work, with the résumé’s technical skills available in a collapsed reference. Historical article covers retain the measurements printed on them.

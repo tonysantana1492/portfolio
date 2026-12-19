@@ -1,5 +1,5 @@
 import { PRESSJET } from "@/content/pressjet";
-import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
+import { CAREER_IMPACT, CAREER_START_YEAR, type IProfile } from "@/content/profile";
 import { formatPhone } from "@/lib/libphonenumber";
 
 /**
@@ -142,9 +142,7 @@ export function buildResumeHtml(profile: IProfile) {
   const email = atob(profile.email);
   const phone = atob(profile.phoneNumber);
   const companies = sections.experiences?.items ?? [];
-  const roles = companies.reduce((count, company) => count + company.positions.length, 0);
   const years = Number(profile.dateUpdated.slice(0, 4)) - CAREER_START_YEAR;
-  const techCount = sections.techStack?.items.length ?? 0;
 
   const [intro = "", ...paragraphs] = (sections.about?.content ?? "").split("\n\n");
 
@@ -201,8 +199,16 @@ export function buildResumeHtml(profile: IProfile) {
 
   const facts = [
     fact("fact", `${years}<span class="accent">+</span>`, "years in technology"),
-    fact("fact", String(roles), `roles across ${companies.length} companies`),
-    fact("fact", String(techCount), "technologies in my stack"),
+    fact(
+      "fact",
+      escapeHtml(CAREER_IMPACT.deployment.value),
+      escapeHtml(CAREER_IMPACT.deployment.label)
+    ),
+    fact(
+      "fact",
+      escapeHtml(CAREER_IMPACT.inventory.value),
+      escapeHtml(CAREER_IMPACT.inventory.label)
+    ),
     fact("fact", "B.Eng.", "telecommunications"),
   ];
   const pressjetStats = PRESSJET.facts.map((item) =>

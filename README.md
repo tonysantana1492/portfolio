@@ -20,6 +20,15 @@ I started out running networks in **2016** and moved into software engineering i
 
 At OfficePuzzle, I build **AI tools that help clinicians draft and review appointment notes**. I’m also building Hauler Network so drivers can complete vehicle deliveries even when they lose cell service. My other project, PressJet, grew out of a question I kept coming back to. How much of a long invoice does a PDF engine need to lay out before it can print the first page?
 
+- **70%** · less deployment time at Falabella
+- **2,000+** · devices covered by IT inventory
+
+### Engineering focus
+
+- **[AI in products](https://tonysantana.dev/blog/ai-assistant-propose-review-undo)** — Assistants that use business data, propose changes for review and meter usage.
+- **[Systems & performance](https://tonysantana.dev/blog/pressjet-windowed-pagination)** — PDF pagination, resource limits and digital signatures in Rust and WebAssembly.
+- **[Product engineering](https://tonysantana.dev/blog/offline-vehicle-release)** — Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure.
+
 ## PressJet
 
 I built PressJet to turn JSON or print HTML into PDFs without running Chromium. The same Rust engine powers a web service and the résumé download on this site. When you download my résumé, WebAssembly lays out the pages and writes the PDF in your browser.
@@ -114,7 +123,7 @@ I use this site to share engineering decisions, publish reusable components and 
 - Centralized logs from four production applications in Elasticsearch and Kibana.
 - Built a system to track company objectives and the tasks associated with each one.
 - Automated statistical reports for the human resources team.
-- Developed an inventory system for more than 2,000 devices and 50 IT services.
+- Developed an inventory system for 2,000+ devices and 50 IT services.
 - Refactored a legacy production application to improve response times and usability.
 
 **Network Administrator** · 09.2016 – 04.2018
@@ -122,18 +131,6 @@ I use this site to share engineering decisions, publish reusable components and 
 - Virtualized servers with Proxmox to reduce setup time and hardware costs.
 - Integrated a digital signature service with Active Directory so staff could sign documents electronically.
 
-## Tech Stack
-
-| Area | Technologies |
-| --- | --- |
-| Languages | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · <img src="docs/readme/icons/php.svg" alt="" width="18" /> [PHP](https://www.php.net/) · <img src="docs/readme/icons/python.svg" alt="" width="18" /> [Python](https://www.python.org/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
-| Frontend | <img src="docs/readme/icons/react.svg" alt="" width="18" /> [React](https://react.dev/) · <img src="docs/readme/icons/next-js.svg" alt="" width="18" /> [Next.js](https://nextjs.org/) · <img src="docs/readme/icons/vue-js.svg" alt="" width="18" /> [Vue.js](https://vuejs.org/) · <img src="docs/readme/icons/nuxt.svg" alt="" width="18" /> [Nuxt](https://nuxt.com/) · <img src="docs/readme/icons/astro.svg" alt="" width="18" /> [Astro](https://astro.build/) · <img src="docs/readme/icons/preact.svg" alt="" width="18" /> [Preact](https://preactjs.com/) · <img src="docs/readme/icons/tanstack-start.svg" alt="" width="18" /> [TanStack Start](https://tanstack.com/start) · <img src="docs/readme/icons/tailwind-css.svg" alt="" width="18" /> [Tailwind CSS](https://tailwindcss.com/) · <img src="docs/readme/icons/shadcn-ui.svg" alt="" width="18" /> [shadcn/ui](https://ui.shadcn.com/) · <img src="docs/readme/icons/radix-ui.svg" alt="" width="18" /> [Radix UI](https://www.radix-ui.com/) · <img src="docs/readme/icons/redux.svg" alt="" width="18" /> [Redux](https://redux.js.org/) · <img src="docs/readme/icons/react-router.svg" alt="" width="18" /> [React Router](https://reactrouter.com/) |
-| Mobile | <img src="docs/readme/icons/react-native.svg" alt="" width="18" /> [React Native](https://reactnative.dev/) · <img src="docs/readme/icons/expo.svg" alt="" width="18" /> [Expo](https://expo.dev/) · <img src="docs/readme/icons/app-store.svg" alt="" width="18" /> [App Store](https://developer.apple.com/storekit/) · <img src="docs/readme/icons/google-play.svg" alt="" width="18" /> [Google Play](https://developer.android.com/google/play/billing) |
-| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/bun.svg" alt="" width="18" /> [Bun](https://bun.sh/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · <img src="docs/readme/icons/graphql.svg" alt="" width="18" /> [GraphQL](https://graphql.org/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) |
-| Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mysql.svg" alt="" width="18" /> [MySQL](https://www.mysql.com/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) |
-| Cloud & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · <img src="docs/readme/icons/kubernetes.svg" alt="" width="18" /> [Kubernetes](https://kubernetes.io/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/cloudflare.svg" alt="" width="18" /> [Cloudflare](https://www.cloudflare.com/) · <img src="docs/readme/icons/vercel.svg" alt="" width="18" /> [Vercel](https://vercel.com/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) · <img src="docs/readme/icons/linux.svg" alt="" width="18" /> [Linux](https://www.kernel.org/) · <img src="docs/readme/icons/git.svg" alt="" width="18" /> [Git](https://git-scm.com/) |
-| AI | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/gemini.svg" alt="" width="18" /> [Gemini](https://ai.google.dev/) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langchain.svg" alt="" width="18" /> [LangChain](https://www.langchain.com/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/n8n.svg" alt="" width="18" /> [n8n](https://n8n.io/) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) · <img src="docs/readme/icons/ollama.svg" alt="" width="18" /> [Ollama](https://ollama.com/) |
-| Design | <img src="docs/readme/icons/figma.svg" alt="" width="18" /> [Figma](https://www.figma.com/) |
 
 ## Writing
 
@@ -191,6 +188,21 @@ I needed contracts rendered fast, on modest servers, and signed so a verifier co
 **Technological University of Havana “José Antonio Echeverría” (CUJAE)**
 
 - Telecommunications and Electronics Engineer · 09.2011 – 06.2016
+
+<details>
+<summary>Technical skills from the résumé</summary>
+
+| Area | Technologies |
+| --- | --- |
+| Languages | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
+| Frontend | <img src="docs/readme/icons/react.svg" alt="" width="18" /> [React](https://react.dev/) · <img src="docs/readme/icons/next-js.svg" alt="" width="18" /> [Next.js](https://nextjs.org/) · <img src="docs/readme/icons/vue-js.svg" alt="" width="18" /> [Vue.js](https://vuejs.org/) · <img src="docs/readme/icons/nuxt.svg" alt="" width="18" /> [Nuxt](https://nuxt.com/) |
+| Mobile | <img src="docs/readme/icons/react-native.svg" alt="" width="18" /> [React Native](https://reactnative.dev/) · <img src="docs/readme/icons/expo.svg" alt="" width="18" /> [Expo](https://expo.dev/) |
+| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) |
+| Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) |
+| Cloud & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) |
+| AI | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) |
+
+</details>
 
 ## Contact
 

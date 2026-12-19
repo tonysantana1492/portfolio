@@ -1,5 +1,10 @@
 import { PRESSJET } from "../src/content/pressjet.ts";
-import { CAREER_START_YEAR, PROFILE } from "../src/content/profile.ts";
+import {
+  CAREER_IMPACT,
+  CAREER_START_YEAR,
+  ENGINEERING_FOCUS,
+  PROFILE,
+} from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
 import { getAllPosts } from "../src/services/blog.ts";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -95,6 +100,17 @@ const lines = [
   "",
   sections.about.content,
   "",
+  ...Object.values(CAREER_IMPACT).map((fact) => `- **${fact.value}** · ${fact.label}`),
+  "",
+  "### Engineering focus",
+  "",
+  ...ENGINEERING_FOCUS.map((area) => {
+    if (!posts.some((post) => post.slug === area.article)) {
+      throw new Error(`Missing engineering case study: ${area.article}`);
+    }
+    return `- **${link(area.title, `/blog/${area.article}`)}** — ${area.text}`;
+  }),
+  "",
   "## PressJet",
   "",
   PRESSJET.description,
@@ -137,20 +153,6 @@ for (const company of sections.experiences.items) {
   }
 }
 
-lines.push(`## ${sections.techStack.name}`, "");
-const groups = new Map();
-for (const tech of sections.techStack.items) {
-  const category = tech.categories[0] ?? "Other";
-  if (!groups.has(category)) groups.set(category, []);
-  groups.get(category).push(tech);
-}
-lines.push("| Area | Technologies |", "| --- | --- |");
-for (const [category, technologies] of groups) {
-  lines.push(
-    `| ${category} | ${technologies.map((tech) => techIcon(tech) + link(tech.title, tech.href)).join(" · ")} |`
-  );
-}
-
 lines.push(
   "",
   "## Writing",
@@ -179,6 +181,22 @@ for (const school of sections.educations.items) {
   }
   lines.push("");
 }
+lines.push("<details>", "<summary>Technical skills from the résumé</summary>", "");
+const groups = new Map();
+for (const tech of sections.techStack.items) {
+  const category = tech.categories[0] ?? "Other";
+  if (!groups.has(category)) groups.set(category, []);
+  groups.get(category).push(tech);
+}
+lines.push("| Area | Technologies |", "| --- | --- |");
+for (const [category, technologies] of groups) {
+  lines.push(
+    `| ${category} | ${technologies.map((tech) => techIcon(tech) + link(tech.title, tech.href)).join(" · ")} |`
+  );
+}
+
+lines.push("", "</details>", "");
+
 lines.push(
   "## Contact",
   "",
