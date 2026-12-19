@@ -136,7 +136,6 @@ export interface Metadata {
 export interface IProfile {
   resume: {
     summary: string;
-    languages: string[];
     credentials: { name: string; url?: string }[];
   };
   id: string;
@@ -219,7 +218,6 @@ export function resumeProjects(profile: IProfile) {
 export const PROFILE: IProfile = {
   resume: {
     summary: `Senior software engineer with experience in clinical software, retail platforms and developer tools. At OfficePuzzle, I build AI tools that help clinicians draft and review appointment notes. At Falabella, I helped cut deployment time by ${CAREER_IMPACT.deployment.value} through CI/CD improvements.`,
-    languages: ["English", "Spanish (native)"],
     credentials: [{ name: "Scrum Foundation Professional Certificate" }],
   },
   // BASE

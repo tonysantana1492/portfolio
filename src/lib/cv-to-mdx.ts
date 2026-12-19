@@ -180,7 +180,6 @@ export function cvToMdx(profile: IProfile) {
     }
   }
 
-  lines.push("## Languages", "", profile.resume.languages.join(", "), "");
   if (profile.resume.credentials.length) {
     lines.push(
       "## Certifications",

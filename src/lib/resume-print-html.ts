@@ -124,7 +124,6 @@ ${skills ? `<p class="tools"><strong>Technologies and tools used:</strong> ${ski
 <section><h2>Experience</h2>${jobs.join("")}</section>
 ${projects.length ? `<section><h2>Selected Projects</h2>${projects.join("")}</section>` : ""}
 <section><h2>Skills</h2>${skills.join("")}</section>
-<section><h2>Languages</h2><p>${profile.resume.languages.map(escapeHtml).join(" · ")}</p></section>
 <section><h2>Certifications</h2>${list(profile.resume.credentials.map(({ name, url }) => escapeHtml(name) + (url ? " " + link(url, url) : "")))}</section>
 </body></html>`;
 }
