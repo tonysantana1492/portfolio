@@ -15,7 +15,6 @@ export async function getLLMText(post: Post) {
   return `# ${post.metadata.title}
 
 ${post.metadata.description}
-${post.content.includes("Hauler Network") ? "\nHauler Network is in development. This article describes prototype work.\n" : ""}
 
 ${processed.value}
 

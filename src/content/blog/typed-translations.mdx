@@ -1,7 +1,7 @@
 ---
 title: "Deleting 1,897 strings: translations that fail at compile time"
 author: "Tony Santana"
-description: "How Hauler Network moved its English and Spanish copy to generated, typed functions over ICU messages: a missing parameter is a build error, unused copy gets pruned automatically, and three warm text updates reached a phone in under a second."
+description: "How a logistics prototype moved its English and Spanish copy to generated, typed functions over ICU messages: a missing parameter is a build error, unused copy gets pruned automatically, and three warm text updates reached a phone in under a second."
 tags: ["TypeScript", "i18n", "DX"]
 image: /images/blog/typed-translations.webp
 createdAt: "2026-10-29T11:00:00Z"
@@ -11,7 +11,7 @@ new: true
 
 Most translation bugs are the same three bugs. A key that does not exist, so the user sees `quote_request_title` instead of words. A placeholder that is never filled, so they see `{count} loads`. And copy that nobody uses anymore but everybody is afraid to delete.
 
-Hauler Network ships in English and Spanish across a mobile app, a website and a backoffice. In October 2026 I rebuilt how copy works so that those three bugs stop at the compiler.
+The prototype supports in English and Spanish across a mobile app, a website and a backoffice. In October 2026 I rebuilt how copy works so that those three bugs stop at the compiler.
 
 ## Functions, not keys
 

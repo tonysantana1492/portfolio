@@ -124,7 +124,7 @@ export default async function Page({
       label: "years in software engineering",
     },
     CAREER_IMPACT.deployment,
-    CAREER_IMPACT.providers,
+    CAREER_IMPACT.clinicalAI,
     { value: "B.Eng.", label: "telecommunications" },
   ];
 

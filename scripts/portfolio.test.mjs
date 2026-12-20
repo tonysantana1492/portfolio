@@ -57,24 +57,28 @@ test("Skill groups preserve each skill once and link to published examples", () 
 test("Career highlights appear in the shared summary without unpublished projects", () => {
   const summary = resumeSummary(PROFILE);
   assert.match(summary, /OfficePuzzle/);
+  assert.match(summary, /clinicians can review a draft/);
   assert.match(summary, /PressJet/);
   assert.match(summary, /2018/);
   assert.doesNotMatch(summary, /Hauler Network|FCE English/);
 });
 
-test("Published projects appear before prototypes and Sonner SSR uses the canonical package snapshot", () => {
+test("Public projects include both package snapshots and omit Hauler Network", () => {
   const projects = PROFILE.sections.projects.items;
-  const firstPrototype = projects.findIndex((project) => project.status === "In development");
-  assert.ok(firstPrototype >= 0);
-  assert.ok(projects.slice(firstPrototype).every((project) => project.status === "In development"));
-  const sonner = projects.find(({ id }) => id === "sonner-ssr");
-  const pkg = OPEN_SOURCE_PACKAGES.find(({ name }) => name === sonner.id);
-  assert.equal(pkg.version, "2.0.0");
-  assert.equal(sonner.link, pkg.repository);
-  assert.ok(sonner.description.includes(pkg.version));
-  assert.ok(sonner.resources.some(({ href }) => href === pkg.npm));
-  assert.ok(sonner.resources.some(({ href }) => href === pkg.demo));
-  assert.ok(existsSync("public" + sonner.logo));
+  assert.ok(!projects.some(({ id }) => id === "hauler-network"));
+  assert.deepEqual(
+    OPEN_SOURCE_PACKAGES.map(({ name }) => name),
+    ["sonner-ssr", "tsscmp-js"]
+  );
+  for (const pkg of OPEN_SOURCE_PACKAGES) {
+    const project = projects.find(({ id }) => id === pkg.name);
+    assert.equal(project.status, "Released");
+    assert.equal(project.link, pkg.repository);
+    assert.ok(project.description.includes(pkg.version));
+    assert.ok(project.resources.some(({ href }) => href === pkg.npm));
+    assert.ok(project.resources.some(({ href }) => href === pkg.demo));
+    if (project.logo) assert.ok(existsSync("public" + project.logo));
+  }
 });
 
 test("Public contribution data is deduplicated, sorted and validated without invented counts", () => {

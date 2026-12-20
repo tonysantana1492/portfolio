@@ -1,7 +1,7 @@
 ---
 title: "A monorepo that runs entirely in Docker"
 author: "Tony Santana"
-description: "No Node on the host, 39 services in one Compose file, an 801-line launcher, a replica-set database and a fake AWS that sends real-looking email. How Hauler Network's development environment works, and what it cost."
+description: "No Node on the host, 39 services in one Compose file, an 801-line launcher, a replica-set database and a fake AWS that sends real-looking email. How a logistics prototype's development environment works, and what it cost."
 tags: ["Docker", "Monorepo", "Tooling"]
 image: /images/blog/monorepo-in-docker.webp
 createdAt: "2026-10-09T14:00:00Z"
@@ -9,7 +9,7 @@ updatedAt: "2026-12-07"
 new: true
 ---
 
-The rule in the Hauler Network repository is short and strict: **nothing runs on the host**. Not Node, not pnpm, not TypeScript, not Expo. Running `pnpm install` on your own machine is forbidden. Everything happens inside Linux containers built to match the ARM64 images that run in production on AWS.
+The rule in the prototype repository is short and strict: **nothing runs on the host**. Not Node, not pnpm, not TypeScript, not Expo. Running `pnpm install` on your own machine is forbidden. Everything happens inside Linux containers built to match the ARM64 images that run in production on AWS.
 
 It sounds extreme. After a few months, it is the decision I defend the most.
 

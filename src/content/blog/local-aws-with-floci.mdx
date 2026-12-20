@@ -1,7 +1,7 @@
 ---
 title: "An AWS development stack on my laptop: local development with Floci"
 author: "Tony Santana"
-description: "How Hauler Network runs S3, SQS, SES, Bedrock, Parameter Store and a mock ECS cluster locally with Floci, applies the same Terraform modules as production against it, and verifies the whole thing with one command. The emulated flows use local services and dummy credentials."
+description: "How a logistics prototype runs S3, SQS, SES, Bedrock, Parameter Store and a mock ECS cluster locally with Floci, applies the same Terraform modules as production against it, and verifies the whole thing with one command. The emulated flows use local services and dummy credentials."
 tags: ["AWS", "Docker", "Tooling"]
 image: /images/blog/local-aws-with-floci.webp
 createdAt: "2026-10-23T10:00:00Z"
@@ -9,7 +9,7 @@ updatedAt: "2026-12-07"
 new: true
 ---
 
-Hauler Network runs on AWS: files in S3, background work through SQS, email through SES, AI through Bedrock, configuration in Parameter Store, the API and workers on ECS. For a long time, local development covered almost none of that. Storage was MinIO, queues were something else, email went nowhere, and the AWS-specific code paths were mostly exercised only after a deploy.
+The prototype runs on AWS: files in S3, background work through SQS, email through SES, AI through Bedrock, configuration in Parameter Store, the API and workers on ECS. For a long time, local development covered almost none of that. Storage was MinIO, queues were something else, email went nowhere, and the AWS-specific code paths were mostly exercised only after a deploy.
 
 In October 2026 I moved local development onto **Floci**, an emulator that speaks the AWS APIs, and pointed it at the **same Terraform modules that build staging and production**.
 

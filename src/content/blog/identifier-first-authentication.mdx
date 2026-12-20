@@ -1,7 +1,7 @@
 ---
 title: "One user, many ways in: building identifier-based auth like Clerk"
 author: "Tony Santana"
-description: "Why Hauler Network's accounts are not an email or a username but a stable ID with identifiers attached: phone, email, Google, Apple and passkeys. How linking works, the unique indexes that keep it safe, and how a new sign-in method plugs in without a migration."
+description: "Why a logistics prototype's accounts are not an email or a username but a stable ID with identifiers attached: phone, email, Google, Apple and passkeys. How linking works, the unique indexes that keep it safe, and how a new sign-in method plugs in without a migration."
 tags: ["Auth", "Security", "NestJS"]
 image: /images/blog/identifier-first-authentication.webp
 createdAt: "2026-11-17T16:00:00Z"
@@ -11,7 +11,7 @@ new: true
 
 Most apps start with a `users` table where the email is the account. It works until the first truck driver signs up with only a phone number, the first customer signs in with Apple and hides their real email, or someone who signed up with Google wants to add a passkey. Then the email-is-the-account model starts leaking everywhere.
 
-In Hauler Network I built authentication the way services like Clerk think about it: **the account is a stable ID, and every way to sign in is an identifier attached to it**.
+In a logistics prototype I built authentication the way services like Clerk think about it: **the account is a stable ID, and every way to sign in is an identifier attached to it**.
 
 ## The model
 
@@ -49,7 +49,7 @@ export class UserLoginIdentity {
 }
 ```
 
-Emails change, and Apple can hand you a private relay address. The subject does not change. Looking users up by subject means a renamed Gmail account or a new relay address still lands in the same Hauler Network account.
+Emails change, and Apple can hand you a private relay address. The subject does not change. Looking users up by subject means a renamed Gmail account or a new relay address still lands in the same account.
 
 ## Uniqueness lives in the database
 

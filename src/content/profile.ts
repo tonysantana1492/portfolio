@@ -203,9 +203,9 @@ export const FEATURED_ARTICLES = [
 
 export const CAREER_IMPACT = {
   deployment: { value: "70%", label: "less deployment time at Falabella" },
-  providers: {
-    value: String(AI_PROVIDERS.length),
-    label: "AI providers integrated at OfficePuzzle",
+  clinicalAI: {
+    value: "AI",
+    label: "drafts appointment notes for clinician review in OfficePuzzle",
   },
 } as const;
 
@@ -215,34 +215,35 @@ export const OPEN_SOURCE_PACKAGES = [
     name: "sonner-ssr",
     title: "Sonner SSR",
     description:
-      "Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter.",
-    version: "2.0.0",
+      "Sonner SSR turns backend events into interactive notifications in React or a standalone Web Component.",
+    version: "2.2.5",
     date: "2026-12-19",
     license: "MIT",
     repository: "https://github.com/tonysantana1492/sonner-ssr",
     npm: "https://www.npmjs.com/package/sonner-ssr",
-    demo: "https://tonysantana1492.github.io/sonner-ssr/#playground",
+    demo: "https://tonysantana1492.github.io/sonner-ssr/#playground?agent=1",
   },
   {
     name: "tsscmp-js",
     title: "tsscmp-js",
     description:
-      "I packaged double-HMAC string comparison for JavaScript applications. The repository documents the API.",
-    version: "1.0.2",
-    date: "2024-03-23",
+      "This zero-dependency JavaScript library compares secrets as strings or bytes and lets applications accept both old and new keys during rotation.",
+    version: "2.0.1",
+    date: "2026-12-19",
     license: "MIT",
     repository: "https://github.com/tonysantana1492/tsscmp-js",
     npm: "https://www.npmjs.com/package/tsscmp-js",
+    demo: "https://tonysantana1492.github.io/tsscmp-js/#examples",
   },
 ] as const;
 
-const SONNER_SSR = OPEN_SOURCE_PACKAGES[0];
+const [SONNER_SSR, TSSCMP] = OPEN_SOURCE_PACKAGES;
 
 export const ENGINEERING_FOCUS = [
   {
     key: "ai",
     title: "AI in products",
-    text: "Assistants that use business data, propose changes for review and meter usage.",
+    text: "I connect AI assistants to the data and actions people already use, with human review before changes take effect.",
     article: "ai-assistant-propose-review-undo",
   },
   {
@@ -266,7 +267,7 @@ export const SKILL_GROUPS = [
     label: "Programming languages & runtimes",
     article: "building-a-native-pdf-engine",
   },
-  { key: "Architecture", label: "Software architecture", article: "building-hauler-network" },
+  { key: "Architecture", label: "Software architecture", article: "monorepo-in-docker" },
   { key: "Backend", label: "Backend", article: "identifier-first-authentication" },
   { key: "Data", label: "Data", article: "one-credit-ledger-three-payment-providers" },
   { key: "Cloud & DevOps", label: "Infrastructure & DevOps", article: "monorepo-in-docker" },
@@ -405,7 +406,7 @@ export const PROFILE: IProfile = {
       separateLinks: false,
       content: `I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-At OfficePuzzle, I designed the shared AI platform architecture and brought it into clinical workflows. At Falabella, I helped reduce deployment time by **${CAREER_IMPACT.deployment.value}**. I also built **PressJet**, the native Rust PDF engine behind this résumé, and **Sonner SSR**, a library for Next.js. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.`,
+At OfficePuzzle, I built AI into the appointment workflow so clinicians can review a draft instead of starting each note from scratch. At Falabella, I helped reduce deployment time by **${CAREER_IMPACT.deployment.value}**. I also built **PressJet**, the native Rust PDF engine behind this résumé, **Sonner SSR** for interactive notifications, and **tsscmp-js** for comparing secrets. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.`,
       items: [],
     },
     techStack: {
@@ -719,19 +720,35 @@ At OfficePuzzle, I designed the shared AI platform architecture and brought it i
             { label: "npm package ↗", href: SONNER_SSR.npm },
             { label: "Interactive playground ↗", href: SONNER_SSR.demo },
             {
-              label: "Design & evidence ↗",
-              href: SONNER_SSR.repository + "/blob/main/docs/design.md",
+              label: "Agents & Inbox ↗",
+              href: SONNER_SSR.repository + "/blob/v" + SONNER_SSR.version + "/docs/agents.md",
             },
           ],
           resumeHighlights: [
-            "Published v2.0.0 of a TypeScript library for signed flash notifications across Next.js Server Action redirects, with a replaceable client adapter.",
+            `Built Sonner SSR v${SONNER_SSR.version} for server-driven notifications, live task updates and interactive approvals in React and Web Components.`,
           ],
           isExpanded: true,
-          description: `${SONNER_SSR.description} Version ${SONNER_SSR.version} separates server-side transport from the renderer.
+          description: `${SONNER_SSR.description} In v${SONNER_SSR.version}, an agent can ask for approval or collect missing details through a form. Users can return to pending requests in the Inbox.
 
-- **Security.** Signs short-lived display messages and optionally scopes them to trusted server-side session identifiers. Cookies are not encrypted; only non-sensitive text should be sent.
-- **Architecture.** Separates transport, client and Sonner adapter entry points. Supports the App Router and custom notification UIs.
-- **Developer experience.** Published package, migration guide, documented benchmarks and interactive playground.`,
+- **Live progress.** A background job updates a single card over SSE or WebSockets as it moves through each step.
+- **Next.js redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.`,
+        },
+        {
+          id: TSSCMP.name,
+          title: TSSCMP.title,
+          status: "Released",
+          period: { start: "03.2024" },
+          link: TSSCMP.repository,
+          skills: ["JavaScript", "TypeScript", "Node.js", "Web Crypto", "npm"],
+          resources: [
+            { label: "npm package ↗", href: TSSCMP.npm },
+            { label: "Key rotation demo ↗", href: TSSCMP.demo },
+          ],
+          isExpanded: true,
+          description: `${TSSCMP.description} For example, an API can keep existing clients working while they switch keys, then retire the old key.
+
+- **Migration.** On Node.js 22+, an npm alias lets existing tsscmp callers keep their imports and synchronous boolean result.
+- **TypeScript.** Version ${TSSCMP.version} adds callable types for CommonJS projects using legacy Node module resolution and esModuleInterop.`,
         },
         {
           id: "tonysantana.dev",
@@ -753,37 +770,6 @@ At OfficePuzzle, I designed the shared AI platform architecture and brought it i
           ],
           isExpanded: true,
           description: `I use this site to share engineering decisions, publish reusable components and test my own tools. The résumé download runs PressJet in your browser using WebAssembly.`,
-        },
-        {
-          id: "hauler-network",
-          title: "Hauler Network",
-          period: {
-            start: "08.2026",
-          },
-          link: "/blog/building-hauler-network",
-          logo: "/images/projects/hauler-network.webp",
-          status: "In development",
-          resources: [
-            { label: "Offline handover prototype →", href: "/blog/offline-vehicle-release" },
-          ],
-          skills: [
-            "TypeScript",
-            "NestJS",
-            "MongoDB",
-            "Expo",
-            "React Native",
-            "Astro",
-            "OpenAI",
-            "AWS Bedrock",
-            "LangGraph",
-            "Stripe",
-            "AWS",
-          ],
-          isExpanded: true,
-          description: `Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
-
-- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
-- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.`,
         },
       ],
     },
@@ -810,8 +796,8 @@ At OfficePuzzle, I designed the shared AI platform architecture and brought it i
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Designed the shared AI platform architecture for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing provider integration, model selection, usage metering and credit tracking.
-- Designed and implemented the Appointment Note Generator workflow, connecting appointment validation, configurable prompts and clinician review before insertion into the clinical record.
+              description: `- Built the Appointment Note Generator into OfficePuzzle. It validates appointment data and drafts a note for the clinician to review before adding it to the clinical record.
+- Designed the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing model selection, usage metering and credit tracking.
 - Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
 - Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
 - Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.`,

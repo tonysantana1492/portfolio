@@ -13,9 +13,9 @@ export const series = {
     "building-an-ai-agent-into-a-product",
     "ai-assistant-propose-review-undo",
   ],
-  "Hauler prototypes": ["building-hauler-network", "offline-vehicle-release"],
   Infrastructure: ["monorepo-in-docker", "local-aws-with-floci", "print-pdf-in-vercel"],
   "Web & mobile": [
+    "offline-vehicle-release",
     "vite-to-tanstack-start",
     "lets0-next-to-tanstack",
     "android-blur-memory",
@@ -45,7 +45,7 @@ export const studies: Record<string, Study> = {
     next: "Add visual checks for signature blocks and table boundaries alongside the text comparison.",
   },
   "offline-vehicle-release": {
-    name: "Hauler Network · prototype",
+    name: "Offline vehicle release · prototype",
     problem:
       "A driver needs permission to take a car in a garage where the dispatch server is unreachable.",
     steps: ["Issue while online", "Check trip & expiry", "Queue handover", "Sync on reconnect"],

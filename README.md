@@ -12,7 +12,7 @@ Miami, USA | In technology since 2016
 
 <a href="https://tonysantana.dev/" title="Website"><img src="docs/readme/icons/badge-website.svg" alt="Website tonysantana.dev" width="216" /></a> <a href="https://linkedin.com/in/tonysantana1492" title="LinkedIn"><img src="docs/readme/icons/badge-social-linkedin.svg" alt="LinkedIn tonysantana1492" width="201" /></a> <a href="https://github.com/tonysantana1492" title="GitHub"><img src="docs/readme/icons/badge-social-github.svg" alt="GitHub tonysantana1492" width="213" /></a> <a href="mailto:tonysantana1492@gmail.com" title="Email"><img src="docs/readme/icons/badge-email.svg" alt="Email tonysantana1492@gmail.com" width="275" /></a>
 
-<a href="https://tonysantana.dev/blog/ai-assistant-propose-review-undo" title="Assistants that use business data, propose changes for review and meter usage."><img src="docs/readme/icons/badge-ai.svg" alt="AI in products" width="124" /></a> <a href="https://tonysantana.dev/blog/pressjet-windowed-pagination" title="PDF pagination, resource limits and digital signatures in Rust and WebAssembly."><img src="docs/readme/icons/badge-documents.svg" alt="Systems &amp; performance" width="188" /></a> <a href="https://tonysantana.dev/blog/offline-vehicle-release" title="Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure."><img src="docs/readme/icons/badge-platforms.svg" alt="Product engineering" width="163" /></a>
+<a href="https://tonysantana.dev/blog/ai-assistant-propose-review-undo" title="I connect AI assistants to the data and actions people already use, with human review before changes take effect."><img src="docs/readme/icons/badge-ai.svg" alt="AI in products" width="124" /></a> <a href="https://tonysantana.dev/blog/pressjet-windowed-pagination" title="PDF pagination, resource limits and digital signatures in Rust and WebAssembly."><img src="docs/readme/icons/badge-documents.svg" alt="Systems &amp; performance" width="188" /></a> <a href="https://tonysantana.dev/blog/offline-vehicle-release" title="Offline mobile workflows, payments, multi-tenant APIs and cloud infrastructure."><img src="docs/readme/icons/badge-platforms.svg" alt="Product engineering" width="163" /></a>
 
 </div>
 
@@ -20,9 +20,9 @@ Miami, USA | In technology since 2016
 
 I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
 
-At OfficePuzzle, I designed the shared AI platform architecture and brought it into clinical workflows. At Falabella, I helped reduce deployment time by **70%**. I also built **PressJet**, the native Rust PDF engine behind this résumé, and **Sonner SSR**, a library for Next.js. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.
+At OfficePuzzle, I built AI into the appointment workflow so clinicians can review a draft instead of starting each note from scratch. At Falabella, I helped reduce deployment time by **70%**. I also built **PressJet**, the native Rust PDF engine behind this résumé, **Sonner SSR** for interactive notifications, and **tsscmp-js** for comparing secrets. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.
 
-**70%** less deployment time at Falabella &nbsp; | &nbsp; **3** AI providers integrated at OfficePuzzle
+**70%** less deployment time at Falabella &nbsp; | &nbsp; **AI** drafts appointment notes for clinician review in OfficePuzzle
 
 ## Projects
 
@@ -61,15 +61,29 @@ I built PressJet to turn JSON or print HTML into PDFs without running Chromium. 
 
 *02.2025 – Present · Released*
 
-Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter. Version 2.0.0 separates server-side transport from the renderer.
+Sonner SSR turns backend events into interactive notifications in React or a standalone Web Component. In v2.2.5, an agent can ask for approval or collect missing details through a form. Users can return to pending requests in the Inbox.
 
-- **Security.** Signs short-lived display messages and optionally scopes them to trusted server-side session identifiers. Cookies are not encrypted; only non-sensitive text should be sent.
-- **Architecture.** Separates transport, client and Sonner adapter entry points. Supports the App Router and custom notification UIs.
-- **Developer experience.** Published package, migration guide, documented benchmarks and interactive playground.
+- **Live progress.** A background job updates a single card over SSE or WebSockets as it moves through each step.
+- **Next.js redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.
 
-[npm package](https://www.npmjs.com/package/sonner-ssr) · [Interactive playground](https://tonysantana1492.github.io/sonner-ssr/#playground) · [Design & evidence](https://github.com/tonysantana1492/sonner-ssr/blob/main/docs/design.md)
+[npm package](https://www.npmjs.com/package/sonner-ssr) · [Interactive playground](https://tonysantana1492.github.io/sonner-ssr/#playground?agent=1) · [Agents & Inbox](https://github.com/tonysantana1492/sonner-ssr/blob/v2.2.5/docs/agents.md)
 
 `TypeScript` `React` `Next.js` `Server Actions` `Web Crypto` `npm`
+
+### [tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)
+
+<a href="https://github.com/tonysantana1492/tsscmp-js"><img src="public/images/logo.svg" alt="tsscmp-js" width="44" /></a>
+
+*03.2024 – Present · Released*
+
+This zero-dependency JavaScript library compares secrets as strings or bytes and lets applications accept both old and new keys during rotation. For example, an API can keep existing clients working while they switch keys, then retire the old key.
+
+- **Migration.** On Node.js 22+, an npm alias lets existing tsscmp callers keep their imports and synchronous boolean result.
+- **TypeScript.** Version 2.0.1 adds callable types for CommonJS projects using legacy Node module resolution and esModuleInterop.
+
+[npm package](https://www.npmjs.com/package/tsscmp-js) · [Key rotation demo](https://tonysantana1492.github.io/tsscmp-js/#examples)
+
+`JavaScript` `TypeScript` `Node.js` `Web Crypto` `npm`
 
 ### [tonysantana.dev](https://github.com/tonysantana1492/portfolio)
 
@@ -81,25 +95,10 @@ I use this site to share engineering decisions, publish reusable components and 
 
 `Public Source Code` `Next.js 16` `Tailwind CSS v4` `Radix UI` `Motion` `shadcn/ui` `Component Registry` `Vercel`
 
-### [Hauler Network](https://tonysantana.dev/blog/building-hauler-network)
-
-<a href="https://tonysantana.dev/blog/building-hauler-network"><img src="public/images/projects/hauler-network.webp" alt="Hauler Network" width="44" /></a>
-
-*08.2026 – Present · In development*
-
-Hauler Network is under development. I’m designing a workflow for vehicle carriers that connects quotes, dispatch, inspections and delivery.
-
-- I’m prototyping offline handovers so drivers can record a delivery without cell service and sync it later.
-- I’m testing how dispatchers could split large orders across trucks and review AI-assisted changes before applying them.
-
-[Offline handover prototype](https://tonysantana.dev/blog/offline-vehicle-release)
-
-`TypeScript` `NestJS` `MongoDB` `Expo` `React Native` `Astro` `OpenAI` `AWS Bedrock` `LangGraph` `Stripe` `AWS`
-
 ## Open source
 
-- **[Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)** · [npm](https://www.npmjs.com/package/sonner-ssr) · MIT · v2.0.0 (2026-12-19): Signed, short-lived flash notifications for Next.js Server Actions and redirects, with Sonner or a custom client adapter.
-- **[tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)** · [npm](https://www.npmjs.com/package/tsscmp-js) · MIT · v1.0.2 (2024-03-23): I packaged double-HMAC string comparison for JavaScript applications. The repository documents the API.
+- **[Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)** · [npm](https://www.npmjs.com/package/sonner-ssr) · MIT · v2.2.5 (2026-12-19): Sonner SSR turns backend events into interactive notifications in React or a standalone Web Component.
+- **[tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)** · [npm](https://www.npmjs.com/package/tsscmp-js) · MIT · v2.0.1 (2026-12-19): This zero-dependency JavaScript library compares secrets as strings or bytes and lets applications accept both old and new keys during rotation.
 
 
 ## Experience
@@ -110,8 +109,8 @@ Hauler Network is under development. I’m designing a workflow for vehicle carr
 
 **Senior Software Engineer** · 09.2024 – Present
 
-- Designed the shared AI platform architecture for OpenAI, Anthropic, and AWS Bedrock, centralizing provider integration, model selection, usage metering and credit tracking.
-- Designed and implemented the Appointment Note Generator workflow, connecting appointment validation, configurable prompts and clinician review before insertion into the clinical record.
+- Built the Appointment Note Generator into OfficePuzzle. It validates appointment data and drafts a note for the clinician to review before adding it to the clinical record.
+- Designed the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, centralizing model selection, usage metering and credit tracking.
 - Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
 - Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
 - Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.
@@ -141,7 +140,7 @@ Hauler Network is under development. I’m designing a workflow for vehicle carr
 
 ## Writing
 
-23 articles · [Browse the blog](https://tonysantana.dev/blog)
+22 articles · [Browse the blog](https://tonysantana.dev/blog)
 
 ### [Building a native PDF engine in Rust](https://tonysantana.dev/blog/building-a-native-pdf-engine)
 
@@ -183,7 +182,6 @@ Why naive pagination gets slower with every page, how PressJet lays out only wha
 - [Building an AI agent into a product workflow](https://tonysantana.dev/blog/building-an-ai-agent-into-a-product)
 - [From a Vite SPA to TanStack Start in one day](https://tonysantana.dev/blog/vite-to-tanstack-start)
 - [A monorepo that runs entirely in Docker](https://tonysantana.dev/blog/monorepo-in-docker)
-- [Building Hauler Network: 263 commits, 7 apps and one engineer](https://tonysantana.dev/blog/building-hauler-network)
 - [Deploying an HTML-to-PDF API on Vercel with Puppeteer](https://tonysantana.dev/blog/print-pdf-in-vercel)
 - [Welcome to tonysantana.dev](https://tonysantana.dev/blog/welcome)
 - [Awesome Terminal — iTerm2 + Zsh + Oh My Zsh](https://tonysantana.dev/blog/awesome-terminal)

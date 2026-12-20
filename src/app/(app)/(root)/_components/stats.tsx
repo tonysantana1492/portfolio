@@ -17,8 +17,8 @@ export function Stats({ profile }: { profile: IProfile }) {
       <Stat delay="0.12s" label={CAREER_IMPACT.deployment.label}>
         {CAREER_IMPACT.deployment.value}
       </Stat>
-      <Stat delay="0.19s" label={CAREER_IMPACT.providers.label}>
-        {CAREER_IMPACT.providers.value}
+      <Stat delay="0.19s" label={CAREER_IMPACT.clinicalAI.label}>
+        {CAREER_IMPACT.clinicalAI.value}
       </Stat>
       <Stat delay="0.26s" label="articles published" last>
         {articles}

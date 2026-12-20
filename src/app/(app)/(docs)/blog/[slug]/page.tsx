@@ -202,11 +202,6 @@ export default async function Page({
           style={{ animationDelay: "0.12s" }}
         >
           {description}
-          {post.content.includes("Hauler Network") && (
-            <span className="mt-3 block font-medium text-foreground text-sm">
-              Hauler Network is in development. This article describes prototype work.
-            </span>
-          )}
         </p>
 
         <div className="bp-rise flex items-center gap-3 pt-1.5" style={{ animationDelay: "0.18s" }}>
