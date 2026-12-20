@@ -59,6 +59,14 @@ try {
     if (candidate && i === 0 && activityRequests !== 0)
       failures.push("Optional activity requested before viewing the section");
     if (candidate && i === 0) {
+      await page.click("#projects button");
+      await page.waitForFunction(() =>
+        document.querySelector("[data-sonner-toast]")?.textContent.includes("Powered by Sonner SSR")
+      );
+      await page.hover("[data-sonner-toast]");
+      await page.click('[data-sonner-toast] [aria-label="Dismiss notification"]');
+      await page.waitForSelector("[data-sonner-toast]", { hidden: true });
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       const avatar = await page.$eval('img[alt*="avatar"]', (img) => ({
         src: img.currentSrc,
         srcSet: img.srcset,

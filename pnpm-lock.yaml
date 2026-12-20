@@ -146,9 +146,9 @@ importers:
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@20.19.32)
-      sonner:
-        specifier: ^2.0.7
-        version: 2.0.7(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+      sonner-ssr:
+        specifier: 2.2.5
+        version: 2.2.5(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       strip-indent:
         specifier: ^4.0.0
         version: 4.1.1
@@ -2946,11 +2946,21 @@ packages:
   shiki@3.22.0:
     resolution: {integrity: sha512-LBnhsoYEe0Eou4e1VgJACes+O6S6QC0w71fCSp5Oya79inkwkm15gQ1UF6VtQ8j/taMDh79hAB49WUk8ALQW3g==}
 
-  sonner@2.0.7:
-    resolution: {integrity: sha512-W6ZN4p58k8aDKA4XPcx2hpIQXBRAgyiWVkYhT7CvK6D3iAu7xjvVyhQHg2/iaKJZ1XVJ4r7XuwGL+WGEK37i9w==}
+  sonner-ssr@2.2.5:
+    resolution: {integrity: sha512-WofvzmL4mqO9lKYTO58Lxol74rI/kpqYt7EmAUqivL19byS5a64vnRD9d6u/hSCsogIWjofpEJFyKKBgzEGWEw==}
+    engines: {node: '>=20.19'}
+    hasBin: true
     peerDependencies:
-      react: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-      react-dom: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+      next: ^16.0.0
+      react: ^19.0.0
+      react-dom: ^19.0.0
+    peerDependenciesMeta:
+      next:
+        optional: true
+      react:
+        optional: true
+      react-dom:
+        optional: true
 
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
@@ -6312,8 +6322,9 @@ snapshots:
       '@shikijs/vscode-textmate': 10.0.2
       '@types/hast': 3.0.4
 
-  sonner@2.0.7(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
-    dependencies:
+  sonner-ssr@2.2.5(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
+    optionalDependencies:
+      next: 16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       react: 19.2.9
       react-dom: 19.2.9(react@19.2.9)
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { NotificationDemo } from "./notification-demo";
 import { Logo } from "@/components/header/logo";
 import { UTM_PARAMS } from "@/config/site.config";
 import type { Project } from "@/content/profile";
@@ -72,6 +73,7 @@ export function ProjectItem({ project, index }: { project: Project; index: numbe
       </a>
       {!!project.resources?.length && (
         <div className="mx-auto flex flex-wrap gap-x-5 border-edge border-x px-4 pb-3 font-mono text-brand text-xs sm:pl-20 md:max-w-3xl [&_a:hover]:underline [&_a]:py-2">
+          {project.id === "sonner-ssr" && <NotificationDemo />}
           {project.resources.map(({ label, href }) => (
             <a key={href} href={href}>
               {label}

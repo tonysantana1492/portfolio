@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
 import { PWAPrompts } from "@/components/shared/pwa-prompts";
-import { Toaster } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/notifications";
 import { AppProgressProvider } from "@/providers/app-progress.provider";
 import { ThemeColorProvider } from "@/providers/theme-color.provider";
 
@@ -23,18 +23,7 @@ export const Providers = ({ children }: Props) => {
         enableColorScheme
       >
         <ThemeColorProvider>{children}</ThemeColorProvider>
-        <Toaster
-          richColors
-          visibleToasts={4}
-          closeButton
-          duration={5000}
-          expand={false}
-          toastOptions={{
-            classNames: {
-              loading: "!bg-primary !text-primary-foreground",
-            },
-          }}
-        />
+        <Toaster />
         {process.env.VERCEL && (
           <>
             <SpeedInsights sampleRate={0.5} />

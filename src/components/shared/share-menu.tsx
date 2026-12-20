@@ -1,7 +1,6 @@
 "use client";
 
 import { LinkIcon, Share2Icon, ShareIcon } from "lucide-react";
-import { toast } from "sonner";
 import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { toast } from "@/components/ui/notifications";
 import { copyText } from "@/lib/copy";
 
 export function ShareMenu({ url }: { url: string }) {

@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 import { useTheme } from "next-themes";
-import { toast } from "sonner";
 import { CodeMark, getLogoSVG, Logo } from "@/components/header/logo";
 import {
   ContextMenu,
@@ -11,6 +10,7 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
+import { toast } from "@/components/ui/notifications";
 import { copyText } from "@/lib/copy";
 
 /** The header home link; right-click offers to copy the logo as SVG. */

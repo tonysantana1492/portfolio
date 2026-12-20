@@ -6,7 +6,7 @@ import type { ResumeRenderResponse } from "./pressjet-resume.worker";
 import { DownloadCloudIcon, LoaderCircleIcon, type LucideIcon } from "lucide-react";
 import { ButtonWithTooltip } from "@/components/shared/button-with-tooltip";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/sonner";
+import { toast } from "@/components/ui/notifications";
 
 interface IDownloadProps {
   slug: string;

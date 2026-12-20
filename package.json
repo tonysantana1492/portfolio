@@ -58,7 +58,7 @@
     "remark-mdx": "^3.1.1",
     "schema-dts": "^1.1.5",
     "sharp": "^0.35.6",
-    "sonner": "^2.0.7",
+    "sonner-ssr": "2.2.5",
     "strip-indent": "^4.0.0",
     "svg-pan-zoom": "^3.6.2",
     "tailwind-merge": "^3.3.1",

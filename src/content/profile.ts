@@ -730,6 +730,7 @@ At OfficePuzzle, I built AI into the appointment workflow so clinicians can revi
           isExpanded: true,
           description: `${SONNER_SSR.description} In v${SONNER_SSR.version}, an agent can ask for approval or collect missing details through a form. Users can return to pending requests in the Inbox.
 
+- **On this site.** I use Sonner SSR to confirm copied links and show progress while PressJet generates my résumé PDF.
 - **Live progress.** A background job updates a single card over SSE or WebSockets as it moves through each step.
 - **Next.js redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.`,
         },
