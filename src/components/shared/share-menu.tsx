@@ -1,6 +1,7 @@
 "use client";
 
 import { LinkIcon, Share2Icon, ShareIcon } from "lucide-react";
+import { Logo } from "@/components/header/logo";
 import { Icons } from "@/components/shared/icons";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,10 +10,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { NoticeArt } from "@/components/ui/notice";
 import { toast } from "@/components/ui/notifications";
 import { copyText } from "@/lib/copy";
 
-export function ShareMenu({ url }: { url: string }) {
+export function ShareMenu({ url, title, image }: { url: string; title: string; image?: string }) {
   const absoluteUrl = url.startsWith("http")
     ? url
     : typeof window !== "undefined"
@@ -35,7 +37,14 @@ export function ShareMenu({ url }: { url: string }) {
 
   const handleCopyLink = () => {
     copyText(absoluteUrl);
-    toast.success("Copied link");
+    toast.success("Link copied", {
+      icon: (
+        <NoticeArt status="link" src={image} cover>
+          <Logo aria-hidden />
+        </NoticeArt>
+      ),
+      description: title,
+    });
   };
 
   return (

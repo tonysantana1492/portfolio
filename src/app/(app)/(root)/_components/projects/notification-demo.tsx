@@ -1,62 +1,125 @@
 "use client";
 
-import { CloudUpload } from "lucide-react";
+import type { DemoAnswer, DemoDecision } from "@/app/api/notification-demo/route";
+import { NoticeArt, NoticeCredit, NoticeGlow, NoticeProgress } from "@/components/ui/notice";
 import { toast } from "@/components/ui/notifications";
+import { copyText } from "@/lib/copy";
 
-const id = "deployment-demo";
-let timer: number | undefined;
+const id = "approval-demo";
+const LOGO = "/images/projects/sonner-ssr.svg";
+const WEBSITE = "https://tonysantana1492.github.io/sonner-ssr/";
 
-function stop() {
-  window.clearTimeout(timer);
+const credit = <NoticeCredit>Sonner SSR · Demo</NoticeCredit>;
+
+/** Counts the demos, so a late answer never replaces a newer question. */
+let run = 0;
+
+function ask() {
+  run++;
+  toast("Publish the preview?", {
+    id,
+    icon: <NoticeArt src={LOGO} status="question" />,
+    duration: Infinity,
+    closeButton: true,
+    description: (
+      <>
+        Your answer goes to the server, and its reply updates this card.
+        {credit}
+      </>
+    ),
+    cancel: { label: "Reject", onClick: () => void answer("reject") },
+    action: { label: "Approve", onClick: () => void answer("approve") },
+  });
 }
 
-function runDemo() {
-  stop();
+async function answer(decision: DemoDecision) {
+  const current = run;
+  toast.loading(decision === "approve" ? "Publishing the preview" : "Sending your answer", {
+    id,
+    icon: <NoticeArt src={LOGO} status="busy" />,
+    action: undefined,
+    cancel: undefined,
+    closeButton: false,
+    description: (
+      <>
+        The server is working on it.
+        <NoticeProgress label="Waiting for the server" />
+        {credit}
+      </>
+    ),
+  });
 
-  function progress(title: string, percent: number, next: () => void) {
-    toast.loading(title, {
+  try {
+    // Keep the working state readable when the server answers in a few milliseconds.
+    const [response] = await Promise.all([
+      fetch("/api/notification-demo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ decision }),
+        signal: AbortSignal.timeout(10000),
+      }),
+      new Promise((done) => setTimeout(done, 900)),
+    ]);
+    if (!response.ok) throw new Error(`The demo answered ${response.status}.`);
+    const result = (await response.json()) as DemoAnswer;
+    if (current === run) show(result);
+  } catch (error) {
+    if (current !== run) return;
+    console.error("Notification demo failed", error);
+    toast.error("The server didn’t answer", {
       id,
+      icon: <NoticeArt src={LOGO} status="error" />,
+      closeButton: true,
+      description: "Check your connection and try again.",
+      action: { label: "Try again", onClick: () => void answer(decision) },
+    });
+  }
+}
+
+function show({ published, title, description }: DemoAnswer) {
+  if (!published) {
+    toast(title, {
+      id,
+      icon: <NoticeArt src={LOGO} status="neutral" />,
+      duration: 6000,
+      closeButton: true,
       description: (
         <>
-          Sonner SSR · Deployment demo
-          <progress
-            className="task-progress"
-            aria-label="Deployment progress"
-            value={percent}
-            max={100}
-          />
+          {description}
+          {credit}
         </>
       ),
-      onDismiss: stop,
     });
-    timer = window.setTimeout(next, 1400);
+    return;
   }
 
-  function review() {
-    toast("Publish the preview?", {
+  const live = (copied: boolean) =>
+    toast.success(title, {
       id,
-      icon: <CloudUpload />,
-      duration: Infinity,
-      description: "Checks passed. Approve this demo to simulate publishing.",
+      icon: <NoticeArt src={LOGO} status="success" />,
+      duration: 12000,
+      closeButton: true,
+      description: (
+        <>
+          {description}
+          {credit}
+          <NoticeGlow />
+        </>
+      ),
       cancel: {
-        label: "Cancel",
-        onClick: () => toast.info("Deployment canceled", { id, icon: <CloudUpload /> }),
+        label: copied ? "Copied" : "Copy install",
+        onClick: (event) => {
+          event.preventDefault();
+          void copyText("npm install sonner-ssr");
+          live(true);
+        },
       },
       action: {
-        label: "Approve",
-        onClick: () => progress("Publishing preview…", 90, finish),
+        label: "See the project",
+        onClick: () => window.open(WEBSITE, "_blank", "noopener,noreferrer"),
       },
     });
-  }
-
-  function finish() {
-    toast.success("Preview published", {
-      id,
-      description: "Demo complete · Powered by Sonner SSR",
-    });
-  }
-
-  progress("Building preview…", 30, () => progress("Running checks…", 65, review));
+  live(false);
 }
 
 export function NotificationDemo() {
@@ -64,7 +127,7 @@ export function NotificationDemo() {
     <button
       type="button"
       className="cursor-pointer py-2 font-semibold underline underline-offset-4"
-      onClick={runDemo}
+      onClick={ask}
     >
       Try a notification
     </button>

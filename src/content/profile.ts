@@ -215,13 +215,15 @@ export const OPEN_SOURCE_PACKAGES = [
     name: "sonner-ssr",
     title: "Sonner SSR",
     description:
-      "Sonner SSR turns backend events into interactive notifications in React or a standalone Web Component.",
-    version: "2.2.5",
-    date: "2026-12-19",
+      "Notifications your server controls, for Next.js, React, Vue, Svelte, Angular and plain HTML.",
+    version: "2.4.0",
+    date: "2026-12-22",
     license: "MIT",
     repository: "https://github.com/tonysantana1492/sonner-ssr",
     npm: "https://www.npmjs.com/package/sonner-ssr",
-    demo: "https://tonysantana1492.github.io/sonner-ssr/#playground?agent=1",
+    website: "https://tonysantana1492.github.io/sonner-ssr/",
+    docs: "https://tonysantana1492.github.io/sonner-ssr/docs/",
+    demo: "https://tonysantana1492.github.io/sonner-ssr/playground.html",
   },
   {
     name: "tsscmp-js",
@@ -311,7 +313,7 @@ export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-19",
+  dateUpdated: "2026-12-22",
   dateDeleted: "",
   isActive: true,
 
@@ -713,26 +715,35 @@ At OfficePuzzle, I built AI into the appointment workflow so clinicians can revi
           title: SONNER_SSR.title,
           status: "Released",
           period: { start: "02.2025" },
-          link: SONNER_SSR.repository,
+          link: SONNER_SSR.website,
           logo: "/images/projects/sonner-ssr.svg",
-          skills: ["TypeScript", "React", "Next.js", "Server Actions", "Web Crypto", "npm"],
+          skills: [
+            "TypeScript",
+            "React",
+            "Next.js",
+            "Web Components",
+            "Server Actions",
+            "SSE",
+            "WebSockets",
+            "Web Crypto",
+          ],
           resources: [
+            { label: "Docs ↗", href: SONNER_SSR.docs },
+            { label: "Playground ↗", href: SONNER_SSR.demo },
             { label: "npm package ↗", href: SONNER_SSR.npm },
-            { label: "Interactive playground ↗", href: SONNER_SSR.demo },
-            {
-              label: "Agents & Inbox ↗",
-              href: SONNER_SSR.repository + "/blob/v" + SONNER_SSR.version + "/docs/agents.md",
-            },
+            { label: "Source ↗", href: SONNER_SSR.repository },
           ],
           resumeHighlights: [
-            `Built Sonner SSR v${SONNER_SSR.version} for server-driven notifications, live task updates and interactive approvals in React and Web Components.`,
+            `Built Sonner SSR v${SONNER_SSR.version} for server-driven notifications, live task updates and approvals that return to the server, in Next.js, React, Vue, Svelte, Angular and plain HTML.`,
           ],
           isExpanded: true,
-          description: `${SONNER_SSR.description} In v${SONNER_SSR.version}, an agent can ask for approval or collect missing details through a form. Users can return to pending requests in the Inbox.
+          description: `One line on your server puts a message on the screen, and the server can change it, take it back and hear the answer. Sonner SSR works with Next.js, React, Vue, Svelte, Angular and plain HTML, and any backend that answers with JSON.
 
 - **On this site.** I use Sonner SSR to confirm copied links and show progress while PressJet generates my résumé PDF.
-- **Live progress.** A background job updates a single card over SSE or WebSockets as it moves through each step.
-- **Next.js redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.`,
+- **Live jobs.** A background job updates a single card over SSE or WebSockets as it moves through each step.
+- **Redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.
+- **Answers that come back.** A card can ask for approval or missing details, and the reply returns to the server. Pending requests wait in the Inbox.
+- **Small footprint.** In v${SONNER_SSR.version}, the toast and Toaster weigh 5.9 kB gzipped, with no required runtime dependencies.`,
         },
         {
           id: TSSCMP.name,
