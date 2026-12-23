@@ -289,7 +289,7 @@ export default async function Page({
         </Row>
       )}
       <Row innerClassName="flex flex-wrap items-center gap-4 bg-surface px-6 py-5">
-        <ShareMenu url={SITE_INFO.url + getPostUrl(post)} />
+        <ShareMenu url={SITE_INFO.url + getPostUrl(post)} title={title} image={image} />
         <Logo className="size-12" aria-hidden />
         <span className="flex min-w-55 flex-1 flex-col leading-[1.4]">
           <span className="font-semibold">Written by {PROFILE.displayName}</span>

@@ -3,9 +3,10 @@
 import { useState } from "react";
 
 import type { ResumeRenderResponse } from "./pressjet-resume.worker";
-import { DownloadCloudIcon, ExternalLink, LoaderCircleIcon, type LucideIcon } from "lucide-react";
+import { DownloadCloudIcon, LoaderCircleIcon, type LucideIcon } from "lucide-react";
 import { ButtonWithTooltip } from "@/components/shared/button-with-tooltip";
 import { Button } from "@/components/ui/button";
+import { NoticeArt, NoticeCredit, NoticeGlow, NoticeProgress } from "@/components/ui/notice";
 import { toast } from "@/components/ui/notifications";
 
 interface IDownloadProps {
@@ -82,22 +83,73 @@ async function fetchResumePdf(slug: string) {
   return response.blob();
 }
 
-function openPdfAction(url: string) {
-  return {
-    label: (
-      <span className="inline-flex items-center gap-1.5 align-middle">
-        Open <ExternalLink aria-hidden="true" size={15} />
-      </span>
+const PRESSJET_LOGO = "/images/projects/pressjet.svg";
+
+function showPrinting(description: string, id?: string | number) {
+  return toast.loading("Printing your résumé", {
+    id,
+    icon: <NoticeArt src={PRESSJET_LOGO} status="busy" />,
+    // Clears the actions of an earlier attempt when the same card is reused.
+    action: undefined,
+    cancel: undefined,
+    closeButton: false,
+    description: (
+      <>
+        {description}
+        <NoticeProgress label="Résumé progress" />
+        <NoticeCredit />
+      </>
     ),
-    onClick: () => window.open(url, "_blank", "noopener,noreferrer"),
-  };
+  });
+}
+
+function showReady(
+  id: string | number,
+  pdf: Blob,
+  name: string,
+  description: string,
+  facts: string[]
+) {
+  toast.success("Your résumé is ready", {
+    id,
+    icon: <NoticeArt src={PRESSJET_LOGO} status="success" />,
+    duration: 12000,
+    closeButton: true,
+    description: (
+      <>
+        {description}
+        <span className="notice-facts">
+          {facts.map((fact) => (
+            <span key={fact}>{fact}</span>
+          ))}
+        </span>
+        <NoticeCredit />
+        <NoticeGlow />
+      </>
+    ),
+    cancel: {
+      label: "Save again",
+      onClick: (event) => {
+        event.preventDefault();
+        savePdf(pdf, name);
+      },
+    },
+    action: {
+      label: "Open PDF",
+      onClick: () => window.open(temporaryUrl(pdf), "_blank", "noopener,noreferrer"),
+    },
+  });
+}
+
+/** Each action gets its own address, so a card kept open never points at an expired one. */
+function temporaryUrl(pdf: Blob) {
+  const url = URL.createObjectURL(pdf);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return url;
 }
 
 function savePdf(pdf: Blob, name: string) {
-  const url = URL.createObjectURL(pdf);
-  download(url, `${name}.pdf`);
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
-  return url;
+  download(temporaryUrl(pdf), `${name}.pdf`);
 }
 
 export function ExportButton({
@@ -113,27 +165,21 @@ export function ExportButton({
 }: React.ComponentProps<typeof Button> & IDownloadProps) {
   const [isLoading, setIsLoading] = useState(false);
 
-  const downloadAsPdf = async () => {
+  const downloadAsPdf = async (retryId?: string | number) => {
     if (isLoading) return;
     setIsLoading(true);
-    const toastId = toast.loading("Printing with PressJet…");
+    const toastId = showPrinting("PressJet is laying out the pages in your browser.", retryId);
 
     const downloadFromServer = async () => {
-      toast.loading("Generating with PressJet on the server…", { id: toastId });
+      showPrinting("PressJet is laying out the pages on the server.", toastId);
       const started = performance.now();
       const pdf = await fetchResumePdf(slug);
       const elapsed = performance.now() - started;
-      const url = savePdf(pdf, fileName);
-      toast.success("Résumé PDF ready", {
-        id: toastId,
-        description: (
-          <>
-            <strong>{Math.round(pdf.size / 1024)} KB</strong> · Received from PressJet in{" "}
-            <strong>{formatMs(elapsed)}</strong>
-          </>
-        ),
-        action: openPdfAction(url),
-      });
+      savePdf(pdf, fileName);
+      showReady(toastId, pdf, fileName, "Made on the server with PressJet.", [
+        `${Math.round(pdf.size / 1024)} KB`,
+        formatMs(elapsed),
+      ]);
     };
 
     try {
@@ -148,24 +194,15 @@ export function ExportButton({
         if (!response.ok) throw new Error(`The résumé could not be loaded (${response.status}).`);
 
         const result = await renderWithPressJet(await response.text());
-        const url = savePdf(
-          new Blob([result.pdf as BlobPart], { type: "application/pdf" }),
-          fileName
-        );
+        const pdf = new Blob([result.pdf as BlobPart], { type: "application/pdf" });
+        savePdf(pdf, fileName);
 
         const kilobytes = Math.round(result.pdf.byteLength / 1024);
-        toast.success("Résumé PDF ready", {
-          id: toastId,
-          description: (
-            <>
-              {result.pages} {result.pages === 1 ? "page" : "pages"} ·{" "}
-              <strong>{kilobytes} KB</strong>
-              <br />
-              PressJet rendered it in <strong>{formatMs(result.renderMs)}</strong>
-            </>
-          ),
-          action: openPdfAction(url),
-        });
+        showReady(toastId, pdf, fileName, "Made in your browser with PressJet.", [
+          `${result.pages} ${result.pages === 1 ? "page" : "pages"}`,
+          `${kilobytes} KB`,
+          formatMs(result.renderMs),
+        ]);
         if (result.warnings.length > 0) console.warn("PressJet diagnostics", result.warnings);
       } catch (error) {
         console.error("PressJet export failed", error);
@@ -175,7 +212,14 @@ export function ExportButton({
       }
     } catch (serverError) {
       console.error("Server résumé export failed", serverError);
-      toast.error("Could not generate the résumé. Please try again.", { id: toastId });
+      toast.error("The résumé didn’t generate", {
+        id: toastId,
+        icon: <NoticeArt src={PRESSJET_LOGO} status="error" />,
+        duration: 12000,
+        closeButton: true,
+        description: "Check your connection and try again.",
+        action: { label: "Try again", onClick: () => void downloadAsPdf(toastId) },
+      });
     } finally {
       setIsLoading(false);
     }
@@ -193,7 +237,7 @@ export function ExportButton({
       <ButtonWithTooltip
         variant={variant ?? "secondary"}
         size={size ?? "icon:sm"}
-        onClick={downloadAsPdf}
+        onClick={() => void downloadAsPdf()}
         disabled={isLoading}
         className={className}
         tooltipText={tooltipText}
@@ -208,7 +252,7 @@ export function ExportButton({
   return (
     <Button
       variant={variant ?? "secondary"}
-      onClick={downloadAsPdf}
+      onClick={() => void downloadAsPdf()}
       disabled={isLoading}
       className={className}
       size={size}

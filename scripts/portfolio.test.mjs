@@ -1,3 +1,4 @@
+import { POST as answerDemo } from "../src/app/api/notification-demo/route.ts";
 import { normalizeContributions } from "../src/content/activity-data.ts";
 import {
   groupSkills,
@@ -103,4 +104,16 @@ test("Public contribution data is deduplicated, sorted and validated without inv
   assert.equal(days[0].level, 0);
   assert.ok(days.slice(1).every(({ level }) => level >= 1 && level <= 4));
   assert.deepEqual(normalizeContributions({}), []);
+});
+
+test("The approval demo answers a decision and rejects anything else", async () => {
+  const send = (body) =>
+    answerDemo(new Request("http://localhost/api/notification-demo", { method: "POST", body }));
+
+  const approved = await send(JSON.stringify({ decision: "approve" }));
+  assert.equal(approved.headers.get("cache-control"), "no-store");
+  assert.equal((await approved.json()).published, true);
+  assert.equal((await (await send('{"decision":"reject"}')).json()).published, false);
+  for (const body of ['{"decision":"other"}', "null", "not json"])
+    assert.equal((await send(body)).status, 400);
 });

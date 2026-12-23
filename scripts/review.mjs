@@ -60,11 +60,11 @@ try {
       failures.push("Optional activity requested before viewing the section");
     if (candidate && i === 0) {
       await page.click("#projects button");
-      await page.waitForSelector("[data-sonner-toast] progress");
-      await page.waitForSelector("[data-sonner-toast] [data-action]");
+      await page.waitForSelector("[data-sonner-toast] [data-cancel]");
       await page.click("[data-sonner-toast] [data-action]");
+      await page.waitForSelector("[data-sonner-toast] progress");
       await page.waitForFunction(() =>
-        document.querySelector("[data-sonner-toast]")?.textContent.includes("Powered by Sonner SSR")
+        document.querySelector("[data-sonner-toast]")?.textContent.includes("The preview is live")
       );
       await page.hover("[data-sonner-toast]");
       await page.click('[data-sonner-toast] [aria-label="Dismiss notification"]');

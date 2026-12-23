@@ -10,6 +10,7 @@ import {
   ContextMenuItem,
   ContextMenuTrigger,
 } from "@/components/ui/context-menu";
+import { NoticeArt } from "@/components/ui/notice";
 import { toast } from "@/components/ui/notifications";
 import { copyText } from "@/lib/copy";
 
@@ -37,7 +38,14 @@ export function BrandContextMenu() {
           onClick={() => {
             const svg = getLogoSVG(resolvedTheme === "light" ? "#000" : "#fff");
             copyText(svg);
-            toast.success("Copied Logo as SVG");
+            toast.success("Logo copied", {
+              icon: (
+                <NoticeArt status="success">
+                  <Logo aria-hidden />
+                </NoticeArt>
+              ),
+              description: "SVG, ready to paste.",
+            });
           }}
         >
           <Logo />
