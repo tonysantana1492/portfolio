@@ -55,21 +55,23 @@ I built PressJet to turn JSON or print HTML into PDFs without running Chromium. 
 
 `Rust` `WebAssembly` `PDF` `PAdES` `MCP` `OpenAPI` `Docker` `Helm`
 
-### [Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)
+### [Sonner SSR](https://tonysantana1492.github.io/sonner-ssr/)
 
-<a href="https://github.com/tonysantana1492/sonner-ssr"><img src="public/images/projects/sonner-ssr.svg" alt="Sonner SSR" width="44" /></a>
+<a href="https://tonysantana1492.github.io/sonner-ssr/"><img src="public/images/projects/sonner-ssr.svg" alt="Sonner SSR" width="44" /></a>
 
 *02.2025 – Present · Released*
 
-Sonner SSR turns backend events into interactive notifications in React or a standalone Web Component. In v2.2.5, an agent can ask for approval or collect missing details through a form. Users can return to pending requests in the Inbox.
+One line on your server puts a message on the screen, and the server can change it, take it back and hear the answer. Sonner SSR works with Next.js, React, Vue, Svelte, Angular and plain HTML, and any backend that answers with JSON.
 
 - **On this site.** I use Sonner SSR to confirm copied links and show progress while PressJet generates my résumé PDF.
-- **Live progress.** A background job updates a single card over SSE or WebSockets as it moves through each step.
-- **Next.js redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.
+- **Live jobs.** A background job updates a single card over SSE or WebSockets as it moves through each step.
+- **Redirects.** A signed, short-lived cookie carries a confirmation message from a Server Action to the next page.
+- **Answers that come back.** A card can ask for approval or missing details, and the reply returns to the server. Pending requests wait in the Inbox.
+- **Small footprint.** In v2.4.0, the toast and Toaster weigh 5.9 kB gzipped, with no required runtime dependencies.
 
-[npm package](https://www.npmjs.com/package/sonner-ssr) · [Interactive playground](https://tonysantana1492.github.io/sonner-ssr/#playground?agent=1) · [Agents & Inbox](https://github.com/tonysantana1492/sonner-ssr/blob/v2.2.5/docs/agents.md)
+[Docs](https://tonysantana1492.github.io/sonner-ssr/docs/) · [Playground](https://tonysantana1492.github.io/sonner-ssr/playground.html) · [npm package](https://www.npmjs.com/package/sonner-ssr) · [Source](https://github.com/tonysantana1492/sonner-ssr)
 
-`TypeScript` `React` `Next.js` `Server Actions` `Web Crypto` `npm`
+`TypeScript` `React` `Next.js` `Web Components` `Server Actions` `SSE` `WebSockets` `Web Crypto`
 
 ### [tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)
 
@@ -98,7 +100,7 @@ I use this site to share engineering decisions, publish reusable components and 
 
 ## Open source
 
-- **[Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)** · [npm](https://www.npmjs.com/package/sonner-ssr) · MIT · v2.2.5 (2026-12-19): Sonner SSR turns backend events into interactive notifications in React or a standalone Web Component.
+- **[Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)** · [npm](https://www.npmjs.com/package/sonner-ssr) · MIT · v2.4.0 (2026-12-22): Notifications your server controls, for Next.js, React, Vue, Svelte, Angular and plain HTML.
 - **[tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)** · [npm](https://www.npmjs.com/package/tsscmp-js) · MIT · v2.0.1 (2026-12-19): This zero-dependency JavaScript library compares secrets as strings or bytes and lets applications accept both old and new keys during rotation.
 
 

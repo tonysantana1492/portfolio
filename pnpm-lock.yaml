@@ -147,8 +147,8 @@ importers:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@20.19.32)
       sonner-ssr:
-        specifier: 2.2.5
-        version: 2.2.5(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
+        specifier: 2.4.0
+        version: 2.4.0(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       strip-indent:
         specifier: ^4.0.0
         version: 4.1.1
@@ -2946,8 +2946,8 @@ packages:
   shiki@3.22.0:
     resolution: {integrity: sha512-LBnhsoYEe0Eou4e1VgJACes+O6S6QC0w71fCSp5Oya79inkwkm15gQ1UF6VtQ8j/taMDh79hAB49WUk8ALQW3g==}
 
-  sonner-ssr@2.2.5:
-    resolution: {integrity: sha512-WofvzmL4mqO9lKYTO58Lxol74rI/kpqYt7EmAUqivL19byS5a64vnRD9d6u/hSCsogIWjofpEJFyKKBgzEGWEw==}
+  sonner-ssr@2.4.0:
+    resolution: {integrity: sha512-zNy+6Kr4T09C/KFx/nhhfcVbrJxv9VCRZom2cFeN2jMv5t1MOGAagJVNIsQlpujalEnFhh6GAv8iFL8J+Hdotw==}
     engines: {node: '>=20.19'}
     hasBin: true
     peerDependencies:
@@ -6322,7 +6322,7 @@ snapshots:
       '@shikijs/vscode-textmate': 10.0.2
       '@types/hast': 3.0.4
 
-  sonner-ssr@2.2.5(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
+  sonner-ssr@2.4.0(next@16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9))(react-dom@19.2.9(react@19.2.9))(react@19.2.9):
     optionalDependencies:
       next: 16.5.0(@types/node@20.19.32)(babel-plugin-react-compiler@1.0.0)(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
       react: 19.2.9

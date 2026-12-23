@@ -73,7 +73,7 @@ test("Public projects include both package snapshots and omit Hauler Network", (
   for (const pkg of OPEN_SOURCE_PACKAGES) {
     const project = projects.find(({ id }) => id === pkg.name);
     assert.equal(project.status, "Released");
-    assert.equal(project.link, pkg.repository);
+    assert.equal(project.link, pkg.website ?? pkg.repository);
     assert.ok(project.description.includes(pkg.version));
     assert.ok(project.resources.some(({ href }) => href === pkg.npm));
     assert.ok(project.resources.some(({ href }) => href === pkg.demo));
