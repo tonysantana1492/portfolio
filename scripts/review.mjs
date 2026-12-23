@@ -61,13 +61,14 @@ try {
     if (candidate && i === 0) {
       await page.click("#projects button");
       await page.waitForSelector("[data-sonner-toast] [data-cancel]");
-      await page.click("[data-sonner-toast] [data-action]");
+      // The card slides in from outside the viewport; a locator waits until it settles.
+      await page.locator("[data-sonner-toast] [data-action]").click();
       await page.waitForSelector("[data-sonner-toast] progress");
       await page.waitForFunction(() =>
         document.querySelector("[data-sonner-toast]")?.textContent.includes("The preview is live")
       );
       await page.hover("[data-sonner-toast]");
-      await page.click('[data-sonner-toast] [aria-label="Dismiss notification"]');
+      await page.locator('[data-sonner-toast] [aria-label="Dismiss notification"]').click();
       await page.waitForSelector("[data-sonner-toast]", { hidden: true });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
       const avatar = await page.$eval('img[alt*="avatar"]', (img) => ({
