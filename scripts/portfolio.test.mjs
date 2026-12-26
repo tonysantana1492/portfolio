@@ -2,9 +2,9 @@ import { POST as answerDemo } from "../src/app/api/notification-demo/route.ts";
 import { normalizeContributions } from "../src/content/activity-data.ts";
 import {
   groupSkills,
-  OFFICEPUZZLE_EVALUATION,
   OPEN_SOURCE_PACKAGES,
   PRESSJET_MEMORY_BENCHMARK,
+  PRESSJET_TIME_BENCHMARK,
   PROFILE,
   resumeProjects,
   resumeSummary,
@@ -134,7 +134,6 @@ test("OfficePuzzle experience has concise homepage and complete résumé descrip
   assert.match(position.description, /tenant isolation/);
   assert.doesNotMatch(position.description, /XSS|API tokens/);
   assert.match(position.homeDescription, /19 MCP tools/);
-  assert.equal(OFFICEPUZZLE_EVALUATION.value, "143");
   const groups = groupSkills(PROFILE);
   for (const [key, titles] of [
     ["Languages", ["PHP"]],
@@ -158,4 +157,21 @@ test("Homepage benchmark is scoped and consistent with the PressJet résumé evi
   assert.ok(
     pressjet.resumeHighlights.some((item) => item.includes(PRESSJET_MEMORY_BENCHMARK.value))
   );
+});
+
+test("tsscmp-js uses the library homepage and its own logo", () => {
+  const project = PROFILE.sections.projects.items.find(({ id }) => id === "tsscmp-js");
+  assert.equal(project.link, "https://tonysantana1492.github.io/tsscmp-js/");
+  assert.equal(project.logo, "/images/projects/tsscmp-js.svg");
+  assert.ok(
+    project.resources.some(({ href }) => href === "https://github.com/tonysantana1492/tsscmp-js")
+  );
+});
+
+test("Homepage time reduction uses the published HTML invoice benchmark", () => {
+  const article = readFileSync("src/content/blog/benchmarking-pdf-renderers.mdx", "utf8");
+  assert.ok(article.includes("**PressJet (HTML)** | **108.21 ms**"));
+  assert.ok(article.includes("Gotenberg | 536.87 ms"));
+  assert.equal(PRESSJET_TIME_BENCHMARK.value, `${Math.round((1 - 108.21 / 536.87) * 100)}%`);
+  assert.match(PRESSJET_TIME_BENCHMARK.label, /PressJet vs\. Gotenberg .*17-page HTML invoice/);
 });

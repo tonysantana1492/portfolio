@@ -221,9 +221,9 @@ const OFFICEPUZZLE_HIGHLIGHTS = {
     "Delivered SAML and OpenID Connect sign-in, agency self-registration and a drag-and-drop website builder.",
 } as const;
 
-export const OFFICEPUZZLE_EVALUATION = {
-  value: "143",
-  label: "graded test cases for OfficePuzzle's AI assistant",
+export const PRESSJET_TIME_BENCHMARK = {
+  value: "80%",
+  label: "less time with PressJet vs. Gotenberg (17-page HTML invoice)",
 } as const;
 
 /** Dated source snapshots; live package activity is optional and never substitutes estimates. */
@@ -252,6 +252,7 @@ export const OPEN_SOURCE_PACKAGES = [
     license: "MIT",
     repository: "https://github.com/tonysantana1492/tsscmp-js",
     npm: "https://www.npmjs.com/package/tsscmp-js",
+    website: "https://tonysantana1492.github.io/tsscmp-js/",
     demo: "https://tonysantana1492.github.io/tsscmp-js/#examples",
   },
 ] as const;
@@ -805,11 +806,13 @@ I'm also the creator of **PressJet**, a native PDF engine written in Rust. I com
           title: TSSCMP.title,
           status: "Released",
           period: { start: "03.2024" },
-          link: TSSCMP.repository,
+          link: TSSCMP.website,
+          logo: "/images/projects/tsscmp-js.svg",
           skills: ["JavaScript", "TypeScript", "Node.js", "Web Crypto", "npm"],
           resources: [
             { label: "npm package ↗", href: TSSCMP.npm },
             { label: "Key rotation demo ↗", href: TSSCMP.demo },
+            { label: "Source code ↗", href: TSSCMP.repository },
           ],
           isExpanded: true,
           description: `${TSSCMP.description} For example, an API can keep existing clients working while they switch keys, then retire the old key.

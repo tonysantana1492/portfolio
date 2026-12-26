@@ -2,8 +2,8 @@ import { Row } from "@/components/shared/blueprint";
 import {
   CAREER_IMPACT,
   type IProfile,
-  OFFICEPUZZLE_EVALUATION,
   PRESSJET_MEMORY_BENCHMARK,
+  PRESSJET_TIME_BENCHMARK,
   softwareYears,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -24,8 +24,8 @@ export function Stats({ profile }: { profile: IProfile }) {
       <Stat delay="0.19s" label={PRESSJET_MEMORY_BENCHMARK.label}>
         {PRESSJET_MEMORY_BENCHMARK.value}
       </Stat>
-      <Stat delay="0.26s" label={OFFICEPUZZLE_EVALUATION.label} last>
-        {OFFICEPUZZLE_EVALUATION.value}
+      <Stat delay="0.26s" label={PRESSJET_TIME_BENCHMARK.label} last>
+        {PRESSJET_TIME_BENCHMARK.value}
       </Stat>
     </Row>
   );
