@@ -1,12 +1,15 @@
 import { Row } from "@/components/shared/blueprint";
-import { CAREER_IMPACT, type IProfile, softwareYears } from "@/content/profile";
+import {
+  CAREER_IMPACT,
+  type IProfile,
+  OFFICEPUZZLE_EVALUATION,
+  softwareYears,
+} from "@/content/profile";
 import { cn } from "@/lib/utils";
-import { getAllPosts } from "@/services/blog";
 
 export function Stats({ profile }: { profile: IProfile }) {
   // Counted from the profile's last update so the page stays static.
   const years = softwareYears(profile);
-  const articles = getAllPosts().length;
 
   return (
     <Row innerClassName="grid grid-cols-4 max-sm:grid-cols-2">
@@ -20,8 +23,8 @@ export function Stats({ profile }: { profile: IProfile }) {
       <Stat delay="0.19s" label={CAREER_IMPACT.clinicalAI.label}>
         {CAREER_IMPACT.clinicalAI.value}
       </Stat>
-      <Stat delay="0.26s" label="articles published" last>
-        {articles}
+      <Stat delay="0.26s" label={OFFICEPUZZLE_EVALUATION.label} last>
+        {OFFICEPUZZLE_EVALUATION.value}
       </Stat>
     </Row>
   );

@@ -41,7 +41,11 @@ export function Experiences({
       title: position.title,
       period: `${position.employmentPeriod.start} — ${position.employmentPeriod.end ?? "Present"}`,
       employmentType: position.employmentType,
-      points: toPoints(position.description),
+      points: toPoints(
+        variant === "home"
+          ? (position.homeDescription ?? position.description)
+          : position.description
+      ),
       skills: position.skills ?? [],
       current: Boolean(company.isCurrentEmployer && !position.employmentPeriod.end),
     }))

@@ -18,9 +18,9 @@ Miami, USA | In technology since 2016
 
 ## Summary
 
-I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
+I'm a **Senior Software Engineer** building AI and business-critical features for healthcare software.
 
-At OfficePuzzle, I built AI into the appointment workflow so clinicians can review a draft instead of starting each note from scratch. At Falabella, I helped reduce deployment time by **70%**. I also built **PressJet**, the native Rust PDF engine behind this résumé, **Sonner SSR** for interactive notifications, and **tsscmp-js** for comparing secrets. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.
+At OfficePuzzle, I led development of the AI platform behind clinical note drafting and a permission-aware assistant, and delivered timesheets, payments and single sign-on. I also created **PressJet**, a native PDF engine in Rust. I work across product, backend, frontend and infrastructure.
 
 **70%** less deployment time at Falabella &nbsp; | &nbsp; **AI** drafts appointment notes for clinician review in OfficePuzzle
 
@@ -112,11 +112,13 @@ I use this site to share engineering decisions, publish reusable components and 
 
 **Senior Software Engineer** · 09.2024 – Present
 
-- Built the Appointment Note Generator into OfficePuzzle. It validates appointment data and drafts a note for the clinician to review before adding it to the clinical record.
-- Designed the shared AI platform for OpenAI, Anthropic, and AWS Bedrock, centralizing model selection, usage metering and credit tracking.
-- Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
-- Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
-- Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.
+- Built the Appointment Note Generator, which checks session data and drafts a note for the clinician to review before it enters the record.
+- Led development of a shared AI platform on OpenAI and AWS Bedrock, with a model catalog, versioned pricing, and usage, cost and credit tracking per agency.
+- Built an AI assistant with 19 MCP tools that respects each user's permissions and asks for confirmation before changing data.
+- Created a 143-case evaluation suite to compare models and catch regressions.
+- Built timesheets with overtime rules for 50 states, DC and 5 US territories, and Stripe webhooks that reopen invoices after failed or disputed payments.
+- Delivered SAML and OpenID Connect sign-in, agency self-registration and a drag-and-drop website builder.
+- Strengthened tenant isolation by tying API tokens to user IDs, and fixed XSS vulnerabilities.
 
 ### Falabella
 
@@ -203,9 +205,9 @@ Why naive pagination gets slower with every page, how PressJet lays out only wha
 | Area | Technologies |
 | --- | --- |
 | AI & agent systems | <img src="docs/readme/icons/openai.svg" alt="" width="18" /> [OpenAI](https://platform.openai.com/) · <img src="docs/readme/icons/claude.svg" alt="" width="18" /> [Claude](https://www.anthropic.com/claude) · <img src="docs/readme/icons/aws-bedrock.svg" alt="" width="18" /> [AWS Bedrock](https://aws.amazon.com/bedrock/) · <img src="docs/readme/icons/langgraph.svg" alt="" width="18" /> [LangGraph](https://www.langchain.com/langgraph) · <img src="docs/readme/icons/mcp.svg" alt="" width="18" /> [MCP](https://modelcontextprotocol.io/) · <img src="docs/readme/icons/gemini.svg" alt="" width="18" /> [Gemini](https://ai.google.dev/) |
-| Programming languages & runtimes | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · [SQL](https://www.postgresql.org/docs/current/sql.html) · <img src="docs/readme/icons/python.svg" alt="" width="18" /> [Python](https://www.python.org/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
-| Software architecture | <img src="docs/readme/icons/graphql.svg" alt="" width="18" /> [GraphQL](https://graphql.org/) · [Apache Kafka](https://kafka.apache.org/) |
-| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · [Express](https://expressjs.com/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) |
+| Programming languages & runtimes | <img src="docs/readme/icons/typescript.svg" alt="" width="18" /> [TypeScript](https://www.typescriptlang.org/) · [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) · <img src="docs/readme/icons/rust.svg" alt="" width="18" /> [Rust](https://www.rust-lang.org/) · [SQL](https://www.postgresql.org/docs/current/sql.html) · <img src="docs/readme/icons/python.svg" alt="" width="18" /> [Python](https://www.python.org/) · <img src="docs/readme/icons/php.svg" alt="" width="18" /> [PHP](https://www.php.net/) · <img src="docs/readme/icons/webassembly.svg" alt="" width="18" /> [WebAssembly](https://webassembly.org/) |
+| Software architecture | [Multi-tenant systems](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview) · [SAML](https://www.oasis-open.org/standard/saml/) · [OpenID Connect](https://openid.net/developers/how-connect-works/) · <img src="docs/readme/icons/graphql.svg" alt="" width="18" /> [GraphQL](https://graphql.org/) · [Apache Kafka](https://kafka.apache.org/) |
+| Backend | <img src="docs/readme/icons/node-js.svg" alt="" width="18" /> [Node.js](https://nodejs.org/) · <img src="docs/readme/icons/nestjs.svg" alt="" width="18" /> [NestJS](https://nestjs.com/) · [Express](https://expressjs.com/) · [Symfony](https://symfony.com/) · [Doctrine](https://www.doctrine-project.org/) · <img src="docs/readme/icons/stripe.svg" alt="" width="18" /> [Stripe](https://stripe.com/) |
 | Data | <img src="docs/readme/icons/postgresql.svg" alt="" width="18" /> [PostgreSQL](https://www.postgresql.org/) · <img src="docs/readme/icons/mysql.svg" alt="" width="18" /> [MySQL](https://www.mysql.com/) · <img src="docs/readme/icons/mongodb.svg" alt="" width="18" /> [MongoDB](https://www.mongodb.com/) · <img src="docs/readme/icons/redis.svg" alt="" width="18" /> [Redis](https://redis.io/) · [Elasticsearch](https://www.elastic.co/elasticsearch) · [Kibana](https://www.elastic.co/kibana) |
 | Infrastructure & DevOps | <img src="docs/readme/icons/aws.svg" alt="" width="18" /> [AWS](https://aws.amazon.com/) · [GCP](https://cloud.google.com/) · <img src="docs/readme/icons/docker.svg" alt="" width="18" /> [Docker](https://www.docker.com/) · <img src="docs/readme/icons/kubernetes.svg" alt="" width="18" /> [Kubernetes](https://kubernetes.io/) · <img src="docs/readme/icons/github-actions.svg" alt="" width="18" /> [GitHub Actions](https://github.com/features/actions) · <img src="docs/readme/icons/linux.svg" alt="" width="18" /> [Linux](https://www.kernel.org/) · <img src="docs/readme/icons/git.svg" alt="" width="18" /> [Git](https://git-scm.com/) |
 | Frontend | <img src="docs/readme/icons/react.svg" alt="" width="18" /> [React](https://react.dev/) · <img src="docs/readme/icons/next-js.svg" alt="" width="18" /> [Next.js](https://nextjs.org/) · <img src="docs/readme/icons/vue-js.svg" alt="" width="18" /> [Vue.js](https://vuejs.org/) · <img src="docs/readme/icons/nuxt.svg" alt="" width="18" /> [Nuxt](https://nuxt.com/) · <img src="docs/readme/icons/astro.svg" alt="" width="18" /> [Astro](https://astro.build/) · <img src="docs/readme/icons/tailwind-css.svg" alt="" width="18" /> [Tailwind CSS](https://tailwindcss.com/) · <img src="docs/readme/icons/redux.svg" alt="" width="18" /> [Redux](https://redux.js.org/) |

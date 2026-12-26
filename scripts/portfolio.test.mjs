@@ -2,6 +2,7 @@ import { POST as answerDemo } from "../src/app/api/notification-demo/route.ts";
 import { normalizeContributions } from "../src/content/activity-data.ts";
 import {
   groupSkills,
+  OFFICEPUZZLE_EVALUATION,
   OPEN_SOURCE_PACKAGES,
   PROFILE,
   resumeProjects,
@@ -58,9 +59,9 @@ test("Skill groups preserve each skill once and link to published examples", () 
 test("Career highlights appear in the shared summary without unpublished projects", () => {
   const summary = resumeSummary(PROFILE);
   assert.match(summary, /OfficePuzzle/);
-  assert.match(summary, /clinicians can review a draft/);
+  assert.match(summary, /clinical note drafting and a permission-aware assistant/);
   assert.match(summary, /PressJet/);
-  assert.match(summary, /2018/);
+  assert.match(summary, /timesheets, payments and single sign-on/);
   assert.doesNotMatch(summary, /Hauler Network|FCE English/);
 });
 
@@ -116,4 +117,28 @@ test("The approval demo answers a decision and rejects anything else", async () 
   assert.equal((await (await send('{"decision":"reject"}')).json()).published, false);
   for (const body of ['{"decision":"other"}', "null", "not json"])
     assert.equal((await send(body)).status, 400);
+});
+
+test("OfficePuzzle experience has concise homepage and complete résumé descriptions", () => {
+  const position = PROFILE.sections.experiences.items.find(({ id }) => id === "officepuzzle")
+    .positions[0];
+  assert.equal(position.description.split("\n").length, 7);
+  assert.equal(position.homeDescription.split("\n").length, 4);
+  assert.match(position.description, /143-case evaluation suite/);
+  assert.match(position.description, /19 MCP tools/);
+  assert.match(position.homeDescription, /19 MCP tools/);
+  assert.equal(OFFICEPUZZLE_EVALUATION.value, "143");
+  const groups = groupSkills(PROFILE);
+  for (const [key, titles] of [
+    ["Languages", ["PHP"]],
+    ["Backend", ["Symfony", "Doctrine"]],
+    ["Architecture", ["Multi-tenant systems", "SAML", "OpenID Connect"]],
+  ]) {
+    const group = groups.find((item) => item.key === key);
+    for (const title of titles)
+      assert.ok(
+        group.items.some((item) => item.title === title),
+        title
+      );
+  }
 });
