@@ -21,6 +21,14 @@ const STRUCTURED_DATA = {
       name: SITE_INFO.name,
       url: SITE_INFO.url,
       jobTitle: PROFILE.jobTitle,
+      description: PROFILE.bio,
+      worksFor: PROFILE.sections.experiences?.items
+        .filter((company) => company.isCurrentEmployer)
+        .map((company) => ({
+          "@type": "Organization",
+          name: company.companyName,
+          url: company.website,
+        })),
       image: new URL(PROFILE.avatar, SITE_INFO.url).href,
       sameAs: (PROFILE.sections.socialLinks?.items || []).map((s) => s.href),
     },

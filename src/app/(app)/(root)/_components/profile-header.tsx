@@ -80,7 +80,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             <span className="text-balance font-medium text-foreground">{profile.jobTitle}</span>
           </div>
           <p className="px-4 pb-3 text-muted-foreground text-sm leading-6">
-            I build clinical AI tools and{" "}
+            I build AI products for healthcare and{" "}
             <a
               className="font-medium text-brand underline underline-offset-4"
               href="/blog/building-a-native-pdf-engine"

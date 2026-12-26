@@ -51,6 +51,7 @@ export type ExperiencePosition = {
   location?: string;
   employmentType?: string;
   description?: string;
+  homeDescription?: string;
   icon?: string;
   skills?: string[];
   isExpanded?: boolean;
@@ -183,7 +184,6 @@ export interface IProfile {
 export const CAREER_START_YEAR = 2016;
 
 const SOFTWARE_START = "05.2018";
-const AI_PROVIDERS = ["OpenAI", "Anthropic", "AWS Bedrock"];
 
 export function softwareYears(profile: IProfile) {
   const [year, month] = profile.dateUpdated.split("-").map(Number);
@@ -207,6 +207,23 @@ export const CAREER_IMPACT = {
     value: "AI",
     label: "drafts appointment notes for clinician review in OfficePuzzle",
   },
+} as const;
+
+export const PRESSJET_MEMORY_BENCHMARK = {
+  value: "96%",
+  label: "PressJet: lower median peak memory vs. Gotenberg (47 pages)",
+} as const;
+
+const OFFICEPUZZLE_HIGHLIGHTS = {
+  noteGenerator:
+    "Built the Appointment Note Generator, which checks session data and drafts a note for the clinician to review before it enters the record.",
+  identityAndOnboarding:
+    "Delivered SAML and OpenID Connect sign-in, agency self-registration and a drag-and-drop website builder.",
+} as const;
+
+export const OFFICEPUZZLE_EVALUATION = {
+  value: "143",
+  label: "graded test cases for OfficePuzzle's AI assistant",
 } as const;
 
 /** Dated source snapshots; live package activity is optional and never substitutes estimates. */
@@ -313,7 +330,7 @@ export const PROFILE: IProfile = {
   // BASE
   id: "123456789",
   dateCreated: "2025-09-23",
-  dateUpdated: "2026-12-22",
+  dateUpdated: "2026-12-26",
   dateDeleted: "",
   isActive: true,
 
@@ -324,10 +341,10 @@ export const PROFILE: IProfile = {
   username: "tonysantana1492",
   gender: "male",
   pronouns: "he/him",
-  bio: "Tony Santana is a senior software engineer in Miami building AI tools for clinical teams and a PDF engine in Rust.",
+  bio: "Senior Software Engineer in Miami building AI products for healthcare and PressJet, a PDF engine in Rust.",
   flipSentences: [
     "Senior Software Engineer",
-    "I build AI tools for clinicians",
+    "I build AI products for healthcare",
     "I built PressJet in Rust",
   ],
   twitterUsername: "@tonysantana1492",
@@ -406,9 +423,11 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I’m a **Senior Software Engineer and Product Builder** with experience building software since 2018, spanning healthcare platforms, enterprise systems and developer infrastructure.
+      content: `I'm a **Senior Software Engineer and Product Builder** with 8+ years of experience building software across healthcare, enterprise platforms and developer infrastructure.
 
-At OfficePuzzle, I built AI into the appointment workflow so clinicians can review a draft instead of starting each note from scratch. At Falabella, I helped reduce deployment time by **${CAREER_IMPACT.deployment.value}**. I also built **PressJet**, the native Rust PDF engine behind this résumé, **Sonner SSR** for interactive notifications, and **tsscmp-js** for comparing secrets. I connect technical design decisions with product needs, drawing on my infrastructure background to build reliable systems.`,
+At OfficePuzzle, I led development of a shared AI platform for healthcare and delivered business-critical systems spanning clinical documentation, payments, workforce management and identity.
+
+I'm also the creator of **PressJet**, a native PDF engine written in Rust. I combine software architecture, full-stack engineering and product thinking to build reliable, scalable systems.`,
       items: [],
     },
     techStack: {
@@ -447,6 +466,12 @@ At OfficePuzzle, I built AI into the appointment workflow so clinicians can revi
           key: "python",
           title: "Python",
           href: "https://www.python.org/",
+          categories: ["Languages"],
+        },
+        {
+          key: "php",
+          title: "PHP",
+          href: "https://www.php.net/",
           categories: ["Languages"],
         },
         {
@@ -520,6 +545,36 @@ At OfficePuzzle, I built AI into the appointment workflow so clinicians can revi
           title: "Express",
           href: "https://expressjs.com",
           categories: ["Backend"],
+        },
+        {
+          key: "symfony",
+          title: "Symfony",
+          href: "https://symfony.com/",
+          categories: ["Backend"],
+        },
+        {
+          key: "doctrine",
+          title: "Doctrine",
+          href: "https://www.doctrine-project.org/",
+          categories: ["Backend"],
+        },
+        {
+          key: "multi-tenant-systems",
+          title: "Multi-tenant systems",
+          href: "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview",
+          categories: ["Architecture"],
+        },
+        {
+          key: "saml",
+          title: "SAML",
+          href: "https://www.oasis-open.org/standard/saml/",
+          categories: ["Architecture"],
+        },
+        {
+          key: "openid-connect",
+          title: "OpenID Connect",
+          href: "https://openid.net/developers/how-connect-works/",
+          categories: ["Architecture"],
         },
         {
           key: "graphql",
@@ -695,7 +750,7 @@ At OfficePuzzle, I built AI into the appointment workflow so clinicians can revi
           resumeHighlights: [
             "Built a Rust engine that turns JSON or HTML into paginated PDFs without Chromium.",
             "Integrated the WebAssembly build into this portfolio, with the same renderer on the server.",
-            "Measured 96% lower median peak memory than Gotenberg on a synthetic 47-page HTML lease (22.4 vs. 569.2 MiB). Page counts and normalized text matched across all 47 pages.",
+            `Measured ${PRESSJET_MEMORY_BENCHMARK.value} lower median peak memory than Gotenberg on a synthetic 47-page HTML lease (22.4 vs. 569.2 MiB). Page counts and normalized text matched across all 47 pages.`,
           ],
           period: {
             start: "11.2026",
@@ -808,12 +863,30 @@ At OfficePuzzle, I built AI into the appointment workflow so clinicians can revi
               location: "Miami, USA",
               employmentType: "Full-time",
               icon: "code",
-              description: `- Built the Appointment Note Generator into OfficePuzzle. It validates appointment data and drafts a note for the clinician to review before adding it to the clinical record.
-- Designed the shared AI platform for ${new Intl.ListFormat("en-US").format(AI_PROVIDERS)}, centralizing model selection, usage metering and credit tracking.
-- Integrated Model Context Protocol (MCP) tools and configurable skills into the assistant, connecting AI features to application workflows.
-- Defined repeatable evaluation scenarios across AI models to guide model selection, review output quality and improve clinical workflows.
-- Delivered scheduling features across web and mobile and contributed to modernizing clinical template workflows.`,
-              skills: ["TypeScript", "Nuxt", "Vue.js", "MongoDB", "AWS Bedrock", "MCP", "Docker"],
+              description: `- ${OFFICEPUZZLE_HIGHLIGHTS.noteGenerator}
+- Led the development of a centralized, multi-provider AI platform on OpenAI and AWS Bedrock, with a model catalog, versioned pricing, per-tenant usage metering, cost attribution and credit tracking.
+- Built a permission-aware AI assistant integrating 19 Model Context Protocol (MCP) tools, with human-in-the-loop approvals and authorization checks before executing data mutations.
+- Developed a 143-case AI evaluation framework to benchmark models, detect behavioral regressions and support model selection.
+- Built timesheets with overtime rules for 50 states, DC and 5 US territories, and Stripe webhooks that reopen invoices after failed or disputed payments.
+- ${OFFICEPUZZLE_HIGHLIGHTS.identityAndOnboarding}
+- Strengthened multi-tenant security through improved authorization controls, tenant isolation and application security hardening.`,
+              homeDescription: `- ${OFFICEPUZZLE_HIGHLIGHTS.noteGenerator}
+- Led development of a centralized, multi-provider AI platform and a permission-aware assistant with 19 MCP tools and human-in-the-loop approvals.
+- Built timesheets with overtime rules across US states and territories, and Stripe webhooks for failed and disputed payments.
+- ${OFFICEPUZZLE_HIGHLIGHTS.identityAndOnboarding}`,
+              skills: [
+                "PHP",
+                "Symfony",
+                "TypeScript",
+                "Vue.js",
+                "Nuxt",
+                "MongoDB",
+                "AWS Bedrock",
+                "MCP",
+                "Stripe",
+                "SAML/OIDC",
+                "Docker",
+              ],
               isExpanded: true,
             },
           ],

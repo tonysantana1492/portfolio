@@ -8,7 +8,9 @@ import {
   ENGINEERING_FOCUS,
   FEATURED_ARTICLES,
   groupSkills,
+  OFFICEPUZZLE_EVALUATION,
   OPEN_SOURCE_PACKAGES,
+  PRESSJET_MEMORY_BENCHMARK,
   PROFILE,
 } from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
@@ -199,7 +201,7 @@ const lines = [
   "",
   sections.about.content,
   "",
-  Object.values(CAREER_IMPACT)
+  [CAREER_IMPACT.deployment, PRESSJET_MEMORY_BENCHMARK, OFFICEPUZZLE_EVALUATION]
     .map((fact) => `**${fact.value}** ${fact.label}`)
     .join(" &nbsp; | &nbsp; "),
   "",
