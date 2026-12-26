@@ -24,7 +24,7 @@ At OfficePuzzle, I led development of a shared AI platform for healthcare and de
 
 I'm also the creator of **PressJet**, a native PDF engine written in Rust. I combine software architecture, full-stack engineering and product thinking to build reliable, scalable systems.
 
-**70%** less deployment time at Falabella &nbsp; | &nbsp; **96%** PressJet: lower median peak memory vs. Gotenberg (47 pages) &nbsp; | &nbsp; **143** graded test cases for OfficePuzzle's AI assistant
+**70%** less deployment time at Falabella &nbsp; | &nbsp; **96%** PressJet: lower median peak memory vs. Gotenberg (47 pages) &nbsp; | &nbsp; **80%** less time with PressJet vs. Gotenberg (17-page HTML invoice)
 
 ## Projects
 
@@ -75,9 +75,9 @@ One line on your server puts a message on the screen, and the server can change 
 
 `TypeScript` `React` `Next.js` `Web Components` `Server Actions` `SSE` `WebSockets` `Web Crypto`
 
-### [tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)
+### [tsscmp-js](https://tonysantana1492.github.io/tsscmp-js/)
 
-<a href="https://github.com/tonysantana1492/tsscmp-js"><img src="public/images/logo.svg" alt="tsscmp-js" width="44" /></a>
+<a href="https://tonysantana1492.github.io/tsscmp-js/"><img src="public/images/projects/tsscmp-js.svg" alt="tsscmp-js" width="44" /></a>
 
 *03.2024 – Present · Released*
 
@@ -86,7 +86,7 @@ This zero-dependency JavaScript library compares secrets as strings or bytes and
 - **Migration.** On Node.js 22+, an npm alias lets existing tsscmp callers keep their imports and synchronous boolean result.
 - **TypeScript.** Version 2.0.1 adds callable types for CommonJS projects using legacy Node module resolution and esModuleInterop.
 
-[npm package](https://www.npmjs.com/package/tsscmp-js) · [Key rotation demo](https://tonysantana1492.github.io/tsscmp-js/#examples)
+[npm package](https://www.npmjs.com/package/tsscmp-js) · [Key rotation demo](https://tonysantana1492.github.io/tsscmp-js/#examples) · [Source code](https://github.com/tonysantana1492/tsscmp-js)
 
 `JavaScript` `TypeScript` `Node.js` `Web Crypto` `npm`
 
@@ -103,7 +103,7 @@ I use this site to share engineering decisions, publish reusable components and 
 ## Open source
 
 - **[Sonner SSR](https://github.com/tonysantana1492/sonner-ssr)** · [npm](https://www.npmjs.com/package/sonner-ssr) · MIT · v2.4.0 (2026-12-22): Notifications your server controls, for Next.js, React, Vue, Svelte, Angular and plain HTML.
-- **[tsscmp-js](https://github.com/tonysantana1492/tsscmp-js)** · [npm](https://www.npmjs.com/package/tsscmp-js) · MIT · v2.0.1 (2026-12-19): This zero-dependency JavaScript library compares secrets as strings or bytes and lets applications accept both old and new keys during rotation.
+- **[tsscmp-js](https://tonysantana1492.github.io/tsscmp-js/)** · [npm](https://www.npmjs.com/package/tsscmp-js) · MIT · v2.0.1 (2026-12-19): This zero-dependency JavaScript library compares secrets as strings or bytes and lets applications accept both old and new keys during rotation.
 
 
 ## Experience

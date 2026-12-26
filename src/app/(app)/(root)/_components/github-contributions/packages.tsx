@@ -9,7 +9,10 @@ export function Packages() {
         <Row key={pkg.name} innerClassName="px-4 py-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h3 className="font-semibold">
-              <a className="hover:underline" href={pkg.repository}>
+              <a
+                className="hover:underline"
+                href={pkg.name === "tsscmp-js" ? pkg.website : pkg.repository}
+              >
                 {pkg.title} ↗
               </a>
             </h3>

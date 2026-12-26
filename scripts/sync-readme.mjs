@@ -8,9 +8,9 @@ import {
   ENGINEERING_FOCUS,
   FEATURED_ARTICLES,
   groupSkills,
-  OFFICEPUZZLE_EVALUATION,
   OPEN_SOURCE_PACKAGES,
   PRESSJET_MEMORY_BENCHMARK,
+  PRESSJET_TIME_BENCHMARK,
   PROFILE,
 } from "../src/content/profile.ts";
 import { TECH_ICONS } from "../src/content/tech-icons.ts";
@@ -201,7 +201,7 @@ const lines = [
   "",
   sections.about.content,
   "",
-  [CAREER_IMPACT.deployment, PRESSJET_MEMORY_BENCHMARK, OFFICEPUZZLE_EVALUATION]
+  [CAREER_IMPACT.deployment, PRESSJET_MEMORY_BENCHMARK, PRESSJET_TIME_BENCHMARK]
     .map((fact) => `**${fact.value}** ${fact.label}`)
     .join(" &nbsp; | &nbsp; "),
   "",
@@ -249,7 +249,7 @@ for (const project of sections.projects.items) {
 lines.push("## Open source", "");
 for (const pkg of OPEN_SOURCE_PACKAGES) {
   lines.push(
-    `- **${link(pkg.title, pkg.repository)}** · ${link("npm", pkg.npm)} · ${pkg.license} · v${pkg.version} (${pkg.date}): ${pkg.description}`
+    `- **${link(pkg.title, pkg.name === "tsscmp-js" ? pkg.website : pkg.repository)}** · ${link("npm", pkg.npm)} · ${pkg.license} · v${pkg.version} (${pkg.date}): ${pkg.description}`
   );
 }
 lines.push("", "");
