@@ -12,8 +12,8 @@ const nextConfig: NextConfig = {
     // Reduce round trips on the first visit while keeping large vendor chunks reusable.
     turbopackChunking: {
       priorityRoutes: [/^\/$/],
-      minChunkSize: 110000,
-      maxMergeChunkSize: 160000,
+      minChunkSize: 380000,
+      maxMergeChunkSize: 400000,
     },
     // Better bundle optimization
     optimizePackageImports: ["lucide-react"],
