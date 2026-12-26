@@ -43,7 +43,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             height={156}
             fetchPriority="high"
             loading="eager"
-            decoding="async"
+            decoding="sync"
           />
         </div>
       </div>
