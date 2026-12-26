@@ -4,10 +4,18 @@ import { DesktopContactCode, SpotlightBand } from "./hero-client";
 import { MailIcon } from "lucide-react";
 import { ExportButton } from "@/app/(app)/(docs)/resume/[slug]/_components/export-button";
 import { Row } from "@/components/shared/blueprint";
+import { SITE_INFO } from "@/config/site.config";
 import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
 import { decodeEmail } from "@/lib/string";
+import { generateVCard } from "@/lib/v-card";
 
-export function ProfileHeader({ profile }: { profile: IProfile }) {
+// vcard-creator stamps the revision date. Cache it with the static profile.
+async function contactDownloadUrl() {
+  "use cache";
+  return `data:text/vcard;charset=utf-8;base64,${Buffer.from(generateVCard()).toString("base64")}`;
+}
+
+export async function ProfileHeader({ profile }: { profile: IProfile }) {
   const avatarSrcSet = `/images/generated/avatar-160.webp 160w, /images/generated/avatar-320.webp 320w, ${profile.avatar} 400w`;
   return (
     <Row innerClassName="flex max-sm:flex-col">
@@ -43,7 +51,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             height={156}
             fetchPriority="high"
             loading="eager"
-            decoding="async"
+            decoding="sync"
           />
         </div>
       </div>
@@ -54,7 +62,12 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             <span>{profile.address} · 25.76° N, 80.19° W</span>
             <span>Working in technology since {CAREER_START_YEAR}</span>
           </div>
-          <DesktopContactCode />
+          <DesktopContactCode
+            vcardUrl={`${SITE_INFO.url}/vcard`}
+            firstName={profile.firstName}
+            lastName={profile.lastName}
+            vcfDataHref={await contactDownloadUrl()}
+          />
         </SpotlightBand>
 
         <div className="border-edge border-t">

@@ -4,6 +4,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import dynamic from "next/dynamic";
 
+import type { ContactCodeProps } from "@/components/shared/v-card-qrcode";
 import { cn } from "@/lib/utils";
 
 /** The dotted band behind the coordinates, with a soft spotlight that follows the pointer. */
@@ -39,7 +40,7 @@ function subscribe(change: () => void) {
   media.addEventListener("change", change);
   return () => media.removeEventListener("change", change);
 }
-export function DesktopContactCode() {
+export function DesktopContactCode(props: ContactCodeProps) {
   const visible = useSyncExternalStore(
     subscribe,
     () => window.matchMedia(desktop).matches,
@@ -47,7 +48,7 @@ export function DesktopContactCode() {
   );
   return (
     <div className="bp-float size-16 shrink-0 self-end max-sm:hidden">
-      {visible && <ContactCode size={64} />}
+      {visible && <ContactCode {...props} size={64} />}
     </div>
   );
 }

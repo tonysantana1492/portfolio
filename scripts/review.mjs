@@ -19,7 +19,9 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   let activityRequests = 0;
+  let homepageLoads = 0;
   page.on("request", (request) => {
+    if (request.isNavigationRequest() && request.url() === `${root}/`) homepageLoads++;
     if (request.url() === root + "/api/activity") activityRequests++;
   });
   page.on("pageerror", (e) => {
@@ -59,6 +61,7 @@ try {
     if (candidate && i === 0 && activityRequests !== 0)
       failures.push("Optional activity requested before viewing the section");
     if (candidate && i === 0) {
+      await page.waitForFunction(() => !!navigator.serviceWorker.controller);
       await page.click("#projects button");
       await page.waitForSelector("[data-sonner-toast] [data-cancel]");
       // The card slides in from outside the viewport; a locator waits until it settles.
@@ -71,6 +74,8 @@ try {
       await page.locator('[data-sonner-toast] [aria-label="Dismiss notification"]').click();
       await page.waitForSelector("[data-sonner-toast]", { hidden: true });
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+      if (homepageLoads !== 1)
+        failures.push(`First visit loaded the homepage ${homepageLoads} times`);
       const avatar = await page.$eval('img[alt*="avatar"]', (img) => ({
         src: img.currentSrc,
         srcSet: img.srcset,

@@ -4,7 +4,6 @@ import { useState } from "react";
 
 import type { ResumeRenderResponse } from "./pressjet-resume.worker";
 import { DownloadCloudIcon, LoaderCircleIcon, type LucideIcon } from "lucide-react";
-import { ButtonWithTooltip } from "@/components/shared/button-with-tooltip";
 import { Button } from "@/components/ui/button";
 import { NoticeArt, NoticeCredit, NoticeGlow, NoticeProgress } from "@/components/ui/notice";
 import { toast } from "@/components/ui/notifications";
@@ -14,7 +13,6 @@ interface IDownloadProps {
   fileName: string;
   icon?: LucideIcon;
   text?: string;
-  tooltipText?: string;
 }
 
 let worker: Worker | undefined;
@@ -156,7 +154,6 @@ export function ExportButton({
   slug,
   fileName,
   className,
-  tooltipText,
   icon: Icon = DownloadCloudIcon,
   text,
   variant,
@@ -231,23 +228,6 @@ export function ExportButton({
       {text}
     </>
   );
-
-  if (tooltipText) {
-    return (
-      <ButtonWithTooltip
-        variant={variant ?? "secondary"}
-        size={size ?? "icon:sm"}
-        onClick={() => void downloadAsPdf()}
-        disabled={isLoading}
-        className={className}
-        tooltipText={tooltipText}
-        {...props}
-        aria-label="Export as PDF"
-      >
-        {content}
-      </ButtonWithTooltip>
-    );
-  }
 
   return (
     <Button

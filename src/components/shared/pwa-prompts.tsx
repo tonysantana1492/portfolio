@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { RefreshCw, Wifi, WifiOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,24 @@ export function PWAPrompts() {
   const { isOffline, isUpdateAvailable, isSupported, skipWaiting } = usePWA();
 
   const [dismissedUpdate, setDismissedUpdate] = useState(false);
+
+  // Keep one listener at the app root, independent of how many menus use usePWA.
+  useEffect(() => {
+    if (!("serviceWorker" in navigator)) return;
+    const workers = navigator.serviceWorker;
+    let current = workers.controller;
+    const onChange = () => {
+      const next = workers.controller;
+      // clients.claim() also fires on the very first visit.
+      if (current && next && current !== next) {
+        workers.removeEventListener("controllerchange", onChange);
+        window.location.reload();
+      }
+      current = next;
+    };
+    workers.addEventListener("controllerchange", onChange);
+    return () => workers.removeEventListener("controllerchange", onChange);
+  }, []);
 
   if (!isSupported) return null;
 

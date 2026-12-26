@@ -23,6 +23,7 @@ export function BrandContextMenu() {
       <ContextMenuTrigger asChild>
         <Link
           href="/"
+          prefetch={false}
           aria-label="tonysantana.dev home"
           className="flex items-center gap-2.5 text-foreground"
         >
