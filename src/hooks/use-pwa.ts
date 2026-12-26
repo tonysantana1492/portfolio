@@ -73,30 +73,31 @@ export function usePWA(): PWAState & PWAActions {
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
 
-    // Register service worker
+    const listeners = new AbortController();
+    const { signal } = listeners;
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
         .register("/sw.js")
         .then((reg) => {
-          console.log("Service Worker registered successfully", reg);
+          if (signal.aborted) return;
           setRegistration(reg);
 
-          // Check for updates
-          reg.addEventListener("updatefound", () => {
-            const newWorker = reg.installing;
-            if (newWorker) {
-              newWorker.addEventListener("statechange", () => {
-                if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+          const trackUpdate = () => {
+            const worker = reg.installing;
+            if (!worker) return;
+            worker.addEventListener(
+              "statechange",
+              () => {
+                if (worker.state === "installed" && navigator.serviceWorker.controller) {
                   setIsUpdateAvailable(true);
                 }
-              });
-            }
-          });
-
-          // Listen for controlling service worker change
-          navigator.serviceWorker.addEventListener("controllerchange", () => {
-            window.location.reload();
-          });
+              },
+              { signal }
+            );
+          };
+          reg.addEventListener("updatefound", trackUpdate, { signal });
+          if (reg.waiting && navigator.serviceWorker.controller) setIsUpdateAvailable(true);
+          trackUpdate();
         })
         .catch((error) => {
           console.error("Service Worker registration failed", error);
@@ -104,6 +105,7 @@ export function usePWA(): PWAState & PWAActions {
     }
 
     return () => {
+      listeners.abort();
       window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
       window.removeEventListener("appinstalled", handleAppInstalled);
       window.removeEventListener("online", handleOnline);
