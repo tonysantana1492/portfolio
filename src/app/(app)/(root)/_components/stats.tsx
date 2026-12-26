@@ -3,6 +3,7 @@ import {
   CAREER_IMPACT,
   type IProfile,
   OFFICEPUZZLE_EVALUATION,
+  PRESSJET_MEMORY_BENCHMARK,
   softwareYears,
 } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -20,8 +21,8 @@ export function Stats({ profile }: { profile: IProfile }) {
       <Stat delay="0.12s" label={CAREER_IMPACT.deployment.label}>
         {CAREER_IMPACT.deployment.value}
       </Stat>
-      <Stat delay="0.19s" label={CAREER_IMPACT.clinicalAI.label}>
-        {CAREER_IMPACT.clinicalAI.value}
+      <Stat delay="0.19s" label={PRESSJET_MEMORY_BENCHMARK.label}>
+        {PRESSJET_MEMORY_BENCHMARK.value}
       </Stat>
       <Stat delay="0.26s" label={OFFICEPUZZLE_EVALUATION.label} last>
         {OFFICEPUZZLE_EVALUATION.value}

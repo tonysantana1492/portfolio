@@ -18,11 +18,13 @@ Miami, USA | In technology since 2016
 
 ## Summary
 
-I'm a **Senior Software Engineer** building AI and business-critical features for healthcare software.
+I'm a **Senior Software Engineer and Product Builder** with 8+ years of experience building software across healthcare, enterprise platforms and developer infrastructure.
 
-At OfficePuzzle, I led development of the AI platform behind clinical note drafting and a permission-aware assistant, and delivered timesheets, payments and single sign-on. I also created **PressJet**, a native PDF engine in Rust. I work across product, backend, frontend and infrastructure.
+At OfficePuzzle, I led development of a shared AI platform for healthcare and delivered business-critical systems spanning clinical documentation, payments, workforce management and identity.
 
-**70%** less deployment time at Falabella &nbsp; | &nbsp; **AI** drafts appointment notes for clinician review in OfficePuzzle
+I'm also the creator of **PressJet**, a native PDF engine written in Rust. I combine software architecture, full-stack engineering and product thinking to build reliable, scalable systems.
+
+**70%** less deployment time at Falabella &nbsp; | &nbsp; **96%** PressJet: lower median peak memory vs. Gotenberg (47 pages) &nbsp; | &nbsp; **143** graded test cases for OfficePuzzle's AI assistant
 
 ## Projects
 
@@ -113,12 +115,12 @@ I use this site to share engineering decisions, publish reusable components and 
 **Senior Software Engineer** · 09.2024 – Present
 
 - Built the Appointment Note Generator, which checks session data and drafts a note for the clinician to review before it enters the record.
-- Led development of a shared AI platform on OpenAI and AWS Bedrock, with a model catalog, versioned pricing, and usage, cost and credit tracking per agency.
-- Built an AI assistant with 19 MCP tools that respects each user's permissions and asks for confirmation before changing data.
-- Created a 143-case evaluation suite to compare models and catch regressions.
+- Led the development of a centralized, multi-provider AI platform on OpenAI and AWS Bedrock, with a model catalog, versioned pricing, per-tenant usage metering, cost attribution and credit tracking.
+- Built a permission-aware AI assistant integrating 19 Model Context Protocol (MCP) tools, with human-in-the-loop approvals and authorization checks before executing data mutations.
+- Developed a 143-case AI evaluation framework to benchmark models, detect behavioral regressions and support model selection.
 - Built timesheets with overtime rules for 50 states, DC and 5 US territories, and Stripe webhooks that reopen invoices after failed or disputed payments.
 - Delivered SAML and OpenID Connect sign-in, agency self-registration and a drag-and-drop website builder.
-- Strengthened tenant isolation by tying API tokens to user IDs, and fixed XSS vulnerabilities.
+- Strengthened multi-tenant security through improved authorization controls, tenant isolation and application security hardening.
 
 ### Falabella
 

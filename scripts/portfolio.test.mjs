@@ -4,6 +4,7 @@ import {
   groupSkills,
   OFFICEPUZZLE_EVALUATION,
   OPEN_SOURCE_PACKAGES,
+  PRESSJET_MEMORY_BENCHMARK,
   PROFILE,
   resumeProjects,
   resumeSummary,
@@ -59,9 +60,11 @@ test("Skill groups preserve each skill once and link to published examples", () 
 test("Career highlights appear in the shared summary without unpublished projects", () => {
   const summary = resumeSummary(PROFILE);
   assert.match(summary, /OfficePuzzle/);
-  assert.match(summary, /clinical note drafting and a permission-aware assistant/);
+  assert.match(summary, /Senior Software Engineer and Product Builder/);
+  assert.match(summary, /8\+ years of experience/);
+  assert.match(summary, /shared AI platform for healthcare/);
   assert.match(summary, /PressJet/);
-  assert.match(summary, /timesheets, payments and single sign-on/);
+  assert.match(summary, /clinical documentation, payments, workforce management and identity/);
   assert.doesNotMatch(summary, /Hauler Network|FCE English/);
 });
 
@@ -124,8 +127,12 @@ test("OfficePuzzle experience has concise homepage and complete résumé descrip
     .positions[0];
   assert.equal(position.description.split("\n").length, 7);
   assert.equal(position.homeDescription.split("\n").length, 4);
-  assert.match(position.description, /143-case evaluation suite/);
-  assert.match(position.description, /19 MCP tools/);
+  assert.match(position.description, /143-case AI evaluation framework/);
+  assert.match(position.description, /19 Model Context Protocol \(MCP\) tools/);
+  assert.match(position.description, /human-in-the-loop approvals/);
+  assert.match(position.description, /per-tenant usage metering/);
+  assert.match(position.description, /tenant isolation/);
+  assert.doesNotMatch(position.description, /XSS|API tokens/);
   assert.match(position.homeDescription, /19 MCP tools/);
   assert.equal(OFFICEPUZZLE_EVALUATION.value, "143");
   const groups = groupSkills(PROFILE);
@@ -141,4 +148,14 @@ test("OfficePuzzle experience has concise homepage and complete résumé descrip
         title
       );
   }
+});
+
+test("Homepage benchmark is scoped and consistent with the PressJet résumé evidence", () => {
+  assert.equal(PRESSJET_MEMORY_BENCHMARK.value, `${Math.round((1 - 22.4 / 569.2) * 100)}%`);
+  assert.match(PRESSJET_MEMORY_BENCHMARK.label, /median peak memory vs\. Gotenberg/);
+  assert.match(PRESSJET_MEMORY_BENCHMARK.label, /47 pages/);
+  const pressjet = resumeProjects(PROFILE).find(({ id }) => id === "pressjet");
+  assert.ok(
+    pressjet.resumeHighlights.some((item) => item.includes(PRESSJET_MEMORY_BENCHMARK.value))
+  );
 });

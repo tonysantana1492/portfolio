@@ -209,6 +209,11 @@ export const CAREER_IMPACT = {
   },
 } as const;
 
+export const PRESSJET_MEMORY_BENCHMARK = {
+  value: "96%",
+  label: "PressJet: lower median peak memory vs. Gotenberg (47 pages)",
+} as const;
+
 const OFFICEPUZZLE_HIGHLIGHTS = {
   noteGenerator:
     "Built the Appointment Note Generator, which checks session data and drafts a note for the clinician to review before it enters the record.",
@@ -418,9 +423,11 @@ export const PROFILE: IProfile = {
       columns: 1,
       visible: true,
       separateLinks: false,
-      content: `I'm a **Senior Software Engineer** building AI and business-critical features for healthcare software.
+      content: `I'm a **Senior Software Engineer and Product Builder** with 8+ years of experience building software across healthcare, enterprise platforms and developer infrastructure.
 
-At OfficePuzzle, I led development of the AI platform behind clinical note drafting and a permission-aware assistant, and delivered timesheets, payments and single sign-on. I also created **PressJet**, a native PDF engine in Rust. I work across product, backend, frontend and infrastructure.`,
+At OfficePuzzle, I led development of a shared AI platform for healthcare and delivered business-critical systems spanning clinical documentation, payments, workforce management and identity.
+
+I'm also the creator of **PressJet**, a native PDF engine written in Rust. I combine software architecture, full-stack engineering and product thinking to build reliable, scalable systems.`,
       items: [],
     },
     techStack: {
@@ -743,7 +750,7 @@ At OfficePuzzle, I led development of the AI platform behind clinical note draft
           resumeHighlights: [
             "Built a Rust engine that turns JSON or HTML into paginated PDFs without Chromium.",
             "Integrated the WebAssembly build into this portfolio, with the same renderer on the server.",
-            "Measured 96% lower median peak memory than Gotenberg on a synthetic 47-page HTML lease (22.4 vs. 569.2 MiB). Page counts and normalized text matched across all 47 pages.",
+            `Measured ${PRESSJET_MEMORY_BENCHMARK.value} lower median peak memory than Gotenberg on a synthetic 47-page HTML lease (22.4 vs. 569.2 MiB). Page counts and normalized text matched across all 47 pages.`,
           ],
           period: {
             start: "11.2026",
@@ -857,14 +864,14 @@ At OfficePuzzle, I led development of the AI platform behind clinical note draft
               employmentType: "Full-time",
               icon: "code",
               description: `- ${OFFICEPUZZLE_HIGHLIGHTS.noteGenerator}
-- Led development of a shared AI platform on OpenAI and AWS Bedrock, with a model catalog, versioned pricing, and usage, cost and credit tracking per agency.
-- Built an AI assistant with 19 MCP tools that respects each user's permissions and asks for confirmation before changing data.
-- Created a 143-case evaluation suite to compare models and catch regressions.
+- Led the development of a centralized, multi-provider AI platform on OpenAI and AWS Bedrock, with a model catalog, versioned pricing, per-tenant usage metering, cost attribution and credit tracking.
+- Built a permission-aware AI assistant integrating 19 Model Context Protocol (MCP) tools, with human-in-the-loop approvals and authorization checks before executing data mutations.
+- Developed a 143-case AI evaluation framework to benchmark models, detect behavioral regressions and support model selection.
 - Built timesheets with overtime rules for 50 states, DC and 5 US territories, and Stripe webhooks that reopen invoices after failed or disputed payments.
 - ${OFFICEPUZZLE_HIGHLIGHTS.identityAndOnboarding}
-- Strengthened tenant isolation by tying API tokens to user IDs, and fixed XSS vulnerabilities.`,
+- Strengthened multi-tenant security through improved authorization controls, tenant isolation and application security hardening.`,
               homeDescription: `- ${OFFICEPUZZLE_HIGHLIGHTS.noteGenerator}
-- Led development of a shared AI platform and an assistant with 19 MCP tools that respects each user's permissions.
+- Led development of a centralized, multi-provider AI platform and a permission-aware assistant with 19 MCP tools and human-in-the-loop approvals.
 - Built timesheets with overtime rules across US states and territories, and Stripe webhooks for failed and disputed payments.
 - ${OFFICEPUZZLE_HIGHLIGHTS.identityAndOnboarding}`,
               skills: [
