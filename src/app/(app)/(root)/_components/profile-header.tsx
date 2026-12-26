@@ -9,7 +9,13 @@ import { CAREER_START_YEAR, type IProfile } from "@/content/profile";
 import { decodeEmail } from "@/lib/string";
 import { generateVCard } from "@/lib/v-card";
 
-export function ProfileHeader({ profile }: { profile: IProfile }) {
+// vcard-creator stamps the revision date. Cache it with the static profile.
+async function contactDownloadUrl() {
+  "use cache";
+  return `data:text/vcard;charset=utf-8;base64,${Buffer.from(generateVCard()).toString("base64")}`;
+}
+
+export async function ProfileHeader({ profile }: { profile: IProfile }) {
   const avatarSrcSet = `/images/generated/avatar-160.webp 160w, /images/generated/avatar-320.webp 320w, ${profile.avatar} 400w`;
   return (
     <Row innerClassName="flex max-sm:flex-col">
@@ -60,7 +66,7 @@ export function ProfileHeader({ profile }: { profile: IProfile }) {
             vcardUrl={`${SITE_INFO.url}/vcard`}
             firstName={profile.firstName}
             lastName={profile.lastName}
-            vcfDataHref={`data:text/vcard;charset=utf-8;base64,${Buffer.from(generateVCard()).toString("base64")}`}
+            vcfDataHref={await contactDownloadUrl()}
           />
         </SpotlightBand>
 

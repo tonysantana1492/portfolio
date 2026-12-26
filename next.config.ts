@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     turbopackChunking: {
       priorityRoutes: [/^\/$/],
       minChunkSize: 380000,
+      maxChunkSize: 1140000,
       maxMergeChunkSize: 400000,
     },
     // Better bundle optimization
