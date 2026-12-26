@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
 
   // Experimental features for Next.js 16
   experimental: {
+    // Reduce round trips on the first visit while keeping large vendor chunks reusable.
+    turbopackChunking: {
+      priorityRoutes: [/^\/$/],
+      minChunkSize: 110000,
+      maxMergeChunkSize: 160000,
+    },
     // Better bundle optimization
     optimizePackageImports: ["lucide-react"],
   },

@@ -9,7 +9,7 @@ export const fontSans = FontSans({
 
 export const fontMono = FontMono({
   weight: ["400", "500", "600"],
-  preload: true,
+  preload: false,
   display: "swap",
   subsets: ["latin"],
   variable: "--font-ibm-plex-mono",
